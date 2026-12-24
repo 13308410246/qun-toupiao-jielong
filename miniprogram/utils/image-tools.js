@@ -1,0 +1,136 @@
+// 图片工具共享逻辑：选图、Canvas 本地绘制、保存相册。
+// 图片只在手机本地处理，不上传服务器、不存储用户图片。
+const api = require('./api');
+
+function choosePhoto() {
+  return new Promise((resolve, reject) => {
+    const onPath = (path) => {
+      if (!path) return reject({ message: '没有选到图片' });
+      wx.getImageInfo({
+        src: path,
+        success: (info) => resolve({ path, width: info.width, height: info.height }),
+        fail: () => resolve({ path, width: 0, height: 0 })
+      });
+    };
+    if (wx.chooseMedia) {
+      wx.chooseMedia({
+        count: 1, mediaType: ['image'], sourceType: ['album', 'camera'], sizeType: ['original'],
+        success: (r) => onPath(r.tempFiles && r.tempFiles[0] && r.tempFiles[0].tempFilePath),
+        fail: reject
+      });
+    } else {
+      wx.chooseImage({
+        count: 1, sourceType: ['album', 'camera'],
+        success: (r) => onPath(r.tempFilePaths && r.tempFilePaths[0]),
+        fail: reject
+      });
+    }
+  });
+}
+
+function isCancel(e) {
+  return !!(e && e.errMsg && e.errMsg.indexOf('cancel') > -1);
+}
+
+// 文字先过后端内容安全检测（/content/check，只检测不存储）；空文字直接通过
+function checkText(text) {
+  const t = (text || '').trim();
+  if (!t) return Promise.resolve();
+  return api.request('POST', '/content/check', { text: t });
+}
+
+function getCanvas(page, selector) {
+  return new Promise((resolve, reject) => {
+    wx.createSelectorQuery().in(page).select(selector).fields({ node: true, size: true }).exec((res) => {
+      if (!res || !res[0] || !res[0].node) return reject({ message: '画布初始化失败' });
+      resolve(res[0].node);
+    });
+  });
+}
+
+function loadImage(canvas, path) {
+  return new Promise((resolve, reject) => {
+    const img = canvas.createImage();
+    img.onload = () => resolve(img);
+    img.onerror = () => reject({ message: '图片读取失败，换一张试试' });
+    img.src = path;
+  });
+}
+
+// 把图片按 cover 方式填满目标矩形（居中裁切，不变形）
+function drawCover(ctx, img, x, y, w, h) {
+  const iw = img.width, ih = img.height;
+  const scale = Math.max(w / iw, h / ih);
+  const dw = iw * scale, dh = ih * scale;
+  ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  const rr = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + rr, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rr);
+  ctx.arcTo(x + w, y + h, x, y + h, rr);
+  ctx.arcTo(x, y + h, x, y, rr);
+  ctx.arcTo(x, y, x + w, y, rr);
+  ctx.closePath();
+}
+
+// 按宽度逐字换行，返回行数组
+function wrapText(ctx, text, maxWidth) {
+  const lines = [];
+  let line = '';
+  for (const ch of String(text)) {
+    if (ch === '\n') { lines.push(line); line = ''; continue; }
+    if (ctx.measureText(line + ch).width > maxWidth && line) { lines.push(line); line = ch; }
+    else line += ch;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+function canvasToFile(canvas) {
+  return new Promise((resolve, reject) => {
+    wx.canvasToTempFilePath({
+      canvas, fileType: 'jpg', quality: 0.92,
+      success: (r) => resolve(r.tempFilePath),
+      fail: () => reject({ message: '生成失败，请重试' })
+    });
+  });
+}
+
+function saveToAlbum(filePath) {
+  wx.saveImageToPhotosAlbum({
+    filePath,
+    success: () => wx.showToast({ title: '已保存到相册' }),
+    fail: (e) => {
+      if (e && e.errMsg && e.errMsg.indexOf('auth') > -1) {
+        wx.showModal({
+          title: '需要相册权限', content: '保存图片需要相册权限，去设置里打开？',
+          success: (r) => { if (r.confirm) wx.openSetting(); }
+        });
+      } else wx.showToast({ title: '保存失败', icon: 'none' });
+    }
+  });
+}
+
+// 纯逻辑：旋转+裁剪后的输出尺寸。ratio 为宽/高，0 表示原图比例。
+function cropOutputSize(imgW, imgH, angleDeg, ratio, maxSide) {
+  const rad = Math.abs(angleDeg) * Math.PI / 180;
+  const cos = Math.abs(Math.cos(rad)), sin = Math.abs(Math.sin(rad));
+  // 旋转后图片的外接框
+  const bw = imgW * cos + imgH * sin;
+  const bh = imgW * sin + imgH * cos;
+  let w, h;
+  if (!ratio) { w = bw; h = bh; }
+  else if (bw / bh > ratio) { h = bh; w = bh * ratio; }
+  else { w = bw; h = bw / ratio; }
+  const cap = maxSide || 1600;
+  const scale = Math.min(1, cap / Math.max(w, h));
+  return { width: Math.max(1, Math.round(w * scale)), height: Math.max(1, Math.round(h * scale)) };
+}
+
+module.exports = {
+  choosePhoto, isCancel, checkText, getCanvas, loadImage,
+  drawCover, roundRect, wrapText, canvasToFile, saveToAlbum, cropOutputSize
+};

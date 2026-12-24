@@ -1,0 +1,36 @@
+<view class="create-head">
+  <view class="tile tile-2 create-head-icon">✂️</view>
+  <view>
+    <view class="create-head-title">图片旋转裁剪</view>
+    <view class="create-head-sub">照片歪了转正，想要的比例一键裁</view>
+  </view>
+</view>
+
+<view class="card">
+  <view class="label">照片</view>
+  <button class="btn-plain" bindtap="pickPhoto">{{photoPath ? '换一张照片' : '从相册选一张'}}</button>
+  <view class="label">旋转</view>
+  <view class="rotate-row">
+    <button class="btn-plain rotate-btn" bindtap="rotateLeft">↺ 左转 90°</button>
+    <button class="btn-plain rotate-btn" bindtap="rotateRight">右转 90° ↻</button>
+  </view>
+  <view class="label">微调角度（{{fineAngle}}°）</view>
+  <slider min="-45" max="45" step="1" value="{{fineAngle}}" activeColor="#F5B301" bindchanging="onFine" bindchange="onFine"/>
+  <view class="label">裁剪比例（居中裁剪）</view>
+  <view class="radio-row">
+    <view wx:for="{{ratios}}" wx:key="name" class="radio-chip {{ratioIndex===index ? 'on' : ''}}" data-i="{{index}}" bindtap="onRatio">{{item.name}}</view>
+  </view>
+  <button class="btn-primary gen-btn" loading="{{generating}}" bindtap="generate">生成图片</button>
+</view>
+
+<view class="card result-card preview-card">
+  <canvas type="2d" id="cropCanvas" class="crop-canvas" style="{{canvasStyle}}"></canvas>
+  <view class="muted center out-text" wx:if="{{outText}}">{{outText}}</view>
+  <view class="preview-actions" wx:if="{{generated}}">
+    <button class="btn-plain share-btn" open-type="share">分享给群友</button>
+    <button class="btn-primary save-btn" bindtap="save">保存到相册</button>
+  </view>
+  <view class="note-line">图片在你的手机本地处理，不上传服务器、不存储；裁剪为居中裁剪，比例外的内容会被裁掉。</view>
+</view>
+
+<ad-banner></ad-banner>

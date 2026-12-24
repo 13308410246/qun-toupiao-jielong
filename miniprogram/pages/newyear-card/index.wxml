@@ -1,0 +1,40 @@
+<view class="create-head">
+  <view class="tile tile-6 create-head-icon">🧧</view>
+  <view>
+    <view class="create-head-title">新年祝福图</view>
+    <view class="create-head-sub">选模板和祝福语，做一张发到群里</view>
+  </view>
+</view>
+
+<view class="card">
+  <view class="label">模板样式</view>
+  <view class="tpl-wrap">
+    <view wx:for="{{templates}}" wx:key="name"
+          class="tpl-cell {{tplIndex===index ? 'on' : ''}}"
+          style="background:{{item.bg}};color:{{item.title}};"
+          data-i="{{index}}" bindtap="onTpl">{{item.name}}</view>
+  </view>
+  <view class="label">祝福语</view>
+  <view class="radio-row bless-row">
+    <view wx:for="{{blessings}}" wx:key="*this" class="radio-chip bless-chip {{blessIndex===index ? 'on' : ''}}" data-i="{{index}}" bindtap="onBless">{{item}}</view>
+  </view>
+  <view class="label">自己写一句（可选，填了就用这句）</view>
+  <input class="input" placeholder="例如：祝全家新年快乐" placeholder-class="input-placeholder" maxlength="40" value="{{custom}}" bindinput="onCustom"/>
+  <view class="label">落款（可选）</view>
+  <input class="input" placeholder="例如：小明一家" placeholder-class="input-placeholder" maxlength="16" value="{{signature}}" bindinput="onSignature"/>
+  <view class="label">放一张照片（可选）</view>
+  <button class="btn-plain" bindtap="pickPhoto">{{photoPath ? '换一张照片' : '从相册选一张'}}</button>
+  <button class="btn-plain clear-btn" wx:if="{{photoPath}}" bindtap="clearPhoto">不用照片</button>
+  <button class="btn-primary gen-btn" loading="{{generating}}" bindtap="generate">生成祝福图</button>
+</view>
+
+<view class="card result-card preview-card">
+  <canvas type="2d" id="cardCanvas" class="card-canvas"></canvas>
+  <view class="preview-actions" wx:if="{{generated}}">
+    <button class="btn-plain share-btn" open-type="share">分享给群友</button>
+    <button class="btn-primary save-btn" bindtap="save">保存到相册</button>
+  </view>
+  <view class="note-line">图片在你的手机本地生成，不上传服务器、不存储；自己写的文字生成前会先做内容安全检测，检测不存储你的文字。</view>
+</view>
+
+<ad-banner></ad-banner>

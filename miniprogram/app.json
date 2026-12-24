@@ -31,7 +31,10 @@
     "pages/unit-convert/index",
     "pages/kinship/index",
     "pages/mortgage/index",
-    "pages/salary-tax/index"
+    "pages/salary-tax/index",
+    "pages/sticker-frame/index",
+    "pages/newyear-card/index",
+    "pages/rotate-crop/index"
   ],
   "window": {
     "navigationBarTextStyle": "black",

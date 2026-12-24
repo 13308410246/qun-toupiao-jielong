@@ -1,0 +1,26 @@
+/* 贴纸边框 */
+.tpl-wrap { display: flex; flex-wrap: wrap; justify-content: space-between; }
+.tpl-cell {
+  width: 31%;
+  margin-bottom: 16rpx;
+  padding: 28rpx 0;
+  text-align: center;
+  font-size: 26rpx;
+  font-weight: 600;
+  border-radius: var(--r-input);
+  border: 3rpx solid transparent;
+  box-sizing: border-box;
+}
+.tpl-cell:active { opacity: 0.8; }
+.tpl-cell.on { border-color: var(--orange); box-shadow: var(--shadow-soft); }
+.gen-btn { margin-top: 36rpx; }
+.preview-card { text-align: center; }
+.img-canvas {
+  width: 560rpx;
+  height: 560rpx;
+  margin: 0 auto;
+  border-radius: var(--r-card);
+  background: var(--cream);
+}
+.preview-actions { margin-top: 28rpx; }
+.save-btn { margin-top: 20rpx; }

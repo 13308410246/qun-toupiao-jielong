@@ -1,0 +1,33 @@
+<view class="create-head">
+  <view class="tile tile-4 create-head-icon">🖼️</view>
+  <view>
+    <view class="create-head-title">贴纸边框</view>
+    <view class="create-head-sub">给照片加个好看的框，再发到群里</view>
+  </view>
+</view>
+
+<view class="card">
+  <view class="label">照片</view>
+  <button class="btn-plain" bindtap="pickPhoto">{{photoPath ? '换一张照片' : '从相册选一张'}}</button>
+  <view class="label">边框样式</view>
+  <view class="tpl-wrap">
+    <view wx:for="{{styles}}" wx:key="name"
+          class="tpl-cell {{styleIndex===index ? 'on' : ''}}"
+          style="background:{{item.bg}};color:{{item.text}};"
+          data-i="{{index}}" bindtap="onStyle">{{item.name}}</view>
+  </view>
+  <view class="label">配一句话（可选）</view>
+  <input class="input" placeholder="例如：今天也要开心鸭" placeholder-class="input-placeholder" maxlength="20" value="{{caption}}" bindinput="onCaption"/>
+  <button class="btn-primary gen-btn" loading="{{generating}}" bindtap="generate">生成图片</button>
+</view>
+
+<view class="card result-card preview-card">
+  <canvas type="2d" id="frameCanvas" class="img-canvas"></canvas>
+  <view class="preview-actions" wx:if="{{generated}}">
+    <button class="btn-plain share-btn" open-type="share">分享给群友</button>
+    <button class="btn-primary save-btn" bindtap="save">保存到相册</button>
+  </view>
+  <view class="note-line">图片在你的手机本地处理，不上传服务器、不存储；配文生成前会先做内容安全检测，检测不存储你的文字。</view>
+</view>
+
+<ad-banner></ad-banner>

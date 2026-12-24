@@ -25,13 +25,16 @@ const TOOLS = [
   { id: 'kinship', name: '亲戚称呼', category: '生活鸭', purpose: '走亲戚不叫错人', glyph: '👪', tone: 'blush', url: '/pages/kinship/index', kw: '亲戚 称呼 辈分 过年' },
   { id: 'mortgage', name: '房贷月供', category: '办事鸭', purpose: '等额本息本金算清', glyph: '🏠', tone: 'butter', url: '/pages/mortgage/index', kw: '房贷 月供 贷款 利率' },
   { id: 'salary', name: '工资个税', category: '办事鸭', purpose: '到手工资一键算', glyph: '💰', tone: 'lilac', url: '/pages/salary-tax/index', kw: '工资 个税 到手 五险一金' },
-  { id: 'emoji', name: '文字表情包', category: '创作鸭', purpose: '打字做图、发到群里', glyph: '😂', tone: 'butter', url: '/pages/text-emoji/index', kw: '表情包 做图 文字' }
+  { id: 'emoji', name: '文字表情包', category: '创作鸭', purpose: '打字做图、发到群里', glyph: '😂', tone: 'butter', url: '/pages/text-emoji/index', kw: '表情包 做图 文字' },
+  { id: 'sticker', name: '贴纸边框', category: '创作鸭', purpose: '给照片加个好看的框', glyph: '🖼️', tone: 'blush', url: '/pages/sticker-frame/index', kw: '边框 贴纸 照片 相框 图片' },
+  { id: 'newyear', name: '新年祝福图', category: '创作鸭', purpose: '一键做祝福图发群里', glyph: '🧧', tone: 'peach', url: '/pages/newyear-card/index', kw: '新年 祝福 贺卡 过年 红包' },
+  { id: 'rotate', name: '图片旋转裁剪', category: '创作鸭', purpose: '转正照片、按比例裁', glyph: '✂️', tone: 'sky', url: '/pages/rotate-crop/index', kw: '旋转 裁剪 图片 照片 比例' }
 ];
 const CATEGORIES = [
   { name: '一起玩鸭', desc: '投票、接龙、吃什么、随机顺序', image: '/assets/home/category-play.webp', tone: 0 },
   { name: '爱你鸭', desc: '两个人的小事，慢慢来', image: '/assets/home/category-love.webp', tone: 3 },
   { name: '办事鸭', desc: '房贷、工资个税、日常办事', image: '/assets/home/category-office.webp', tone: 1 },
-  { name: '创作鸭', desc: '打字做表情包', image: '/assets/home/category-create.webp', tone: 2 },
+  { name: '创作鸭', desc: '表情包、边框、祝福图、裁剪', image: '/assets/home/category-create.webp', tone: 2 },
   { name: '记录鸭', desc: '收集、打卡、清单、纪念日', image: '/assets/home/category-record.webp', tone: 1 },
   { name: '生活鸭', desc: '分账、空闲、单位换算、亲戚称呼', image: '/assets/home/category-life.webp', tone: 0 },
   { name: '学习鸭', desc: '练习、记忆、专注', image: '/assets/home/category-study.webp', tone: 2 },

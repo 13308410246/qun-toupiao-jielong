@@ -1,0 +1,15 @@
+/* 图片旋转裁剪 */
+.rotate-row { display: flex; justify-content: space-between; }
+.rotate-btn { width: 48%; }
+.gen-btn { margin-top: 36rpx; }
+.preview-card { text-align: center; }
+.crop-canvas {
+  width: 600rpx;
+  height: 450rpx;
+  margin: 0 auto;
+  border-radius: var(--r-card);
+  background: var(--cream);
+}
+.out-text { margin-top: 20rpx; }
+.preview-actions { margin-top: 28rpx; }
+.save-btn { margin-top: 20rpx; }
