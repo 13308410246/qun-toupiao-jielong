@@ -16,10 +16,14 @@ const TOOLS = [
   { id: 'emoji', name: '文字表情包', category: '创作鸭', purpose: '打字做图、发到群里', glyph: '😂', tone: 'butter', url: '/pages/text-emoji/index', kw: '表情包 做图 文字' }
 ];
 const CATEGORIES = [
-  { name: '一起玩鸭', desc: '投票、接龙、抽奖、转盘', image: '/assets/home/category-play.webp', tone: 0 },
-  { name: '生活鸭', desc: '分账、空闲、分组', image: '/assets/home/category-life.webp', tone: 1 },
-  { name: '记录鸭', desc: '收集、打卡、清单', image: '/assets/home/category-record.webp', tone: 2 },
-  { name: '创作鸭', desc: '打字做表情包', image: '/assets/home/category-create.webp', tone: 3 }
+  { name: '一起玩鸭', desc: '投票、接龙、抽奖、转盘、真心话', image: '/assets/home/category-play.webp', tone: 0 },
+  { name: '爱你鸭', desc: '两个人的小事，慢慢来', image: '/assets/home/category-love.webp', tone: 3 },
+  { name: '办事鸭', desc: '文档转换、日常办事', image: '/assets/home/category-office.webp', tone: 1 },
+  { name: '创作鸭', desc: '打字做表情包', image: '/assets/home/category-create.webp', tone: 2 },
+  { name: '记录鸭', desc: '收集、打卡、清单', image: '/assets/home/category-record.webp', tone: 1 },
+  { name: '生活鸭', desc: '分账、空闲、分组', image: '/assets/home/category-life.webp', tone: 0 },
+  { name: '学习鸭', desc: '练习、记忆、专注', image: '/assets/home/category-study.webp', tone: 2 },
+  { name: '我的鸭', desc: '收藏与个人小工具', image: '/assets/home/category-mine.webp', tone: 3 }
 ];
 const ACTIONS = ['vote', 'signup', 'draw', 'truth'].map((id) => { const t = TOOLS.find((x) => x.id === id); return Object.assign({}, t, { name: id === 'truth' ? '真心话' : t.name }); });
 let continueDismissed = false;

@@ -1946,3 +1946,73 @@ page {
 .error-bar{display:flex;align-items:center;justify-content:space-between;padding:24rpx 32rpx;border-radius:40rpx;background:rgba(255,181,158,.35);}
 .category-card__tools .chip{min-height:116rpx;align-items:center;}
 .category-card__tools .tool-card{height:auto;}
+
+/* ================= 纵向分类卡修正层（Joseph 反馈：与 Miles 原版不一致） =================
+ * Miles 准确结构：8 张分类卡纵向堆叠全宽，默认全折叠只露卡头
+ * （分类图、名+n个工具、一行描述、箭头），同时只展开一个，
+ * 工具小片在卡内。此前双列网格下半屏全空，本层覆盖为纵向全宽。 */
+.page { gap: 20rpx; padding: 24rpx 32rpx calc(32rpx + env(safe-area-inset-bottom)); }
+.hero { min-height: 248rpx; margin: 0; padding: 36rpx 40rpx; border-radius: 64rpx; }
+.search { min-height: 88rpx; }
+.actions { flex-wrap: nowrap; gap: 16rpx; }
+.action { flex: 1 1 0; min-width: 0; min-height: 152rpx; padding: 20rpx 6rpx; border-radius: 40rpx; }
+.action__label { font-size: 26rpx; line-height: 36rpx; }
+.category-cards {
+  display: flex; flex-direction: column; flex-wrap: nowrap;
+  justify-content: flex-start; gap: 20rpx; margin-bottom: 0;
+}
+.category-card {
+  width: 100%; box-sizing: border-box;
+  flex-grow: 0; flex-shrink: 0; flex-basis: auto;
+  margin-bottom: 0; border-radius: 48rpx;
+}
+.category-card--expanded { width: 100%; flex-basis: auto; }
+.category-card .category-card__head {
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: row; align-items: center;
+  min-height: 120rpx; padding: 24rpx 32rpx; box-sizing: border-box;
+}
+.category-card__head .category-card__image {
+  position: relative; top: auto; right: auto; left: auto; bottom: auto;
+  flex: none; width: 96rpx; height: 96rpx; border-radius: 32rpx; opacity: 1;
+}
+.category-card__shade { display: none; }
+.category-card__head .category-card__text {
+  flex: 1; min-width: 0; max-width: none;
+  padding-left: 28rpx; padding-right: 64rpx; gap: 6rpx;
+}
+.category-card__title-row {
+  display: flex; align-items: center; flex-wrap: nowrap;
+  gap: 14rpx; min-height: 0; padding-right: 0;
+}
+.category-card__name { font-size: 34rpx; line-height: 46rpx; }
+.category-card__count { font-size: 22rpx; line-height: 32rpx; padding: 2rpx 14rpx; }
+.category-card__desc {
+  font-size: 26rpx; line-height: 38rpx; padding-right: 0;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  display: block; -webkit-line-clamp: 1;
+}
+.category-card__head .category-card__arrow {
+  position: absolute; top: 50%; bottom: auto; right: 28rpx;
+  width: 48rpx; height: 48rpx; margin-top: -24rpx; font-size: 32rpx;
+}
+.category-card--expanded .category-card__arrow { transform: rotate(90deg); }
+.category-card__tools { margin: 0 24rpx 24rpx; padding: 20rpx; }
+.category-empty {
+  width: 100%; box-sizing: border-box;
+  display: flex; flex-direction: column; align-items: center;
+  gap: 8rpx; padding: 40rpx 24rpx; text-align: center;
+}
+.category-empty__title { font-size: 30rpx; line-height: 42rpx; font-weight: 800; color: #0a1f1d; }
+.category-empty__hint { font-size: 25rpx; line-height: 36rpx; font-weight: 600; color: #5a6b66; }
+.more { min-height: 88rpx; }
+@media (max-width: 340px) {
+  .page { padding-left: 24rpx; padding-right: 24rpx; }
+  .hero { min-height: 216rpx; padding: 28rpx 32rpx; }
+  .action { min-height: 136rpx; }
+  .category-card .category-card__head { min-height: 112rpx; padding: 20rpx 24rpx; }
+  .category-card__head .category-card__image { width: 80rpx; height: 80rpx; }
+  .category-card__head .category-card__text { padding-left: 20rpx; padding-right: 52rpx; }
+  .category-card__name { font-size: 31rpx; }
+  .category-card__desc { font-size: 24rpx; }
+}

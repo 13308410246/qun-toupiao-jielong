@@ -82,7 +82,7 @@
           <view class="category-card__text">
             <view class="category-card__title-row">
               <text class="category-card__name">{{item.name}}</text>
-              <text class="category-card__count">{{item.toolCount}} 个工具</text>
+              <text class="category-card__count">{{item.toolCount ? item.toolCount + ' 个工具' : '即将上线'}}</text>
             </view>
             <text class="category-card__desc">{{item.desc}}</text>
           </view>
@@ -96,6 +96,10 @@
             <view class="tool-card__text">
               <text class="chip__label">{{tool.name}}</text>
             </view>
+          </view>
+          <view wx:if="{{!item.tools.length}}" class="category-empty">
+            <text class="category-empty__title">即将上线</text>
+            <text class="category-empty__hint">鸭鸭正在准备这一类的工具，先看看其他分类吧</text>
           </view>
         </view>
       </view>
