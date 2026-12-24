@@ -1,0 +1,16 @@
+<view class="create-head"><view class="create-head-icon"><ui-tool-icon glyph="🪧" tone="peach" size="{{44}}"></ui-tool-icon></view><view><view class="create-head-title">接人灯牌</view><view class="create-head-sub">大字全屏，机场车站举牌</view></view></view>
+
+<view wx:if="{{!show}}">
+<view class="card">
+  <view class="label">灯牌文字</view>
+  <input class="input" placeholder="例如：欢迎张三回家" maxlength="20" value="{{text}}" bindinput="onText"/>
+  <view class="label">文字颜色</view>
+  <view class="chips"><view wx:for="{{colors}}" wx:key="v" class="chip {{color===item.v?'on':''}}" data-v="{{item.v}}" bindtap="setColor">{{item.t}}</view></view>
+  <view class="switch-row"><text>滚动播放</text><switch checked="{{scroll}}" bindchange="onScroll"/></view>
+  <button class="btn-primary" bindtap="open">全屏展示</button>
+</view>
+<view class="note">展示时保持屏幕常亮，点任意处退出。纯本地。</view>
+</view>
+<view wx:if="{{show}}" class="sign-full" bindtap="close">
+  <view class="{{scroll?'sign-scroll':'sign-static'}}" style="color:{{color}}">{{text}}</view>
+</view>

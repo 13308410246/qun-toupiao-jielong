@@ -1,0 +1,18 @@
+<view class="create-head"><view class="create-head-icon"><ui-tool-icon glyph="🎂" tone="blush" size="{{44}}"></ui-tool-icon></view><view><view class="create-head-title">纪念日</view><view class="create-head-sub">倒计时和已过天数，本地保存</view></view></view>
+
+<view class="card">
+  <view class="label">名称</view>
+  <input class="input" placeholder="例如：妈妈生日 / 结婚纪念日" value="{{name}}" bindinput="onName"/>
+  <view class="label">日期</view>
+  <picker mode="date" value="{{date}}" bindchange="onDate"><view class="input picker-row"><text>{{date}}</text><text class="picker-arrow">›</text></view></picker>
+  <view class="switch-row"><text>每年重复（生日/纪念日）</text><switch checked="{{yearly}}" bindchange="onYearly"/></view>
+  <button class="btn-primary" bindtap="add">添加纪念日</button>
+</view>
+<view class="card" wx:if="{{items.length}}">
+  <view wx:for="{{items}}" wx:key="id" class="anni-row">
+    <view><view class="anni-name">{{item.name}}</view><view class="muted">{{item.date}}{{item.yearly?' · 每年':''}}</view></view>
+    <view class="anni-days">{{item.text}}</view>
+    <text class="del" data-id="{{item.id}}" bindtap="del">删除</text>
+  </view>
+</view>
+<view class="note">数据只存在本机，不上传。{{items.length?'':'还没有纪念日，先添加一个吧。'}}</view>

@@ -1,0 +1,19 @@
+<view class="create-head"><view class="create-head-icon"><ui-tool-icon glyph="🧮" tone="lilac" size="{{44}}"></ui-tool-icon></view><view><view class="create-head-title">口算练习</view><view class="create-head-sub">出题判分，越练越快</view></view></view>
+
+<view class="card">
+  <view class="label">难度</view>
+  <view class="chips"><view wx:for="{{levels}}" wx:key="v" class="chip {{level===item.v?'on':''}}" data-v="{{item.v}}" bindtap="setLevel">{{item.t}}</view></view>
+  <view class="rowline"><text>得分</text><text>{{score}} 分</text></view>
+  <view class="rowline"><text>答对 / 已答</text><text>{{right}} / {{total}}</text></view>
+  <view class="rowline"><text>连对</text><text>{{streak}}</text></view>
+</view>
+<view class="card result-card">
+  <view class="big-num">{{question}} = ?</view>
+  <input class="input answer" type="number" placeholder="输入答案" value="{{answer}}" bindinput="onAnswer" confirm-type="done" bindconfirm="submit"/>
+  <view class="btn-row" style="margin-top:24rpx">
+    <button class="btn-primary" bindtap="submit">提交</button>
+    <button class="btn-plain" bindtap="next">换一题</button>
+  </view>
+  <view class="center feedback" wx:if="{{feedback}}">{{feedback}}</view>
+</view>
+<view class="note">答对得10分，连对有额外奖励。纯本地出题。</view>

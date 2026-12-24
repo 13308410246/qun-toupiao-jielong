@@ -13,6 +13,12 @@ const TOOLS = [
   { id: 'form', name: '收集表', category: '记录鸭', purpose: '收集尺码信息、汇总导出', glyph: '🗂️', tone: 'lilac', url: '/pages/create-form/index', kw: '收集 表格 汇总' },
   { id: 'checkin', name: '群打卡', category: '记录鸭', purpose: '每日打卡、连续天数', glyph: '✅', tone: 'mint', url: '/pages/create-checkin/index', kw: '打卡 连续' },
   { id: 'checklist', name: '共享清单', category: '记录鸭', purpose: '购物待办、共同勾选', glyph: '📋', tone: 'sky', url: '/pages/create-checklist/index', kw: '清单 待办 购物' },
+  { id: 'utility', name: '电费水费', category: '生活鸭', purpose: '阶梯电价、水费计算', glyph: '💡', tone: 'butter', url: '/pages/utility-bill/index', kw: '电费 水费 阶梯' },
+  { id: 'size', name: '尺码对照', category: '生活鸭', purpose: '鞋码衣服国际码', glyph: '👟', tone: 'sky', url: '/pages/size-chart/index', kw: '尺码 鞋码 衣服' },
+  { id: 'pickup', name: '接人灯牌', category: '生活鸭', purpose: '大字全屏举牌', glyph: '🪧', tone: 'peach', url: '/pages/pickup-sign/index', kw: '灯牌 接人 举牌' },
+  { id: 'anniversary', name: '纪念日', category: '记录鸭', purpose: '倒计时、已过天数', glyph: '🎂', tone: 'blush', url: '/pages/anniversary/index', kw: '纪念日 生日 倒计时' },
+  { id: 'focus', name: '专注计时', category: '学习鸭', purpose: '番茄钟专注', glyph: '🍅', tone: 'mint', url: '/pages/focus-timer/index', kw: '专注 番茄 计时' },
+  { id: 'math', name: '口算练习', category: '学习鸭', purpose: '出题判分计分', glyph: '🧮', tone: 'lilac', url: '/pages/math-practice/index', kw: '口算 数学 练习' },
   { id: 'emoji', name: '文字表情包', category: '创作鸭', purpose: '打字做图、发到群里', glyph: '😂', tone: 'butter', url: '/pages/text-emoji/index', kw: '表情包 做图 文字' }
 ];
 const CATEGORIES = [
@@ -20,8 +26,8 @@ const CATEGORIES = [
   { name: '爱你鸭', desc: '两个人的小事，慢慢来', image: '/assets/home/category-love.webp', tone: 3 },
   { name: '办事鸭', desc: '文档转换、日常办事', image: '/assets/home/category-office.webp', tone: 1 },
   { name: '创作鸭', desc: '打字做表情包', image: '/assets/home/category-create.webp', tone: 2 },
-  { name: '记录鸭', desc: '收集、打卡、清单', image: '/assets/home/category-record.webp', tone: 1 },
-  { name: '生活鸭', desc: '分账、空闲、分组', image: '/assets/home/category-life.webp', tone: 0 },
+  { name: '记录鸭', desc: '收集、打卡、清单、纪念日', image: '/assets/home/category-record.webp', tone: 1 },
+  { name: '生活鸭', desc: '分账、空闲、电费、尺码', image: '/assets/home/category-life.webp', tone: 0 },
   { name: '学习鸭', desc: '练习、记忆、专注', image: '/assets/home/category-study.webp', tone: 2 },
   { name: '我的鸭', desc: '收藏与个人小工具', image: '/assets/home/category-mine.webp', tone: 3 }
 ];

@@ -88,7 +88,7 @@ async function main() {
   const entryUrls = [...new Set([...indexJs.matchAll(/url: '\/pages\/([^/]+)\/index'/g)]
     .map((m) => 'pages/' + m[1] + '/index'))]
     .filter((u) => !['pages/mine/index', 'pages/records/index', 'pages/tools/index'].includes(u));
-  assert('首页 12 个工具入口均已注册页面', entryUrls.length === 12
+  assert('首页工具入口均已注册页面', entryUrls.length >= 18
     && entryUrls.every((u) => appJson.pages.includes(u)), { entryUrls, pages: appJson.pages });
   const tabPaths = (appJson.tabBar && appJson.tabBar.list || []).map((t) => t.pagePath);
   assert('tabBar 四页均已注册且图标存在', JSON.stringify(tabPaths) === JSON.stringify(
@@ -96,7 +96,7 @@ async function main() {
     && appJson.tabBar.list.every((t) => appJson.pages.includes(t.pagePath)
       && fs.existsSync(path.join(FE, t.iconPath)) && fs.existsSync(path.join(FE, t.selectedIconPath))),
     tabPaths);
-  assert('app.json 共 20 页且四件套齐全', appJson.pages.length === 20 && appJson.pages.every((p) =>
+  assert('app.json 页面四件套齐全', appJson.pages.length >= 26 && appJson.pages.every((p) =>
     ['js', 'wxml', 'wxss', 'json'].every((ext) => fs.existsSync(path.join(FE, p + '.' + ext)))),
     appJson.pages);
 

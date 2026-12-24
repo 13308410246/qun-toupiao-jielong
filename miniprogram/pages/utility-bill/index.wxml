@@ -1,0 +1,23 @@
+<view class="create-head"><view class="create-head-icon"><ui-tool-icon glyph="💡" tone="butter" size="{{44}}"></ui-tool-icon></view><view><view class="create-head-title">电费水费</view><view class="create-head-sub">阶梯电价、水费一键算清</view></view></view>
+
+<view class="card">
+  <view class="label">本月用电量（度）</view>
+  <input class="input" type="digit" placeholder="例如 320" value="{{kwh}}" bindinput="onKwh"/>
+  <view class="label">本月用水量（吨）</view>
+  <input class="input" type="digit" placeholder="例如 12" value="{{water}}" bindinput="onWater"/>
+  <view class="label">电价档位（元/度）一档 / 二档 / 三档</view>
+  <view class="btn-row"><input class="input" type="digit" value="{{p1}}" bindinput="onP1"/><input class="input" type="digit" value="{{p2}}" bindinput="onP2"/><input class="input" type="digit" value="{{p3}}" bindinput="onP3"/></view>
+  <view class="label">水价（元/吨，含污水处理）</view>
+  <input class="input" type="digit" value="{{wp}}" bindinput="onWp"/>
+  <button class="btn-primary" bindtap="calc">算一算</button>
+</view>
+<view class="card result-card" wx:if="{{done}}">
+  <view class="muted center">本月水电合计</view>
+  <view class="big-num">¥{{total}}</view>
+  <view class="rowline"><text>电费</text><text>¥{{elecFee}}</text></view>
+  <view class="rowline"><text>一档 0-210度</text><text>{{t1}}度 · ¥{{f1}}</text></view>
+  <view class="rowline"><text>二档 211-400度</text><text>{{t2}}度 · ¥{{f2}}</text></view>
+  <view class="rowline"><text>三档 400度以上</text><text>{{t3}}度 · ¥{{f3}}</text></view>
+  <view class="rowline"><text>水费</text><text>¥{{waterFee}}</text></view>
+</view>
+<view class="note">阶梯按常见居民标准：一档210度、二档400度，各地电价不同可改上方单价。纯本地计算。</view>

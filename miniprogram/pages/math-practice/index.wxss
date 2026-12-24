@@ -1,0 +1,9 @@
+
+.big-num{font-size:72rpx;font-weight:800;color:var(--ink);text-align:center;line-height:1.2}
+.note{margin:24rpx 32rpx;color:var(--ink-72);font-size:26rpx;line-height:1.6}
+.chips{display:flex;flex-wrap:wrap;gap:16rpx}
+.chip{padding:16rpx 28rpx;border-radius:999rpx;background:#fff;border:2rpx solid var(--hairline);font-size:28rpx}
+.chip.on{background:var(--brand-grad);font-weight:700}
+.rowline{display:flex;justify-content:space-between;padding:20rpx 0;border-bottom:2rpx solid var(--hairline-weak);font-size:30rpx}
+.btn-row{display:flex;gap:20rpx}.btn-row button{flex:1}
+.answer{text-align:center;font-size:44rpx;margin-top:24rpx}.feedback{margin-top:20rpx;font-size:32rpx;font-weight:700}

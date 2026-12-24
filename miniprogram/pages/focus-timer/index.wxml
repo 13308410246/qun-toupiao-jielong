@@ -1,0 +1,18 @@
+<view class="create-head"><view class="create-head-icon"><ui-tool-icon glyph="🍅" tone="mint" size="{{44}}"></ui-tool-icon></view><view><view class="create-head-title">专注计时</view><view class="create-head-sub">番茄钟，开始暂停重置</view></view></view>
+
+<view class="card result-card">
+  <view class="muted center">{{phase==='focus'?'专注中':'休息一下'}}</view>
+  <view class="big-num timer">{{clock}}</view>
+  <view class="muted center">已完成 {{doneCount}} 个番茄</view>
+  <view class="btn-row" style="margin-top:32rpx">
+    <button class="btn-primary" bindtap="toggle">{{running?'暂停':'开始'}}</button>
+    <button class="btn-plain" bindtap="reset">重置</button>
+  </view>
+</view>
+<view class="card">
+  <view class="label">专注时长（分钟）</view>
+  <view class="chips"><view wx:for="{{focusOpts}}" wx:key="*this" class="chip {{focusMin===item?'on':''}}" data-v="{{item}}" bindtap="setFocus">{{item}}分钟</view></view>
+  <view class="label">休息时长（分钟）</view>
+  <view class="chips"><view wx:for="{{breakOpts}}" wx:key="*this" class="chip {{breakMin===item?'on':''}}" data-v="{{item}}" bindtap="setBreak">{{item}}分钟</view></view>
+</view>
+<view class="note">到点震动提醒，自动切换专注/休息。纯本地计时。</view>

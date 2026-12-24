@@ -19,7 +19,13 @@
     "pages/report/index",
     "pages/agreement/index",
     "pages/tools/index",
-    "pages/records/index"
+    "pages/records/index",
+    "pages/utility-bill/index",
+    "pages/size-chart/index",
+    "pages/anniversary/index",
+    "pages/focus-timer/index",
+    "pages/math-practice/index",
+    "pages/pickup-sign/index"
   ],
   "window": {
     "navigationBarTextStyle": "black",

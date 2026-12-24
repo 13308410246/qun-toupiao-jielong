@@ -1,0 +1,17 @@
+<view class="create-head"><view class="create-head-icon"><ui-tool-icon glyph="👟" tone="sky" size="{{44}}"></ui-tool-icon></view><view><view class="create-head-title">尺码对照</view><view class="create-head-sub">鞋码、衣服国际码对照</view></view></view>
+
+<view class="card">
+  <view class="chips"><view class="chip {{tab==='shoe'?'on':''}}" data-t="shoe" bindtap="setTab">鞋码</view><view class="chip {{tab==='cloth'?'on':''}}" data-t="cloth" bindtap="setTab">衣服</view></view>
+  <view wx:if="{{tab==='shoe'}}">
+    <view class="label">选择中国鞋码（脚长mm）</view>
+    <picker range="{{shoeLabels}}" value="{{shoeIdx}}" bindchange="onShoe"><view class="input picker-row"><text>{{shoeLabels[shoeIdx]}}</text><text class="picker-arrow">›</text></view></picker>
+  </view>
+  <view wx:if="{{tab==='cloth'}}">
+    <view class="label">选择中国尺码</view>
+    <picker range="{{clothLabels}}" value="{{clothIdx}}" bindchange="onCloth"><view class="input picker-row"><text>{{clothLabels[clothIdx]}}</text><text class="picker-arrow">›</text></view></picker>
+  </view>
+</view>
+<view class="card result-card">
+  <view wx:for="{{rows}}" wx:key="k" class="rowline"><text>{{item.k}}</text><text>{{item.v}}</text></view>
+</view>
+<view class="note">不同品牌版型有差异，网购建议结合脚长/三围选码。纯本地对照表。</view>
