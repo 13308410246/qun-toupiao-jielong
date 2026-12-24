@@ -1,0 +1,1 @@
+.conv-row{display:flex;align-items:center;margin-top:28rpx}.conv-pick{flex:1}.swap{font-size:44rpx;color:var(--orange);padding:0 18rpx}.result-unit{font-size:34rpx;color:var(--ink-72)}

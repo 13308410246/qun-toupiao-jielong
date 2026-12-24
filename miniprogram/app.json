@@ -19,7 +19,13 @@
     "pages/report/index",
     "pages/agreement/index",
     "pages/tools/index",
-    "pages/records/index"
+    "pages/records/index",
+    "pages/eat-what/index",
+    "pages/random-order/index",
+    "pages/unit-convert/index",
+    "pages/kinship/index",
+    "pages/mortgage/index",
+    "pages/salary-tax/index"
   ],
   "window": {
     "navigationBarTextStyle": "black",

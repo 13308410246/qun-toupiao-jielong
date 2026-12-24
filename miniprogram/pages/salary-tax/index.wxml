@@ -1,0 +1,22 @@
+<view class="create-head"><view class="tile tile-5 create-head-icon">💰</view><view><view class="create-head-title">工资个税</view><view class="create-head-sub">到手工资，一键算清</view></view></view>
+
+<view class="card">
+  <view class="label">税前月薪（元）</view>
+  <input class="input" type="digit" value="{{salary}}" bindinput="onSalary"/>
+  <view class="label">五险个人比例（%）</view>
+  <input class="input" type="digit" value="{{insuranceRate}}" bindinput="onInsurance"/>
+  <view class="label">公积金个人比例（%）</view>
+  <input class="input" type="digit" value="{{fundRate}}" bindinput="onFund"/>
+  <view class="label">专项附加扣除（元/月）</view>
+  <input class="input" type="digit" value="{{special}}" bindinput="onSpecial"/>
+</view>
+<view class="card result-card" wx:if="{{result}}">
+  <view class="muted center">首月到手</view>
+  <view class="result-num center">{{result.firstTake}} 元</view>
+  <view class="row sum-row"><text class="muted">五险 / 公积金</text><text class="sum-val">{{result.insurance}} / {{result.fund}} 元</text></view>
+  <view class="row sum-row"><text class="muted">首月个税 → 12月个税</text><text class="sum-val">{{result.firstTax}} → {{result.lastTax}} 元</text></view>
+  <view class="row sum-row"><text class="muted">全年个税</text><text class="sum-val">{{result.annualTax}} 元</text></view>
+  <view class="row sum-row"><text class="muted">月均到手</text><text class="sum-val">{{result.avgTake}} 元</text></view>
+</view>
+<view class="muted center">按累计预扣法估算，起征点 5000 元/月，各地社保基数不同，仅供参考</view>
+<ad-banner></ad-banner>

@@ -1,0 +1,15 @@
+<view class="create-head"><view class="tile tile-6 create-head-icon">🍜</view><view><view class="create-head-title">吃什么</view><view class="create-head-sub">选不出来？鸭鸭帮你拍板</view></view></view>
+
+<view class="card result-card center">
+  <view class="muted">今天就吃</view>
+  <view class="result-num eat-result">{{result || '？'}}</view>
+  <button class="btn-primary" bindtap="pick" disabled="{{rolling}}">{{rolling ? '选菜中…' : (result ? '不满意，再选一次' : '帮我选一个')}}</button>
+  <view class="muted">再选一次不会和上次重复</view>
+</view>
+<view class="card">
+  <view class="label">菜谱</view>
+  <view class="radio-row"><view wx:for="{{presetNames}}" wx:key="*this" class="radio-chip {{preset===item?'on':''}}" data-p="{{item}}" bindtap="onPreset">{{item}}</view></view>
+  <view class="chip-wrap"><view wx:for="{{options}}" wx:key="*this" class="food-chip">{{item}}<text class="chip-x" data-i="{{index}}" bindtap="delOption">×</text></view></view>
+  <view class="add-row"><input class="input add-input" placeholder="加一道你想吃的" maxlength="20" value="{{custom}}" bindinput="onCustom"/><button class="btn-plain add-btn" bindtap="addCustom">添加</button></view>
+</view>
+<ad-banner></ad-banner>

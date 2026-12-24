@@ -1,4 +1,4 @@
-<!-- 工具 tab：按场景找工具（不与首页重复双列清单），发丝行扫读，全部 12 工具可达 -->
+<!-- 工具 tab：按场景找工具（不与首页重复双列清单），发丝行扫读，全部工具可达 -->
 <view class="hero pop-in">
   <view class="hero-main">
     <view class="hero-brand">按场景找工具</view>
@@ -34,6 +34,18 @@
     <view class="scan-row" bindtap="go" data-url="/pages/create-checklist/index"><view class="tile tile-sm tile-4">✅</view><view class="scan-main"><view class="scan-name">共享清单</view><view class="scan-desc">购物待办、共同勾选</view></view><text class="scan-arrow">›</text></view>
     <view class="scan-row" bindtap="go" data-url="/pages/truth-dare/index"><view class="tile tile-sm tile-5">💬</view><view class="scan-main"><view class="scan-name">真心话大冒险</view><view class="scan-desc">群聚会抽一题</view></view><text class="scan-arrow">›</text></view>
     <view class="scan-row" bindtap="go" data-url="/pages/text-emoji/index"><view class="tile tile-sm tile-6">😀</view><view class="scan-main"><view class="scan-name">文字表情包</view><view class="scan-desc">打字做图、发到群里</view></view><text class="scan-arrow">›</text></view>
+  </view>
+</view>
+
+<view class="scene-block">
+  <view class="scene-head"><view class="scene-title">日常计算</view><text class="scene-sub">本地算，不联网</text></view>
+  <view class="card scene-card">
+    <view class="scan-row" bindtap="go" data-url="/pages/eat-what/index"><view class="tile tile-sm tile-6">🍜</view><view class="scan-main"><view class="scan-name">吃什么</view><view class="scan-desc">选不出来、鸭鸭拍板</view></view><text class="scan-arrow">›</text></view>
+    <view class="scan-row" bindtap="go" data-url="/pages/random-order/index"><view class="tile tile-sm tile-2">🔀</view><view class="scan-main"><view class="scan-name">随机顺序</view><view class="scan-desc">名单打乱、公平排序</view></view><text class="scan-arrow">›</text></view>
+    <view class="scan-row" bindtap="go" data-url="/pages/unit-convert/index"><view class="tile tile-sm tile-3">📐</view><view class="scan-main"><view class="scan-name">单位换算</view><view class="scan-desc">斤、亩、里、英尺一键换</view></view><text class="scan-arrow">›</text></view>
+    <view class="scan-row" bindtap="go" data-url="/pages/kinship/index"><view class="tile tile-sm tile-4">👪</view><view class="scan-main"><view class="scan-name">亲戚称呼</view><view class="scan-desc">走亲戚不叫错人</view></view><text class="scan-arrow">›</text></view>
+    <view class="scan-row" bindtap="go" data-url="/pages/mortgage/index"><view class="tile tile-sm tile-1">🏠</view><view class="scan-main"><view class="scan-name">房贷月供</view><view class="scan-desc">等额本息、本金算清</view></view><text class="scan-arrow">›</text></view>
+    <view class="scan-row" bindtap="go" data-url="/pages/salary-tax/index"><view class="tile tile-sm tile-5">💰</view><view class="scan-main"><view class="scan-name">工资个税</view><view class="scan-desc">到手工资一键算</view></view><text class="scan-arrow">›</text></view>
   </view>
 </view>
 

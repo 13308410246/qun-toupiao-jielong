@@ -1,0 +1,13 @@
+<view class="create-head"><view class="tile tile-2 create-head-icon">🔀</view><view><view class="create-head-title">随机顺序</view><view class="create-head-sub">名单打乱，公平排序</view></view></view>
+
+<view class="card">
+  <view class="label">名单（一行一个，或用逗号、空格隔开）</view>
+  <textarea class="input area" placeholder="小明&#10;小红&#10;小刚" maxlength="2000" value="{{text}}" bindinput="onText"></textarea>
+  <button class="btn-primary" bindtap="shuffle">{{result.length ? '再打乱一次' : '打乱顺序'}}</button>
+</view>
+<view class="card result-card" wx:if="{{result.length}}">
+  <view class="label">顺序结果</view>
+  <view wx:for="{{result}}" wx:key="*this" class="order-row"><view class="seq seq-sky">{{index+1}}</view><view class="order-name">{{item}}</view></view>
+  <button class="btn-plain" bindtap="copy">复制结果</button>
+</view>
+<ad-banner></ad-banner>

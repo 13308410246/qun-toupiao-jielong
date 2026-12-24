@@ -1,0 +1,1 @@
+.rel-wrap{display:flex;flex-wrap:wrap}.rel-chip{margin:0 14rpx 14rpx 0;padding:16rpx 30rpx}.btn-row{margin-top:8rpx}.half{flex:1;margin:0 8rpx}.kin-term{margin-top:14rpx}

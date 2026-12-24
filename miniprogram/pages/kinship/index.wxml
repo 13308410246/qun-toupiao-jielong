@@ -1,0 +1,13 @@
+<view class="create-head"><view class="tile tile-4 create-head-icon">👪</view><view><view class="create-head-title">亲戚称呼</view><view class="create-head-sub">过年走亲戚，不叫错人</view></view></view>
+
+<view class="card">
+  <view class="label">他是我的…（依次点选关系）</view>
+  <view class="rel-wrap"><view wx:for="{{rels}}" wx:key="key" class="radio-chip rel-chip" data-k="{{item.key}}" bindtap="add">{{item.label}}</view></view>
+  <view class="row btn-row"><button class="btn-plain half" bindtap="back">退一步</button><button class="btn-plain half" bindtap="clear">清空重来</button></view>
+</view>
+<view class="card result-card center">
+  <view class="muted">{{chainText ? '我的' + chainText : '先点选关系，例如：爸爸 → 哥哥'}}</view>
+  <view class="result-num kin-term" wx:if="{{term}}">叫「{{term}}」</view>
+  <view class="muted" wx:if="{{unknown}}">这个组合各地叫法不一，建议按辈分称呼，或问问家里长辈</view>
+</view>
+<ad-banner></ad-banner>

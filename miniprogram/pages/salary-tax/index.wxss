@@ -1,0 +1,1 @@
+.sum-row{padding:16rpx 0;border-top:2rpx solid var(--hairline);margin-top:16rpx}.sum-val{font-weight:700;font-size:30rpx}
