@@ -101,6 +101,6 @@ Page({
   },
   onShareAppMessage() {
     const act = this.data.act || {};
-    return { title: act.title || '群投票接龙', path: '/pages/activity/index?token=' + this.token };
+    return { title: act.title || '有点用鸭', path: '/pages/activity/index?token=' + this.token };
   }
 });

@@ -1,0 +1,9 @@
+<view
+  class="tool-icon tool-icon--{{tone}}"
+  style="{{boxStyle}}"
+  aria-hidden="true"
+>
+  <view class="tool-icon__spark"></view>
+  <text class="tool-icon__glyph">{{glyph}}</text>
+  <view class="tool-icon__beak"></view>
+</view>

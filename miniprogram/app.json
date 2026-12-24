@@ -23,7 +23,7 @@
   ],
   "window": {
     "navigationBarTextStyle": "black",
-    "navigationBarTitleText": "群投票接龙",
+    "navigationBarTitleText": "有点用鸭",
     "navigationBarBackgroundColor": "#FFFFFF",
     "backgroundColor": "#FFF9EE"
   },
@@ -38,26 +38,26 @@
       {
         "pagePath": "pages/index/index",
         "text": "首页",
-        "iconPath": "images/tab/home.png",
-        "selectedIconPath": "images/tab/home-on.png"
+        "iconPath": "assets/tab/home.png",
+        "selectedIconPath": "assets/tab/home-active.png"
       },
       {
         "pagePath": "pages/tools/index",
         "text": "工具",
-        "iconPath": "images/tab/tools.png",
-        "selectedIconPath": "images/tab/tools-on.png"
+        "iconPath": "assets/tab/tools.png",
+        "selectedIconPath": "assets/tab/tools-active.png"
       },
       {
         "pagePath": "pages/records/index",
         "text": "记录",
-        "iconPath": "images/tab/records.png",
-        "selectedIconPath": "images/tab/records-on.png"
+        "iconPath": "assets/tab/records.png",
+        "selectedIconPath": "assets/tab/records-active.png"
       },
       {
         "pagePath": "pages/mine/index",
         "text": "我的",
-        "iconPath": "images/tab/mine.png",
-        "selectedIconPath": "images/tab/mine-on.png"
+        "iconPath": "assets/tab/mine.png",
+        "selectedIconPath": "assets/tab/mine-active.png"
       }
     ]
   }

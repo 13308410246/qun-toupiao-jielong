@@ -84,8 +84,8 @@ async function main() {
   }
   // 首页入口与 app.json 页面一致
   const appJson = JSON.parse(fs.readFileSync(path.join(FE, 'app.json'), 'utf8'));
-  const indexWxml = fs.readFileSync(path.join(FE, 'pages', 'index', 'index.wxml'), 'utf8');
-  const entryUrls = [...new Set([...indexWxml.matchAll(/data-url="\/pages\/([^/]+)\/index"/g)]
+  const indexJs = fs.readFileSync(path.join(FE, 'pages', 'index', 'index.js'), 'utf8');
+  const entryUrls = [...new Set([...indexJs.matchAll(/url: '\/pages\/([^/]+)\/index'/g)]
     .map((m) => 'pages/' + m[1] + '/index'))]
     .filter((u) => !['pages/mine/index', 'pages/records/index', 'pages/tools/index'].includes(u));
   assert('首页 12 个工具入口均已注册页面', entryUrls.length === 12

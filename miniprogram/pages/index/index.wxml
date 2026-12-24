@@ -1,51 +1,110 @@
-<!-- 首页：紧凑 hero + 四主操作（固定位）+ 一个动态位 + 十二工具双列卡 -->
-<view class="hero pop-in">
-  <view class="hero-main">
-    <view class="hero-brand">群投票接龙</view>
-    <view class="hero-greet">嗨，今天想和群友一起做点什么？</view>
-  </view>
-  <view class="duck"><view class="duck-tuft"></view><view class="duck-head"></view><view class="duck-eye duck-eye-l"></view><view class="duck-eye duck-eye-r"></view><view class="duck-blush duck-blush-l"></view><view class="duck-blush duck-blush-r"></view><view class="duck-beak"></view><view class="duck-wing duck-wing-l"></view><view class="duck-wing duck-wing-r"></view></view>
-</view>
-
-<view class="quick-row">
-  <view class="quick-card quick-1" bindtap="go" data-url="/pages/create-vote/index"><view class="quick-emoji">📊</view><view class="quick-name">群投票</view></view>
-  <view class="quick-card quick-2" bindtap="go" data-url="/pages/create-signup/index"><view class="quick-emoji">📝</view><view class="quick-name">报名接龙</view></view>
-  <view class="quick-card quick-3" bindtap="go" data-url="/pages/create-draw/index"><view class="quick-emoji">🎁</view><view class="quick-name">随机抽奖</view></view>
-  <view class="quick-card quick-4" bindtap="go" data-url="/pages/truth-dare/index"><view class="quick-emoji">💬</view><view class="quick-name">真心话</view></view>
-</view>
-
-<!-- 动态位：最多一张进行中活动继续卡，关掉本会话不回填；错误条内嵌不清空 -->
-<view class="error-bar" wx:if="{{loadError}}" style="margin-left:20rpx;margin-right:20rpx;">
-  <text class="error-bar-text">进行中活动没加载出来</text>
-  <text class="error-retry" bindtap="retryContinue">重试</text>
-</view>
-<view class="continue-card" wx:if="{{continueItem}}" bindtap="open" data-token="{{continueItem.share_token}}">
-  <view class="continue-main">
-    <view class="continue-kicker">进行中 · 接着看</view>
-    <view class="continue-title">{{continueItem.title}}</view>
-    <view class="continue-meta">
-      <text class="tag">{{continueItem.type_label}}</text>
-      <text>{{continueItem.participant_count}} 人参与</text>
-      <text wx:if="{{continueItem.deadline_text}}"> · {{continueItem.deadline_text}}</text>
+<!-- 复刻 Miles 有点用鸭主页：品牌 hero → 胶囊搜索 → 四主动作 → 动态位 → 最近使用 → 分类手风琴 → 查看全部工具 -->
+<view class="u-page page">
+  <view class="hero">
+    <image class="hero__image" src="/assets/home/hero-duck.webp" mode="aspectFill" aria-hidden="true"></image>
+    <view class="hero__shade" aria-hidden="true"></view>
+    <view class="hero__text">
+      <view class="brand-row">
+        <text class="brand">有点用鸭</text>
+        <view class="brand-dot" aria-hidden="true"></view>
+      </view>
+      <text class="hero__greeting">嗨，今天想让鸭鸭帮你做什么呀？</text>
+      <text class="hero__sub">分账、投票、记录……生活小事，交给鸭鸭</text>
     </view>
   </view>
-  <text class="continue-arrow">›</text>
-  <view class="continue-close" catchtap="closeContinue">✕</view>
-</view>
 
-<view class="tool-grid">
-  <view class="tool-cell" bindtap="go" data-url="/pages/create-vote/index"><view class="card tool-card"><view class="tile tile-1">📊</view><view class="tool-name">群投票</view><view class="muted tool-desc">聚餐吃什么、时间定哪天</view></view></view>
-  <view class="tool-cell" bindtap="go" data-url="/pages/create-signup/index"><view class="card tool-card"><view class="tile tile-2">📝</view><view class="tool-name">报名接龙</view><view class="muted tool-desc">活动报名、名单统计</view></view></view>
-  <view class="tool-cell" bindtap="go" data-url="/pages/create-draw/index"><view class="card tool-card"><view class="tile tile-3">🎁</view><view class="tool-name">随机抽奖</view><view class="muted tool-desc">后端随机开奖、结果可复核</view></view></view>
-  <view class="tool-cell" bindtap="go" data-url="/pages/create-form/index"><view class="card tool-card"><view class="tile tile-4">📋</view><view class="tool-name">收集表</view><view class="muted tool-desc">收集尺码信息、汇总导出</view></view></view>
-  <view class="tool-cell" bindtap="go" data-url="/pages/create-checkin/index"><view class="card tool-card"><view class="tile tile-5">📅</view><view class="tool-name">群打卡</view><view class="muted tool-desc">每日打卡、连续天数</view></view></view>
-  <view class="tool-cell" bindtap="go" data-url="/pages/create-grouping/index"><view class="card tool-card"><view class="tile tile-6">👥</view><view class="tool-name">随机分组</view><view class="muted tool-desc">名单打乱、公平分队</view></view></view>
-  <view class="tool-cell" bindtap="go" data-url="/pages/create-ledger/index"><view class="card tool-card"><view class="tile tile-1">🧾</view><view class="tool-name">AA记账</view><view class="muted tool-desc">记账分摊、自动结算</view></view></view>
-  <view class="tool-cell" bindtap="go" data-url="/pages/wheel/index"><view class="card tool-card"><view class="tile tile-2">🎡</view><view class="tool-name">决定转盘</view><view class="muted tool-desc">选不出来、转一下</view></view></view>
-  <view class="tool-cell" bindtap="go" data-url="/pages/create-freetime/index"><view class="card tool-card"><view class="tile tile-3">🕐</view><view class="tool-name">空闲对照</view><view class="muted tool-desc">勾空闲时段、找最佳时间</view></view></view>
-  <view class="tool-cell" bindtap="go" data-url="/pages/create-checklist/index"><view class="card tool-card"><view class="tile tile-4">✅</view><view class="tool-name">共享清单</view><view class="muted tool-desc">购物待办、共同勾选</view></view></view>
-  <view class="tool-cell" bindtap="go" data-url="/pages/truth-dare/index"><view class="card tool-card"><view class="tile tile-5">💬</view><view class="tool-name">真心话大冒险</view><view class="muted tool-desc">群聚会抽一题</view></view></view>
-  <view class="tool-cell" bindtap="go" data-url="/pages/text-emoji/index"><view class="card tool-card"><view class="tile tile-6">😀</view><view class="tool-name">文字表情包</view><view class="muted tool-desc">打字做图、发到群里</view></view></view>
-</view>
+  <view class="search">
+    <view class="search__icon" aria-hidden="true"></view>
+    <input class="search__input" value="{{search.query}}" placeholder="{{searchPlaceholder}}" placeholder-class="search__placeholder" confirm-type="search" bindinput="onSearchInput" />
+    <view wx:if="{{search.active}}" class="search__clear" hover-class="search__clear--pressed" bindtap="onClearSearch">×</view>
+  </view>
 
-<ad-banner></ad-banner>
+  <view wx:if="{{search.active}}" class="results">
+    <view wx:for="{{search.rows}}" wx:key="id" class="result" hover-class="result--pressed" data-tool="{{item.id}}" bindtap="onToolTap">
+      <view class="result__head">
+        <ui-tool-icon glyph="{{item.glyph}}" tone="{{item.tone}}" size="{{40}}"></ui-tool-icon>
+        <text class="result__name">{{item.name}}</text>
+        <text class="result__category">{{item.category}}</text>
+      </view>
+      <text class="result__purpose">{{item.purpose}}</text>
+    </view>
+    <view wx:if="{{search.showNoResult}}" class="empty">
+      <image class="empty__duck" src="/assets/home/hero-duck.webp" mode="aspectFill"></image>
+      <text class="empty__title">没找到，试试“分账”或“投票”</text>
+      <text class="empty__hint">也可以直接浏览下面的分类</text>
+    </view>
+  </view>
+
+  <block wx:else>
+    <view class="actions">
+      <view wx:for="{{actions}}" wx:key="id" class="action action--{{index % 4}} stagger-{{index}}" hover-class="action--pressed" data-tool="{{item.id}}" bindtap="onToolTap">
+        <ui-tool-icon glyph="{{item.glyph}}" tone="{{item.tone}}" size="{{28}}"></ui-tool-icon>
+        <text class="action__label">{{item.name}}</text>
+        <view class="action__chev" aria-hidden="true">›</view>
+      </view>
+    </view>
+
+    <view class="error-bar" wx:if="{{loadError}}">
+      <text>进行中活动没加载出来</text>
+      <text class="error-retry" bindtap="retryContinue">重试</text>
+    </view>
+    <view wx:if="{{continueItem}}" class="resume">
+      <view class="resume__main" bindtap="open" data-token="{{continueItem.share_token}}">
+        <text class="resume__action">进行中 · {{continueItem.title}}</text>
+        <text class="resume__status">{{continueItem.type_label}} · {{continueItem.participant_count}} 人参与{{continueItem.deadline_text ? ' · ' + continueItem.deadline_text : ''}}</text>
+      </view>
+      <view class="resume__close" hover-class="resume__close--pressed" catchtap="closeContinue">×</view>
+    </view>
+
+    <view wx:if="{{hasRecent}}" class="recent">
+      <view class="section-head">
+        <view class="section-head__dot section-head__dot--orange" aria-hidden="true"></view>
+        <text class="section-title">最近使用</text>
+      </view>
+      <view class="recent__list">
+        <view wx:for="{{recent}}" wx:key="id" class="recent__item recent__item--{{index % 4}}" hover-class="recent__item--pressed" data-tool="{{item.id}}" bindtap="onToolTap">
+          <ui-tool-icon glyph="{{item.glyph}}" tone="{{item.tone}}" size="{{26}}"></ui-tool-icon>
+          <text class="recent__label">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-head section-head--toolbox">
+      <view class="section-head__dot" aria-hidden="true"></view>
+      <text class="section-title">鸭鸭工具箱</text>
+      <text class="section-sub">点开一类慢慢挑</text>
+    </view>
+    <view class="category-cards">
+      <view wx:for="{{categoryCards}}" wx:key="name" class="category-card category-card--tone-{{item.tone}}{{item.expanded ? ' category-card--expanded' : ''}}">
+        <view class="category-card__head category-card__head--has-image" hover-class="category-card__head--pressed" data-category="{{item.name}}" bindtap="onCategoryTap">
+          <image class="category-card__image" src="{{item.image}}" mode="aspectFill" lazy-load="{{true}}" aria-hidden="true"></image>
+          <view class="category-card__shade" aria-hidden="true"></view>
+          <view class="category-card__text">
+            <view class="category-card__title-row">
+              <text class="category-card__name">{{item.name}}</text>
+              <text class="category-card__count">{{item.toolCount}} 个工具</text>
+            </view>
+            <text class="category-card__desc">{{item.desc}}</text>
+          </view>
+          <view class="category-card__arrow" aria-hidden="true">›</view>
+        </view>
+        <view wx:if="{{item.expanded}}" class="category-card__tools">
+          <view wx:for="{{item.tools}}" wx:for-item="tool" wx:for-index="toolIndex" wx:key="id" class="chip tool-card chip--{{toolIndex % 4}}" hover-class="chip--pressed" data-tool="{{tool.id}}" bindtap="onToolTap">
+            <view class="tool-card__icon">
+              <ui-tool-icon glyph="{{tool.glyph}}" tone="{{tool.tone}}" size="{{40}}"></ui-tool-icon>
+            </view>
+            <view class="tool-card__text">
+              <text class="chip__label">{{tool.name}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="more" hover-class="more--pressed" bindtap="onOpenHub">
+      <text class="more__label">查看全部工具</text>
+      <view class="more__arrow" aria-hidden="true">›</view>
+    </view>
+  </block>
+  <ad-banner></ad-banner>
+</view>

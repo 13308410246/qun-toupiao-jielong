@@ -50,13 +50,13 @@
   </view>
   <view class="scan-row" bindtap="toggleAbout">
     <view class="tile tile-sm tile-1">😀</view>
-    <view class="scan-main"><view class="scan-name">关于群投票接龙</view><view class="scan-desc">给微信群用的轻量协作工具</view></view>
+    <view class="scan-main"><view class="scan-name">关于有点用鸭</view><view class="scan-desc">给微信群用的轻量协作工具</view></view>
     <text class="scan-arrow">{{aboutOpen ? '⌄' : '›'}}</text>
   </view>
 </view>
 
 <view class="card about-card" wx:if="{{aboutOpen}}">
-  <view class="section-title">关于群投票接龙</view>
+  <view class="section-title">关于有点用鸭</view>
   <view class="muted about-text">给微信群用的轻量协作工具：投票、报名接龙、抽奖、收集表、打卡、分组、记账等，发起后分享到群即可参与。只收集实现功能必需的数据，活动明细到期自动清理。</view>
 </view>
 
