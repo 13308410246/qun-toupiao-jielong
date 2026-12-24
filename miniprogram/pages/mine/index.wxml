@@ -1,10 +1,63 @@
-<!-- 我的：设置与协议 -->
-<view class="card menu-card" bindtap="goAgreement">
-  <text>隐私政策与用户协议</text>
-  <text class="menu-arrow">›</text>
+<!-- 我的：hero + 数据概览 + 发丝菜单行 + 关于（有点用鸭布局；无头像昵称授权、无手机号） -->
+<view class="hero pop-in">
+  <view class="hero-main">
+    <view class="hero-brand">我的</view>
+    <view class="hero-greet">发起和参与的群活动，都在这里汇总</view>
+  </view>
+  <view class="duck"><view class="duck-tuft"></view><view class="duck-head"></view><view class="duck-eye duck-eye-l"></view><view class="duck-eye duck-eye-r"></view><view class="duck-blush duck-blush-l"></view><view class="duck-blush duck-blush-r"></view><view class="duck-beak"></view><view class="duck-wing duck-wing-l"></view><view class="duck-wing duck-wing-r"></view></view>
 </view>
-<view class="card about-card">
+
+<view class="error-bar" wx:if="{{loadError}}">
+  <text class="error-bar-text">数据没加载出来，已有内容先保留</text>
+  <text class="error-retry" bindtap="retry">重试</text>
+</view>
+
+<!-- 数据概览：加载前先骨架，不闪空数字 -->
+<view class="card skeleton-card" wx:if="{{!loaded}}">
+  <view class="sk-line sk-w40"></view>
+  <view class="sk-line sk-w80"></view>
+  <view class="sk-line sk-w60"></view>
+</view>
+<view class="card stat-card" wx:if="{{loaded}}">
+  <view class="stat-cell" bindtap="goRecords">
+    <view class="result-num stat-num">{{createdCount}}</view>
+    <view class="stat-label">我发起</view>
+  </view>
+  <view class="stat-divider"></view>
+  <view class="stat-cell" bindtap="goRecords">
+    <view class="result-num stat-num">{{joinedCount}}</view>
+    <view class="stat-label">我参与</view>
+  </view>
+  <view class="stat-divider"></view>
+  <view class="stat-cell" bindtap="goRecords">
+    <view class="result-num stat-num stat-num-active">{{activeCount}}</view>
+    <view class="stat-label">进行中</view>
+  </view>
+</view>
+<view class="empty-next mine-next" bindtap="goHome" wx:if="{{loaded && !createdCount && !joinedCount}}">还没有活动，去首页发起一个投票或接龙吧 ›</view>
+
+<!-- 菜单：发丝行扫读 -->
+<view class="card menu-list">
+  <view class="scan-row" bindtap="goRecords">
+    <view class="tile tile-sm tile-2">🕐</view>
+    <view class="scan-main"><view class="scan-name">我的记录</view><view class="scan-desc">我发起和我参与的活动</view></view>
+    <text class="scan-arrow">›</text>
+  </view>
+  <view class="scan-row" bindtap="goAgreement">
+    <view class="tile tile-sm tile-3">📋</view>
+    <view class="scan-main"><view class="scan-name">隐私政策与用户协议</view><view class="scan-desc">数据怎么收集、怎么清理</view></view>
+    <text class="scan-arrow">›</text>
+  </view>
+  <view class="scan-row" bindtap="toggleAbout">
+    <view class="tile tile-sm tile-1">😀</view>
+    <view class="scan-main"><view class="scan-name">关于群投票接龙</view><view class="scan-desc">给微信群用的轻量协作工具</view></view>
+    <text class="scan-arrow">{{aboutOpen ? '⌄' : '›'}}</text>
+  </view>
+</view>
+
+<view class="card about-card" wx:if="{{aboutOpen}}">
   <view class="section-title">关于群投票接龙</view>
   <view class="muted about-text">给微信群用的轻量协作工具：投票、报名接龙、抽奖、收集表、打卡、分组、记账等，发起后分享到群即可参与。只收集实现功能必需的数据，活动明细到期自动清理。</view>
 </view>
+
 <view class="quiet-note">个人主体 · 工具类小程序</view>

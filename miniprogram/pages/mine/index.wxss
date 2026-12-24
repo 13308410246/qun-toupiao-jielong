@@ -44,3 +44,14 @@
 .menu-card:active { opacity: 0.75; }
 .menu-arrow { color: var(--orange); font-size: 40rpx; font-weight: 700; }
 .about-text { margin-top: var(--sp-2); line-height: 1.7; font-size: 28rpx; }
+
+/* 我的页：数据概览 + 发丝菜单 */
+.stat-card { display: flex; align-items: center; padding: var(--sp-4) var(--card-pad); }
+.stat-cell { flex: 1; text-align: center; min-height: var(--h-touch); display: flex; flex-direction: column; justify-content: center; }
+.stat-cell:active { opacity: 0.65; }
+.stat-num { font-size: 56rpx; line-height: 1.2; }
+.stat-num-active { color: var(--orange); }
+.stat-label { color: var(--ink-72); font-size: 26rpx; margin-top: 6rpx; }
+.stat-divider { width: 2rpx; align-self: stretch; background: var(--hairline-weak); margin: 8rpx 0; }
+.mine-next { text-align: center; margin: 0 var(--page-margin); }
+.menu-list { padding: 8rpx var(--card-pad); }
