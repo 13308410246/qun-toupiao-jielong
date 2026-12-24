@@ -1,0 +1,19 @@
+<view class="create-head"><view class="tile tile-3 create-head-icon">🧵</view><view><view class="create-head-title">长图拼接</view><view class="create-head-sub">多张图竖着拼成长图</view></view></view>
+
+<view class="card">
+  <button class="btn-dashed" bindtap="pick">＋ 添加图片（最多 9 张，已选 {{images.length}}）</button>
+  <view class="thumb-wrap"><view wx:for="{{images}}" wx:key="src" class="thumb-box"><image class="thumb" src="{{item.src}}" mode="aspectFill"></image><text class="thumb-x" data-i="{{index}}" bindtap="del">×</text></view></view>
+  <view class="label">图片间距</view>
+  <view class="radio-row">
+    <view class="radio-chip {{gap===0?'on':''}}" data-g="0" bindtap="onGap">无缝</view>
+    <view class="radio-chip {{gap===12?'on':''}}" data-g="12" bindtap="onGap">小间距</view>
+    <view class="radio-chip {{gap===32?'on':''}}" data-g="32" bindtap="onGap">大间距</view>
+  </view>
+  <button class="btn-primary" bindtap="stitch" disabled="{{images.length<2 || busy}}">{{busy ? '拼接中…' : '拼成长图'}}</button>
+</view>
+<view class="card result-card" wx:if="{{out}}">
+  <image class="preview" src="{{out}}" mode="widthFix"></image>
+  <button class="btn-primary" bindtap="save">保存到相册</button>
+</view>
+<canvas type="2d" id="c" class="hidden-canvas"></canvas>
+<ad-banner></ad-banner>

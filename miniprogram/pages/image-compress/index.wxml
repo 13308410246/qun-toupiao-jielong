@@ -1,0 +1,17 @@
+<view class="create-head"><view class="tile tile-2 create-head-icon">🗜️</view><view><view class="create-head-title">图片压缩</view><view class="create-head-sub">本地压缩，图片不上传</view></view></view>
+
+<view class="card">
+  <button class="btn-dashed" bindtap="pick">{{src ? '换一张图片' : '＋ 选择图片'}}</button>
+  <image wx:if="{{src}}" class="preview" src="{{src}}" mode="aspectFit"></image>
+  <view class="muted center" wx:if="{{src}}">原图 {{origDim}} · {{origSize}}</view>
+  <view class="label">压缩程度</view>
+  <view class="radio-row"><view wx:for="{{levels}}" wx:key="name" class="radio-chip {{level===index?'on':''}}" data-i="{{index}}" bindtap="onLevel">{{item.name}}</view></view>
+  <button class="btn-primary" bindtap="compress" disabled="{{!src || busy}}">{{busy ? '压缩中…' : '开始压缩'}}</button>
+</view>
+<view class="card result-card" wx:if="{{out}}">
+  <image class="preview" src="{{out}}" mode="aspectFit"></image>
+  <view class="muted center">压缩后 {{outDim}} · {{outSize}}<text wx:if="{{savedPct}}">，减小 {{savedPct}}</text></view>
+  <button class="btn-primary" bindtap="save">保存到相册</button>
+</view>
+<canvas type="2d" id="c" class="hidden-canvas"></canvas>
+<ad-banner></ad-banner>

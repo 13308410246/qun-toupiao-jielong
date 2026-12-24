@@ -58,7 +58,10 @@
     <view class="scan-row" bindtap="go" data-url="/pages/kinship/index"><view class="tile tile-sm tile-4">👪</view><view class="scan-main"><view class="scan-name">亲戚称呼</view><view class="scan-desc">走亲戚不叫错人</view></view><text class="scan-arrow">›</text></view>
     <view class="scan-row" bindtap="go" data-url="/pages/mortgage/index"><view class="tile tile-sm tile-1">🏠</view><view class="scan-main"><view class="scan-name">房贷月供</view><view class="scan-desc">等额本息、本金算清</view></view><text class="scan-arrow">›</text></view>
     <view class="scan-row" bindtap="go" data-url="/pages/salary-tax/index"><view class="tile tile-sm tile-5">💰</view><view class="scan-main"><view class="scan-name">工资个税</view><view class="scan-desc">到手工资一键算</view></view><text class="scan-arrow">›</text></view>
-  </view>
+      <view class="scan-row" bindtap="go" data-url="/pages/image-compress/index"><view class="tile tile-sm tile-2">🗜️</view><view class="scan-main"><view class="scan-name">图片压缩</view><view class="scan-desc">本地压缩，图片不上传</view></view><text class="scan-arrow">›</text></view>
+    <view class="scan-row" bindtap="go" data-url="/pages/image-stitch/index"><view class="tile tile-sm tile-3">🧵</view><view class="scan-main"><view class="scan-name">长图拼接</view><view class="scan-desc">多张图拼成长图</view></view><text class="scan-arrow">›</text></view>
+    <view class="scan-row" bindtap="go" data-url="/pages/image-grid/index"><view class="tile tile-sm tile-5">🔳</view><view class="scan-main"><view class="scan-name">九宫格切图</view><view class="scan-desc">切九张发朋友圈</view></view><text class="scan-arrow">›</text></view>
+</view>
 </view>
 
 <view class="quiet-note">发起后分享到群，群友点开就能参与</view>
