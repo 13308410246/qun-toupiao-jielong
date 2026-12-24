@@ -17,7 +17,7 @@
     </radio-group>
     <view wx:if="{{mode==='list'}}">
       <view class="label">参与名单（每行一个）</view>
-      <textarea class="input" placeholder="张三&#10;李四&#10;王五" placeholder-class="input-placeholder" bindinput="onNames"></textarea>
+      <textarea class="input" placeholder="每行一人，例如：张三、李四、王五" placeholder-class="input-placeholder" bindinput="onNames"></textarea>
     </view>
   </view>
 
