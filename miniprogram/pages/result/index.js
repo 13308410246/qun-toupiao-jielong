@@ -26,18 +26,58 @@ function prepare(act) {
   return act;
 }
 
+// 群投票展示预处理（WXML 不能调函数）：模式/匿名/可见性文案、总票数、我的选择、领先标记、截止时间
+function prepareVote(act) {
+  if (!act || act.type !== 'vote') return act;
+  const cfg = act.config || {};
+  const opts = act.options || [];
+  const myIds = ((act.my_participation && act.my_participation.payload &&
+    act.my_participation.payload.option_ids) || []).map(Number);
+  act.my_option_ids = myIds;
+  act.vote_mode_text = cfg.mode === 'multiple'
+    ? '多选 · 最多选 ' + (cfg.maxChoices || opts.length) + ' 项' : '单选';
+  act.vote_anon_text = cfg.anonymous ? '匿名投票' : '实名投票';
+  act.vote_visibility_text = cfg.resultVisibility === 'after_deadline' ? '截止后公布结果' : '投票后可见结果';
+  act.results_hidden = opts.length > 0 && opts.every((o) => o.vote_count === null || o.vote_count === undefined);
+  act.total_votes = act.results_hidden ? null : opts.reduce((s, o) => s + (o.vote_count || 0), 0);
+  const max = opts.reduce((m, o) => Math.max(m, o.vote_count || 0), 0);
+  opts.forEach((o) => {
+    o.is_mine = myIds.indexOf(Number(o.id)) !== -1;
+    o.is_leading = !act.results_hidden && max > 0 && o.vote_count === max;
+  });
+  if (act.deadline) {
+    const d = new Date(act.deadline);
+    const pad = (n) => (n < 10 ? '0' : '') + n;
+    act.deadline_text = (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+    const diff = d.getTime() - Date.now();
+    if (diff <= 0) act.remaining_text = '已截止';
+    else if (diff >= 86400000) act.remaining_text = '还剩 ' + Math.ceil(diff / 86400000) + ' 天';
+    else if (diff >= 3600000) act.remaining_text = '还剩 ' + Math.ceil(diff / 3600000) + ' 小时';
+    else act.remaining_text = '还剩 ' + Math.max(1, Math.ceil(diff / 60000)) + ' 分钟';
+  }
+  return act;
+}
+
 Page({
-  data: { act: null, draw: null },
-  onLoad(q) { this.token = q.token; },
+  data: { act: null, draw: null, loading: true, loadError: '' },
+  onLoad(q) {
+    this.token = q.token;
+    if (!this.token) this.setData({ loading: false, loadError: '链接不完整，无法打开这个活动' });
+  },
   onShow() { this.load(); },
   load() {
+    if (!this.token) { this.setData({ loading: false, loadError: '链接不完整，无法打开这个活动' }); return; }
+    this.setData({ loading: !this.data.act, loadError: '' });
     api.request('GET', '/activities/' + this.token).then((act) => {
-      this.setData({ act: prepare(act) });
+      this.setData({ act: prepareVote(prepare(act)), loading: false, loadError: '' });
       if (act.type === 'draw') {
         api.request('GET', '/activities/' + act.id + '/draw-result')
           .then((draw) => this.setData({ draw })).catch(() => this.setData({ draw: null }));
       }
-    }).catch(api.toastError);
+    }).catch((e) => {
+      this.setData({ loading: false, loadError: (e && e.message) || '加载失败，请检查网络后重试' });
+      if (this.data.act) api.toastError(e);
+    });
   },
   doDraw() {
     api.request('POST', '/activities/' + this.data.act.id + '/draw', {})

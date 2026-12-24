@@ -8,18 +8,20 @@
   </view>
 
   <view class="card">
-    <view class="label">投票标题</view>
+    <view class="label-row"><view class="label no-margin">投票标题</view><text class="field-count">{{title.length}}/50</text></view>
     <input class="input" placeholder="例如：周末聚餐吃什么" placeholder-class="input-placeholder" maxlength="50" bindinput="onTitle"/>
     <view class="label">说明（可选）</view>
     <input class="input" placeholder="补充说明" placeholder-class="input-placeholder" maxlength="200" bindinput="onDesc"/>
   </view>
 
   <view class="card">
-    <view class="label">选项</view>
+    <view class="label">选项（{{options.length}}/20）</view>
     <view wx:for="{{options}}" wx:key="index" class="option-row">
       <view class="seq seq-blue">{{index+1}}</view>
       <input class="input opt" placeholder="选项{{index+1}}" placeholder-class="input-placeholder" maxlength="30" value="{{item}}" data-i="{{index}}" bindinput="onOption"/>
-      <text class="del-btn" data-i="{{index}}" bindtap="delOption">删除</text>
+      <text class="move-btn {{index===0 ? 'disabled' : ''}}" data-i="{{index}}" data-dir="-1" bindtap="moveOption">↑</text>
+      <text class="move-btn {{index===options.length-1 ? 'disabled' : ''}}" data-i="{{index}}" data-dir="1" bindtap="moveOption">↓</text>
+      <text class="del-btn" wx:if="{{options.length>2}}" data-i="{{index}}" bindtap="delOption">删除</text>
     </view>
     <button class="btn-dashed add-btn" bindtap="addOption">＋ 添加选项</button>
   </view>
@@ -30,9 +32,26 @@
       <label class="radio-chip {{mode==='single' ? 'on' : ''}}"><radio value="single" color="#8FD8B8" checked="{{mode==='single'}}"/>单选</label>
       <label class="radio-chip {{mode==='multiple' ? 'on' : ''}}"><radio value="multiple" color="#8FD8B8" checked="{{mode==='multiple'}}"/>多选</label>
     </radio-group>
+    <view class="max-row" wx:if="{{mode==='multiple'}}">
+      <view>
+        <view class="switch-title">最多可选</view>
+        <view class="switch-sub">每人最多能选几项</view>
+      </view>
+      <view class="stepper">
+        <text class="step-btn" data-dir="-1" bindtap="stepMax">−</text>
+        <input class="step-input" type="number" value="{{maxChoices}}" bindchange="onMaxChoices"/>
+        <text class="step-btn" data-dir="1" bindtap="stepMax">＋</text>
+      </view>
+    </view>
     <view class="switch-group">
-      <view class="switch-row"><text>匿名投票</text><switch color="#8FD8B8" bindchange="onAnonymous"/></view>
-      <view class="switch-row"><text>截止后才显示结果</text><switch color="#8FD8B8" bindchange="onAfterDeadline"/></view>
+      <view class="switch-row">
+        <view><view class="switch-title">匿名投票</view><view class="switch-sub">不显示谁投了哪一项</view></view>
+        <switch color="#8FD8B8" bindchange="onAnonymous"/>
+      </view>
+      <view class="switch-row">
+        <view><view class="switch-title">截止后才显示结果</view><view class="switch-sub">截止前谁都看不到票数</view></view>
+        <switch color="#8FD8B8" bindchange="onAfterDeadline"/>
+      </view>
     </view>
     <view class="label">截止时间</view>
     <picker range="{{deadlines}}" range-key="label" value="{{deadlineIdx}}" bindchange="onDeadline">
@@ -42,5 +61,5 @@
 </view>
 
 <view class="footer-bar">
-  <button class="btn-primary" bindtap="submit">创建投票</button>
+  <button class="btn-primary" disabled="{{submitting}}" bindtap="submit">{{submitting ? '创建中…' : '创建投票'}}</button>
 </view>

@@ -33,6 +33,37 @@ function prepare(act) {
   }
   return act;
 }
+// 群投票展示预处理（WXML 不能调函数）：模式/匿名/可见性文案、总票数、我的选择、领先标记、截止时间
+function prepareVote(act) {
+  if (!act || act.type !== 'vote') return act;
+  const cfg = act.config || {};
+  const opts = act.options || [];
+  const myIds = ((act.my_participation && act.my_participation.payload &&
+    act.my_participation.payload.option_ids) || []).map(Number);
+  act.my_option_ids = myIds;
+  act.vote_mode_text = cfg.mode === 'multiple'
+    ? '多选 · 最多选 ' + (cfg.maxChoices || opts.length) + ' 项' : '单选';
+  act.vote_anon_text = cfg.anonymous ? '匿名投票' : '实名投票';
+  act.vote_visibility_text = cfg.resultVisibility === 'after_deadline' ? '截止后公布结果' : '投票后可见结果';
+  act.results_hidden = opts.length > 0 && opts.every((o) => o.vote_count === null || o.vote_count === undefined);
+  act.total_votes = act.results_hidden ? null : opts.reduce((s, o) => s + (o.vote_count || 0), 0);
+  const max = opts.reduce((m, o) => Math.max(m, o.vote_count || 0), 0);
+  opts.forEach((o) => {
+    o.is_mine = myIds.indexOf(Number(o.id)) !== -1;
+    o.is_leading = !act.results_hidden && max > 0 && o.vote_count === max;
+  });
+  if (act.deadline) {
+    const d = new Date(act.deadline);
+    const pad = (n) => (n < 10 ? '0' : '') + n;
+    act.deadline_text = (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+    const diff = d.getTime() - Date.now();
+    if (diff <= 0) act.remaining_text = '已截止';
+    else if (diff >= 86400000) act.remaining_text = '还剩 ' + Math.ceil(diff / 86400000) + ' 天';
+    else if (diff >= 3600000) act.remaining_text = '还剩 ' + Math.ceil(diff / 3600000) + ' 小时';
+    else act.remaining_text = '还剩 ' + Math.max(1, Math.ceil(diff / 60000)) + ' 分钟';
+  }
+  return act;
+}
 function ledgerMembers(act, extra) {
   const seen = {}; const list = [];
   const push = (name) => { if (name && !seen[name]) { seen[name] = true; list.push(name); } };
@@ -43,16 +74,27 @@ function ledgerMembers(act, extra) {
 }
 
 Page({
-  data: { act: null, selected: {}, name: '', count: 1, remark: '',
+  data: { act: null, loading: true, loadError: '', submitting: false, selected: {}, name: '', count: 1, remark: '',
           formAnswers: [], checkinName: '',
           members: [], payer: '', amount: '', ledgerRemark: '', selectedMembers: {}, newMember: '',
           freetimeName: '', mySlots: {}, checklistText: '', checklistName: '' },
-  onLoad(q) { this.token = q.token; this.load(); },
+  onLoad(q) {
+    this.token = q.token;
+    if (!this.token) { this.setData({ loading: false, loadError: '链接不完整，无法打开这个活动' }); return; }
+    this.load();
+  },
   onShow() { if (this.token) this.load(); },
   load() {
+    if (!this.token) { this.setData({ loading: false, loadError: '链接不完整，无法打开这个活动' }); return; }
+    this.setData({ loading: !this.data.act, loadError: '' });
     api.request('GET', '/activities/' + this.token).then((act) => {
-      prepare(act);
-      const patch = { act };
+      prepare(act); prepareVote(act);
+      const patch = { act, loading: false, loadError: '' };
+      if (act.type === 'vote' && act.my_participation) {
+        const sel = {};
+        (act.my_option_ids || []).forEach((id) => { sel[id] = true; });
+        patch.selected = sel;
+      }
       if (act.type === 'form' && act.config && act.config.fields &&
           this.data.formAnswers.length !== act.config.fields.length) {
         patch.formAnswers = act.config.fields.map(() => '');
@@ -66,18 +108,29 @@ Page({
         this._slotsInit = true;
       }
       this.setData(patch);
-    }).catch(api.toastError);
+    }).catch((e) => {
+      this.setData({ loading: false, loadError: (e && e.message) || '加载失败，请检查网络后重试' });
+      if (this.data.act) api.toastError(e);
+    });
   },
   toggleOption(e) {
+    const act = this.data.act;
+    if (!act || act.status !== 'active' || act.my_participation) return;
     const id = e.currentTarget.dataset.id;
     const sel = Object.assign({}, this.data.selected);
-    if (this.data.act.config.mode === 'single') { this.setData({ selected: { [id]: true } }); return; }
+    if (act.config.mode === 'single') { this.setData({ selected: { [id]: true } }); return; }
+    if (!sel[id]) {
+      const max = act.config.maxChoices || (act.options || []).length;
+      const chosen = Object.keys(sel).filter((k) => sel[k]).length;
+      if (chosen >= max) return wx.showToast({ title: '最多选 ' + max + ' 项', icon: 'none' });
+    }
     sel[id] = !sel[id]; this.setData({ selected: sel });
   },
   onName(e){this.setData({name:e.detail.value});},
   onCount(e){this.setData({count:Number(e.detail.value)||1});},
   onRemark(e){this.setData({remark:e.detail.value});},
   participate() {
+    if (this.data.submitting) return;
     const act = this.data.act; let body = {};
     if (act.type === 'vote') {
       body.option_ids = Object.keys(this.data.selected).filter((k) => this.data.selected[k]).map(Number);
@@ -86,8 +139,11 @@ Page({
       if (!this.data.name.trim()) return wx.showToast({title:'请填写姓名',icon:'none'});
       body = { name: this.data.name.trim(), count: this.data.count, remark: this.data.remark.trim() };
     }
+    this.setData({ submitting: true });
     api.request('POST', '/activities/' + act.id + '/participate', body)
-      .then(() => { wx.showToast({title:'参与成功'}); this.load(); }).catch(api.toastError);
+      .then(() => { wx.showToast({title: act.type === 'vote' ? '投票成功' : '参与成功'}); this.load(); })
+      .catch(api.toastError)
+      .finally(() => this.setData({ submitting: false }));
   },
   /* ---------- 收集表 ---------- */
   onAnswer(e){const a=this.data.formAnswers.slice();a[e.currentTarget.dataset.i]=e.detail.value;this.setData({formAnswers:a});},

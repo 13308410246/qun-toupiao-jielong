@@ -5,3 +5,21 @@
 .del-btn:active { opacity: 0.6; }
 .add-btn { margin-top: 4rpx; }
 .switch-group { margin-top: 20rpx; }
+
+.label-row { display: flex; align-items: center; justify-content: space-between; }
+.label.no-margin { margin-top: 0; }
+.field-count { color: var(--ink-52); font-size: 24rpx; }
+.move-btn { flex: none; color: var(--ink-72); font-size: 30rpx; padding: 16rpx 6rpx 16rpx 18rpx; }
+.move-btn:active { opacity: 0.6; }
+.move-btn.disabled { opacity: 0.25; }
+.max-row { display: flex; align-items: center; justify-content: space-between; margin-top: 24rpx; }
+.switch-title { font-size: 29rpx; }
+.switch-sub { color: var(--ink-52); font-size: 24rpx; margin-top: 4rpx; }
+.stepper { display: flex; align-items: center; }
+.step-btn {
+  width: 64rpx; height: 64rpx; line-height: 64rpx; text-align: center;
+  border: 2rpx solid var(--hairline); border-radius: 50%; background: var(--surface);
+  font-size: 32rpx; color: var(--ink);
+}
+.step-btn:active { opacity: 0.6; }
+.step-input { width: 84rpx; text-align: center; font-size: 32rpx; font-weight: 700; }

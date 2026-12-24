@@ -1,3 +1,11 @@
+<view class="card state-card" wx:if="{{loading && !act}}">
+  <view class="empty"><view class="duck"><view class="duck-tuft"></view><view class="duck-head"></view><view class="duck-eye duck-eye-l"></view><view class="duck-eye duck-eye-r"></view><view class="duck-blush duck-blush-l"></view><view class="duck-blush duck-blush-r"></view><view class="duck-beak"></view><view class="duck-wing duck-wing-l"></view><view class="duck-wing duck-wing-r"></view></view><view class="empty-text">正在加载…</view></view>
+</view>
+<view class="card state-card" wx:elif="{{loadError && !act}}">
+  <view class="empty"><view class="duck"><view class="duck-tuft"></view><view class="duck-head"></view><view class="duck-eye duck-eye-l"></view><view class="duck-eye duck-eye-r"></view><view class="duck-blush duck-blush-l"></view><view class="duck-blush duck-blush-r"></view><view class="duck-beak"></view><view class="duck-wing duck-wing-l"></view><view class="duck-wing duck-wing-r"></view></view><view class="empty-text">{{loadError}}</view>
+    <button class="btn-plain retry-btn" bindtap="load">重新加载</button>
+  </view>
+</view>
 <view wx:if="{{act}}">
   <!-- 标题区 -->
   <view class="card head-card">
@@ -17,20 +25,41 @@
     <view class="info-bar">
       <text class="tag {{act.status==='active' ? '' : 'tag-gray'}}">{{act.status==='active' ? '进行中' : '已结束'}}</text>
       <text class="info-text">{{act.participant_count}} 人已参与</text>
+      <text class="info-text deadline-info" wx:if="{{act.type==='vote' && act.deadline_text}}">{{act.deadline_text}} 截止 · {{act.remaining_text}}</text>
     </view>
   </view>
 
   <!-- 投票选项 -->
   <view class="card" wx:if="{{act.type==='vote'}}">
-    <view class="section-head"><view class="section-title">请选择</view></view>
-    <view wx:for="{{act.options}}" wx:key="id" class="option {{selected[item.id] ? 'on' : ''}}"
+    <view class="section-head">
+      <view class="section-title">{{act.my_participation ? '投票结果' : '请选择'}}</view>
+      <text class="muted" wx:if="{{act.total_votes!==null}}">共 {{act.total_votes}} 票</text>
+    </view>
+    <view class="vote-tags">
+      <text class="tag tag-blue">{{act.vote_mode_text}}</text>
+      <text class="tag tag-teal">{{act.vote_anon_text}}</text>
+      <text class="tag tag-orange">{{act.vote_visibility_text}}</text>
+    </view>
+    <view wx:for="{{act.options}}" wx:key="id" class="option {{selected[item.id] ? 'on' : ''}} {{act.my_participation || act.status!=='active' ? 'locked' : ''}}"
           data-id="{{item.id}}" bindtap="toggleOption">
       <view class="option-main">
         <view class="option-check">{{selected[item.id] ? '✓' : ''}}</view>
-        <text class="option-text">{{item.text}}</text>
+        <view class="option-body">
+          <view class="option-line">
+            <text class="option-text">{{item.text}}</text>
+            <text class="tag tag-orange mine-tag" wx:if="{{item.is_mine}}">我的选择</text>
+          </view>
+          <view class="bar vote-bar" wx:if="{{item.vote_count!==null}}"><view class="fill" style="width:{{item.percent||0}}%"></view></view>
+        </view>
       </view>
-      <text class="tag tag-blue" wx:if="{{item.vote_count!==null}}">{{item.vote_count}} 票</text>
+      <text class="tag tag-blue" wx:if="{{item.vote_count!==null}}">{{item.vote_count}} 票 {{item.percent||0}}%</text>
     </view>
+    <view class="empty" wx:if="{{!act.options.length}}">
+      <view class="duck"><view class="duck-tuft"></view><view class="duck-head"></view><view class="duck-eye duck-eye-l"></view><view class="duck-eye duck-eye-r"></view><view class="duck-blush duck-blush-l"></view><view class="duck-blush duck-blush-r"></view><view class="duck-beak"></view><view class="duck-wing duck-wing-l"></view><view class="duck-wing duck-wing-r"></view></view>
+      <view class="empty-text">这个投票还没有选项</view>
+    </view>
+    <view class="tip-box" wx:if="{{act.results_hidden}}">发起人设置了截止后公布结果，截止前看不到票数。</view>
+    <view class="tip-box" wx:if="{{act.status!=='active'}}">投票已结束，以上为最终结果。</view>
   </view>
 
   <!-- 接龙 / 抽奖名单与报名表单 -->
@@ -309,7 +338,7 @@
 
   <!-- 操作区 -->
   <view class="card action-card">
-    <button class="btn-primary" wx:if="{{act.status==='active' && !act.my_participation && (act.type==='vote' || act.type==='signup' || act.type==='draw')}}" bindtap="participate">提交参与</button>
+    <button class="btn-primary" wx:if="{{act.status==='active' && !act.my_participation && (act.type==='vote' || act.type==='signup' || act.type==='draw')}}" disabled="{{submitting}}" bindtap="participate">{{submitting ? '提交中…' : (act.type==='vote' ? '提交投票' : '提交参与')}}</button>
     <view class="joined-tip" wx:if="{{act.my_participation && (act.type==='vote' || act.type==='signup' || act.type==='draw')}}"><text class="joined-check">✓</text>你已参与</view>
     <button class="btn-plain action-btn" bindtap="goResult">查看结果</button>
     <button class="btn-plain action-btn" open-type="share">分享到群</button>

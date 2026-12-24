@@ -119,3 +119,15 @@
 .check-text { font-size: 29rpx; word-break: break-all; }
 .check-text.done { color: var(--ink-52); text-decoration: line-through; }
 .check-meta { margin-top: 4rpx; }
+
+/* ---------- 群投票深化 ---------- */
+.state-card { margin-top: 32rpx; }
+.retry-btn { margin-top: 32rpx; }
+.deadline-info { margin-left: 20rpx; }
+.vote-tags { margin-top: 20rpx; }
+.vote-tags .tag { margin-right: 14rpx; }
+.option.locked:active { opacity: 1; }
+.option-body { flex: 1; min-width: 0; }
+.option-line { display: flex; align-items: center; }
+.mine-tag { margin-left: 16rpx; flex: none; }
+.vote-bar { margin-top: 14rpx; }
