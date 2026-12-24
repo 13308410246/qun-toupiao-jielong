@@ -25,7 +25,13 @@
     "pages/anniversary/index",
     "pages/focus-timer/index",
     "pages/math-practice/index",
-    "pages/pickup-sign/index"
+    "pages/pickup-sign/index",
+    "pages/eat-what/index",
+    "pages/random-order/index",
+    "pages/unit-convert/index",
+    "pages/kinship/index",
+    "pages/mortgage/index",
+    "pages/salary-tax/index"
   ],
   "window": {
     "navigationBarTextStyle": "black",

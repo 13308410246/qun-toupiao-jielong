@@ -1,0 +1,24 @@
+<view class="create-head"><view class="tile tile-1 create-head-icon">🏠</view><view><view class="create-head-title">房贷月供</view><view class="create-head-sub">等额本息、本金，一键算清</view></view></view>
+
+<view class="card">
+  <view class="label">贷款金额（万元）</view>
+  <input class="input" type="digit" value="{{amount}}" bindinput="onAmount"/>
+  <view class="label">贷款年限：{{years}} 年</view>
+  <slider min="1" max="30" step="1" value="{{years}}" bindchange="onYears" activeColor="#FFD94D"/>
+  <view class="label">年利率（%）</view>
+  <input class="input" type="digit" value="{{rate}}" bindinput="onRate"/>
+  <view class="label">还款方式</view>
+  <view class="radio-row">
+    <view class="radio-chip {{method==='installment'?'on':''}}" data-m="installment" bindtap="onMethod">等额本息</view>
+    <view class="radio-chip {{method==='principal'?'on':''}}" data-m="principal" bindtap="onMethod">等额本金</view>
+  </view>
+</view>
+<view class="card result-card" wx:if="{{result}}">
+  <view class="muted center">{{method==='installment' ? '每月还款' : '首月还款（逐月递减）'}}</view>
+  <view class="result-num center">{{result.monthly}} 元</view>
+  <view class="muted center" wx:if="{{result.monthlyLast}}">末月 {{result.monthlyLast}} 元，每月少还约 {{result.decrease}} 元</view>
+  <view class="row sum-row"><text class="muted">总利息</text><text class="sum-val">{{result.totalInterest}} 元</text></view>
+  <view class="row sum-row"><text class="muted">还款总额（{{result.months}} 期）</text><text class="sum-val">{{result.totalPayment}} 元</text></view>
+</view>
+<view class="muted center">结果仅供参考，实际以银行合同为准</view>
+<ad-banner></ad-banner>

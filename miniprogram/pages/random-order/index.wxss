@@ -1,0 +1,1 @@
+.area{min-height:240rpx;padding:24rpx}.order-row{display:flex;align-items:center;padding:14rpx 0;border-bottom:2rpx solid var(--hairline)}.order-name{margin-left:20rpx;font-size:32rpx;font-weight:600}

@@ -19,15 +19,21 @@ const TOOLS = [
   { id: 'anniversary', name: '纪念日', category: '记录鸭', purpose: '倒计时、已过天数', glyph: '🎂', tone: 'blush', url: '/pages/anniversary/index', kw: '纪念日 生日 倒计时' },
   { id: 'focus', name: '专注计时', category: '学习鸭', purpose: '番茄钟专注', glyph: '🍅', tone: 'mint', url: '/pages/focus-timer/index', kw: '专注 番茄 计时' },
   { id: 'math', name: '口算练习', category: '学习鸭', purpose: '出题判分计分', glyph: '🧮', tone: 'lilac', url: '/pages/math-practice/index', kw: '口算 数学 练习' },
+  { id: 'eat', name: '吃什么', category: '一起玩鸭', purpose: '选不出来、鸭鸭拍板', glyph: '🍜', tone: 'peach', url: '/pages/eat-what/index', kw: '吃什么 吃饭 外卖 选菜' },
+  { id: 'order', name: '随机顺序', category: '一起玩鸭', purpose: '名单打乱、公平排序', glyph: '🔀', tone: 'sky', url: '/pages/random-order/index', kw: '随机 顺序 排序 名单 打乱' },
+  { id: 'unit', name: '单位换算', category: '生活鸭', purpose: '斤亩里英尺一键换', glyph: '📐', tone: 'mint', url: '/pages/unit-convert/index', kw: '单位 换算 斤 亩 长度 重量' },
+  { id: 'kinship', name: '亲戚称呼', category: '生活鸭', purpose: '走亲戚不叫错人', glyph: '👪', tone: 'blush', url: '/pages/kinship/index', kw: '亲戚 称呼 辈分 过年' },
+  { id: 'mortgage', name: '房贷月供', category: '办事鸭', purpose: '等额本息本金算清', glyph: '🏠', tone: 'butter', url: '/pages/mortgage/index', kw: '房贷 月供 贷款 利率' },
+  { id: 'salary', name: '工资个税', category: '办事鸭', purpose: '到手工资一键算', glyph: '💰', tone: 'lilac', url: '/pages/salary-tax/index', kw: '工资 个税 到手 五险一金' },
   { id: 'emoji', name: '文字表情包', category: '创作鸭', purpose: '打字做图、发到群里', glyph: '😂', tone: 'butter', url: '/pages/text-emoji/index', kw: '表情包 做图 文字' }
 ];
 const CATEGORIES = [
-  { name: '一起玩鸭', desc: '投票、接龙、抽奖、转盘、真心话', image: '/assets/home/category-play.webp', tone: 0 },
+  { name: '一起玩鸭', desc: '投票、接龙、吃什么、随机顺序', image: '/assets/home/category-play.webp', tone: 0 },
   { name: '爱你鸭', desc: '两个人的小事，慢慢来', image: '/assets/home/category-love.webp', tone: 3 },
-  { name: '办事鸭', desc: '文档转换、日常办事', image: '/assets/home/category-office.webp', tone: 1 },
+  { name: '办事鸭', desc: '房贷、工资个税、日常办事', image: '/assets/home/category-office.webp', tone: 1 },
   { name: '创作鸭', desc: '打字做表情包', image: '/assets/home/category-create.webp', tone: 2 },
   { name: '记录鸭', desc: '收集、打卡、清单、纪念日', image: '/assets/home/category-record.webp', tone: 1 },
-  { name: '生活鸭', desc: '分账、空闲、电费、尺码', image: '/assets/home/category-life.webp', tone: 0 },
+  { name: '生活鸭', desc: '分账、空闲、单位换算、亲戚称呼', image: '/assets/home/category-life.webp', tone: 0 },
   { name: '学习鸭', desc: '练习、记忆、专注', image: '/assets/home/category-study.webp', tone: 2 },
   { name: '我的鸭', desc: '收藏与个人小工具', image: '/assets/home/category-mine.webp', tone: 3 }
 ];

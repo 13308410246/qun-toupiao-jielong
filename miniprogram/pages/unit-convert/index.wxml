@@ -1,0 +1,17 @@
+<view class="create-head"><view class="tile tile-3 create-head-icon">📐</view><view><view class="create-head-title">单位换算</view><view class="create-head-sub">斤、亩、里、英尺，一键换算</view></view></view>
+
+<view class="card">
+  <view class="radio-row"><view wx:for="{{cats}}" wx:key="key" class="radio-chip {{cat===item.key?'on':''}}" data-c="{{item.key}}" bindtap="onCat">{{item.label}}</view></view>
+  <view class="label">数值</view>
+  <input class="input" type="digit" value="{{value}}" bindinput="onValue"/>
+  <view class="conv-row">
+    <picker class="conv-pick" range="{{units}}" range-key="label" value="{{fromIdx}}" bindchange="onFrom"><view class="input picker-row">{{units[fromIdx].label}}<text class="picker-arrow">›</text></view></picker>
+    <view class="swap" bindtap="swap">⇄</view>
+    <picker class="conv-pick" range="{{units}}" range-key="label" value="{{toIdx}}" bindchange="onTo"><view class="input picker-row">{{units[toIdx].label}}<text class="picker-arrow">›</text></view></picker>
+  </view>
+</view>
+<view class="card result-card center">
+  <view class="muted">{{value || 0}} {{units[fromIdx].label}} =</view>
+  <view class="result-num">{{result || '—'}} <text class="result-unit">{{units[toIdx].label}}</text></view>
+</view>
+<ad-banner></ad-banner>
