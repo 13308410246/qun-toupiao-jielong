@@ -34,7 +34,10 @@
     "pages/salary-tax/index",
     "pages/sticker-frame/index",
     "pages/newyear-card/index",
-    "pages/rotate-crop/index"
+    "pages/rotate-crop/index",
+    "pages/image-compress/index",
+    "pages/image-stitch/index",
+    "pages/image-grid/index"
   ],
   "window": {
     "navigationBarTextStyle": "black",

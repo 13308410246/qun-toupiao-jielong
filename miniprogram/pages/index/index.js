@@ -28,13 +28,16 @@ const TOOLS = [
   { id: 'emoji', name: '文字表情包', category: '创作鸭', purpose: '打字做图、发到群里', glyph: '😂', tone: 'butter', url: '/pages/text-emoji/index', kw: '表情包 做图 文字' },
   { id: 'sticker', name: '贴纸边框', category: '创作鸭', purpose: '给照片加个好看的框', glyph: '🖼️', tone: 'blush', url: '/pages/sticker-frame/index', kw: '边框 贴纸 照片 相框 图片' },
   { id: 'newyear', name: '新年祝福图', category: '创作鸭', purpose: '一键做祝福图发群里', glyph: '🧧', tone: 'peach', url: '/pages/newyear-card/index', kw: '新年 祝福 贺卡 过年 红包' },
-  { id: 'rotate', name: '图片旋转裁剪', category: '创作鸭', purpose: '转正照片、按比例裁', glyph: '✂️', tone: 'sky', url: '/pages/rotate-crop/index', kw: '旋转 裁剪 图片 照片 比例' }
+  { id: 'rotate', name: '图片旋转裁剪', category: '创作鸭', purpose: '转正照片、按比例裁', glyph: '✂️', tone: 'sky', url: '/pages/rotate-crop/index', kw: '旋转 裁剪 图片 照片 比例' },
+  { id: 'compress', name: '图片压缩', category: '创作鸭', purpose: '本地压缩不上传', glyph: '🗜️', tone: 'sky', url: '/pages/image-compress/index', kw: '压缩 图片 变小' },
+  { id: 'stitch', name: '长图拼接', category: '创作鸭', purpose: '多张拼成长图', glyph: '🧵', tone: 'mint', url: '/pages/image-stitch/index', kw: '长图 拼接 合并图片' },
+  { id: 'grid', name: '九宫格切图', category: '创作鸭', purpose: '切九张发朋友圈', glyph: '🔳', tone: 'lilac', url: '/pages/image-grid/index', kw: '九宫格 切图 朋友圈' },
 ];
 const CATEGORIES = [
   { name: '一起玩鸭', desc: '投票、接龙、吃什么、随机顺序', image: '/assets/home/category-play.webp', tone: 0 },
   { name: '爱你鸭', desc: '两个人的小事，慢慢来', image: '/assets/home/category-love.webp', tone: 3 },
   { name: '办事鸭', desc: '房贷、工资个税、日常办事', image: '/assets/home/category-office.webp', tone: 1 },
-  { name: '创作鸭', desc: '表情包、边框、祝福图、裁剪', image: '/assets/home/category-create.webp', tone: 2 },
+  { name: '创作鸭', desc: '表情包、压缩、长图、九宫格、祝福图', image: '/assets/home/category-create.webp', tone: 2 },
   { name: '记录鸭', desc: '收集、打卡、清单、纪念日', image: '/assets/home/category-record.webp', tone: 1 },
   { name: '生活鸭', desc: '分账、空闲、单位换算、亲戚称呼', image: '/assets/home/category-life.webp', tone: 0 },
   { name: '学习鸭', desc: '练习、记忆、专注', image: '/assets/home/category-study.webp', tone: 2 },
