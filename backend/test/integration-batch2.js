@@ -11,7 +11,7 @@ const path = require('path');
 const PORT = 3109;
 const BASE = `http://127.0.0.1:${PORT}/v1`;
 const DB = path.join(os.tmpdir(), 'group-tools-integ2-' + Date.now() + '.json');
-const FE = path.join(os.homedir(), 'WeChatProjects', 'miniprogram-1');
+const FE = process.env.FE_DIR || path.join(__dirname, '..', '..', 'miniprogram');
 let passed = 0, failed = 0;
 function assert(name, cond, extra) {
   if (cond) { passed++; console.log('  PASS', name); }
