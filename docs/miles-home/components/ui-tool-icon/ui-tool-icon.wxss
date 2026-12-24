@@ -1,0 +1,114 @@
+@import '../../base.wxss';
+
+/*
+ * 专属工具图标瓷砖：马卡龙渐变浅表面 + 发丝描边 + 立体光影，
+ * 右上星芒、右下小鸭嘴橙点做品牌点缀。图形 glyph 全表唯一，
+ * 尺寸由组件内联 style 控制（28–96），圆角随尺寸成比例（约 32%）。
+ * lilac/peach 为既有色相的 alpha 派生（天蓝+腮红 / 橙），不引入新色相。
+ *
+ * 立体感靠四层光，不靠堆色：--shadow-tile 给外发丝环 + 接触影 +
+ * 环境影 + 顶部高光边 + 底部微反光边 + 下壁内影；::before 是落在
+ * 上壁的柔光（gloss），::after 是底部反光（reflection）。奶黄只作
+ * 主动作色，butter 瓷砖因此压低饱和，不与主按钮抢戏。
+ */
+.tool-icon {
+  position: relative;
+  box-sizing: border-box;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 32%;
+  border: var(--border-width) solid var(--color-gloss);
+  box-shadow: var(--shadow-tile);
+  overflow: hidden;
+  transition:
+    transform var(--motion-tap) var(--ease-out),
+    box-shadow var(--motion-tap) var(--ease-out);
+}
+
+/* 顶部柔光：上亮下透，给瓷砖一个受光面。 */
+.tool-icon::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 58%;
+  background: var(--gradient-gloss);
+  pointer-events: none;
+}
+
+/* 底部微反光：卡面反弹上来的光，只在下缘一线。 */
+.tool-icon::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 42%;
+  background: var(--gradient-reflection);
+  pointer-events: none;
+}
+
+/* 三段渐变：受光面 → 本色 → 下壁略深，体积感来自明暗差而非饱和度。 */
+.tool-icon--butter {
+  background: linear-gradient(155deg, var(--color-cream-white), rgba(255, 223, 107, 0.62) 58%, rgba(255, 217, 77, 0.72));
+}
+.tool-icon--sky {
+  background: linear-gradient(155deg, var(--color-milk-white), var(--color-sky-blue) 62%, rgba(127, 184, 232, 0.42));
+}
+.tool-icon--mint {
+  background: linear-gradient(155deg, var(--color-milk-white), var(--color-mint-green) 62%, rgba(143, 216, 184, 0.45));
+}
+.tool-icon--blush {
+  background: linear-gradient(155deg, var(--color-milk-white), rgba(255, 181, 158, 0.38) 62%, rgba(255, 181, 158, 0.58));
+}
+.tool-icon--lilac {
+  background: linear-gradient(155deg, var(--color-milk-white), rgba(127, 184, 232, 0.26) 55%, rgba(255, 181, 158, 0.44));
+}
+.tool-icon--peach {
+  background: linear-gradient(155deg, var(--color-milk-white), rgba(255, 144, 57, 0.22) 62%, rgba(255, 144, 57, 0.36));
+}
+
+.tool-icon__glyph {
+  position: relative;
+  z-index: 1;
+  line-height: 1;
+  /* emoji 自带色彩，只加接触影 + 柔影让它坐在瓷砖上、不漂浮 */
+  text-shadow:
+    0 2rpx 3rpx rgba(25, 53, 50, 0.14),
+    0 6rpx 12rpx rgba(25, 53, 50, 0.10);
+}
+
+/* 右上星芒：四角星小点，品牌装饰，克制低亮 */
+.tool-icon__spark {
+  position: absolute;
+  z-index: 1;
+  top: 10%;
+  right: 12%;
+  width: 11%;
+  height: 11%;
+  background: rgba(255, 255, 255, 0.78);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+
+/* 右下小鸭嘴：橙色小椭圆，带高光边呼应吉祥物 */
+.tool-icon__beak {
+  position: absolute;
+  z-index: 1;
+  right: 9%;
+  bottom: 8%;
+  width: 20%;
+  height: 11%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255, 181, 158, 0.85), var(--color-vivid-orange));
+  box-shadow: inset 0 2rpx 0 rgba(255, 255, 255, 0.55);
+  opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tool-icon {
+    transition: none;
+  }
+}

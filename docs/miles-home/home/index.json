@@ -1,0 +1,12 @@
+{
+  "backgroundColor": "#FFFFFF",
+  "enablePullDownRefresh": false,
+  "navigationBarBackgroundColor": "#FFFFFF",
+  "navigationBarTitleText": "有点用鸭",
+  "usingComponents": {
+    "ui-duck": "/shared/ui/components/ui-duck/ui-duck",
+    "ui-error-bar": "/shared/ui/components/ui-error-bar/ui-error-bar",
+    "ui-loading": "/shared/ui/components/ui-loading/ui-loading",
+    "ui-tool-icon": "/shared/ui/components/ui-tool-icon/ui-tool-icon"
+  }
+}

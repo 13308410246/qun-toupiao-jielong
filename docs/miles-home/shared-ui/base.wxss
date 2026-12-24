@@ -1,0 +1,508 @@
+/**
+ * Shared component base: typography levels, focus ring and safe motion.
+ * Custom components are style-isolated, so each component imports this file;
+ * design variables inherit from app.wxss `page` (CSS custom properties cross
+ * the component boundary, selectors do not).
+ *
+ * Premium soft-cute system: milk-white surfaces washed into cream, one
+ * milk-yellow action colour, macaron tints only as pale washes, hairline
+ * tinted edges, layered soft shadows and a single corner rhythm
+ * (field 16 / choice 20 / card 24 / hero 32, capsules pill). Saturated
+ * accents decorate in small doses; body text always stays ink green.
+ */
+
+.u-title {
+  word-break: break-word;
+  font-size: var(--font-title-size);
+  line-height: var(--font-title-line);
+  font-weight: var(--font-title-weight);
+  letter-spacing: 2rpx;
+  color: var(--color-ink-green);
+}
+
+.u-body {
+  word-break: break-word;
+  font-size: var(--font-body-size);
+  line-height: var(--font-body-line);
+  color: var(--color-ink-green);
+}
+
+.u-caption {
+  word-break: break-word;
+  font-size: var(--font-caption-size);
+  line-height: var(--font-caption-line);
+  color: var(--color-text-muted);
+}
+
+/* Field / section label: caption size, ink colour, semibold. */
+.u-label {
+  word-break: break-word;
+  font-size: var(--font-caption-size);
+  line-height: var(--font-caption-line);
+  font-weight: 600;
+  letter-spacing: 1rpx;
+  color: var(--color-ink-green);
+}
+
+.u-amount {
+  word-break: break-word;
+  font-size: var(--font-amount-size);
+  line-height: var(--font-amount-line);
+  font-weight: var(--font-amount-weight);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 1rpx;
+  color: var(--color-ink-green);
+}
+
+.u-focus {
+  outline: var(--border-width-strong) solid var(--color-vivid-orange);
+  outline-offset: 2px;
+}
+
+/*
+ * Page shell: generous top whitespace, gutter and the home-indicator inset
+ * every page needs. Pages keep only their own `gap` on `.page`.
+ */
+.u-page {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: var(--space-lg) var(--page-gutter);
+  padding-bottom: calc(var(--space-xl) + constant(safe-area-inset-bottom));
+  padding-bottom: calc(var(--space-xl) + env(safe-area-inset-bottom));
+}
+
+.u-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.u-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.u-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+/* Inline text link that still owns a full touch target. */
+.u-link {
+  min-height: var(--touch-target);
+  display: flex;
+  align-items: center;
+  color: var(--color-ink-green);
+  text-decoration: underline;
+  text-decoration-color: var(--color-vivid-orange);
+  text-decoration-thickness: 2rpx;
+  text-underline-offset: 8rpx;
+}
+
+.u-link--caption {
+  font-size: var(--font-caption-size);
+}
+
+/* One-line status strip: pale mint wash, hairline edge, trailing action. */
+.u-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-choice);
+  border: var(--border-width) solid var(--color-mint-line);
+  background: var(--gradient-surface-mint);
+  box-shadow: var(--shadow-soft), var(--shadow-inset-top);
+}
+
+.u-error {
+  color: var(--color-dark-red);
+}
+
+.u-error--bar {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-choice);
+  border: var(--border-width) solid var(--color-blush-line);
+  background: var(--gradient-surface-blush);
+  box-shadow: var(--shadow-soft), var(--shadow-inset-top);
+  color: var(--color-dark-red);
+}
+
+/* Inline metadata chip next to a title; muted variants for neutral facts. */
+.u-badge {
+  display: inline-block;
+  box-sizing: border-box;
+  max-width: 100%;
+  word-break: break-word;
+  padding: 2rpx var(--space-sm);
+  border-radius: var(--radius-pill);
+  border: var(--border-width) solid var(--color-brand-line);
+  background: var(--gradient-surface-brand);
+  color: var(--color-ink-green);
+  font-size: var(--font-caption-size);
+  line-height: var(--font-caption-line);
+  font-weight: 600;
+  letter-spacing: 1rpx;
+}
+
+.u-badge--muted {
+  border-color: var(--color-sky-line);
+  background: var(--gradient-surface-sky);
+}
+
+.u-badge--mint {
+  border-color: var(--color-mint-line);
+  background: var(--gradient-surface-mint);
+}
+
+.u-badge--blush {
+  border-color: var(--color-blush-line);
+  background: var(--gradient-surface-blush);
+}
+
+/*
+ * The one text-input look: milk-white field on the corner rhythm (not a
+ * capsule), hairline edge, a whisper of inner depth. Pair with
+ * `.u-input--focus` from the page's focus handler for the brand halo.
+ */
+.u-input {
+  box-sizing: border-box;
+  min-height: calc(var(--touch-target) + var(--space-xxs));
+  padding: 0 var(--space-md);
+  border: var(--border-width) solid var(--color-border-subtle);
+  border-radius: var(--radius-field);
+  background: var(--color-milk-white);
+  box-shadow:
+    inset 0 2rpx 6rpx var(--color-border-faint),
+    var(--shadow-soft);
+  color: var(--color-ink-green);
+  font-size: var(--font-body-size);
+  transition:
+    border-color var(--motion-tap) var(--ease-out),
+    box-shadow var(--motion-tap) var(--ease-out);
+}
+
+.u-input--focus {
+  border-color: var(--color-brand-line);
+  box-shadow:
+    inset 0 2rpx 6rpx var(--color-border-faint),
+    var(--shadow-focus-ring);
+}
+
+/*
+ * Result / hero surface: milk white melting into cream and a hint of
+ * milk-yellow, hero radius, layered warm shadow. Ink-green text on it;
+ * pair with .u-amount or .u-title inside.
+ */
+.u-result {
+  box-sizing: border-box;
+  padding: var(--space-xl) var(--space-lg);
+  border-radius: var(--radius-lg);
+  border: var(--border-width) solid var(--color-brand-line);
+  background: var(--gradient-result);
+  box-shadow: var(--shadow-card), var(--shadow-inset-top);
+  color: var(--color-ink-green);
+}
+
+/* Plain milk card surface for pages that build their own grouping. */
+.u-surface {
+  box-sizing: border-box;
+  padding: var(--card-padding);
+  border-radius: var(--radius-card);
+  border: var(--border-width) solid var(--color-hairline);
+  background: var(--gradient-surface-premium);
+  box-shadow: var(--shadow-card-premium);
+}
+
+/*
+ * Switch (40x24 reference): the track and knob are one component's worth of
+ * markup repeated on several pages, so the geometry lives here once.
+ */
+.u-switch {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: 80rpx;
+  height: 48rpx;
+  border-radius: var(--radius-pill);
+  background: var(--color-track);
+  box-shadow: inset 0 2rpx 6rpx var(--color-border-faint);
+  transition: background-color var(--motion-page) var(--ease-out);
+}
+
+.u-switch--on {
+  background: var(--gradient-mint);
+  box-shadow: inset 0 2rpx 6rpx var(--color-mint-line);
+}
+
+.u-switch__knob {
+  position: absolute;
+  top: 3rpx;
+  left: 3rpx;
+  width: 42rpx;
+  height: 42rpx;
+  border-radius: 50%;
+  background: var(--color-milk-white);
+  box-shadow: var(--shadow-soft), var(--shadow-inset-top);
+  transition: transform var(--motion-page) var(--ease-pop);
+}
+
+.u-switch--on .u-switch__knob {
+  transform: translateX(32rpx);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u-input,
+  .u-switch,
+  .u-switch__knob {
+    transition: none;
+  }
+}
+
+/*
+ * Tool-page template layer: every tool page is title panel -> input cards ->
+ * result card -> quiet notes, so the rhythm lives here once and all pages
+ * follow. Entrance is a fade-rise with `backwards` fill only: after it ends
+ * no transform remains, so fixed dialogs inside the page stay viewport-fixed.
+ */
+@keyframes u-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16rpx);
+  }
+}
+
+@keyframes u-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12rpx);
+  }
+}
+
+.u-page {
+  gap: var(--space-lg);
+  padding-bottom: calc(var(--space-xl) + var(--space-lg) + constant(safe-area-inset-bottom));
+  padding-bottom: calc(var(--space-xl) + var(--space-lg) + env(safe-area-inset-bottom));
+  animation: u-page-enter var(--motion-enter) var(--ease-out) backwards;
+}
+
+/*
+ * Title zone: a white panel washed with sky and milk-yellow macaron light
+ * (echoing the home hero), hairline brand edge, layered warm shadow and a
+ * brand-to-orange accent bar. The title steps up one size and weight so the
+ * hierarchy reads panel title > card title > body > caption notes.
+ */
+.u-header {
+  position: relative;
+  gap: var(--space-xxs);
+  padding: var(--space-lg) var(--space-md) var(--space-md)
+    calc(var(--space-md) + var(--space-sm));
+  border: var(--border-width) solid var(--color-brand-line);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 96% 0%, var(--color-sky-blue), transparent 50%),
+    radial-gradient(circle at 2% 112%, var(--color-brand-yellow-soft), transparent 56%),
+    var(--gradient-surface);
+  box-shadow: var(--shadow-card), var(--shadow-inset-top);
+  animation: u-rise var(--motion-enter) var(--ease-out) backwards;
+}
+
+.u-header::before {
+  content: '';
+  position: absolute;
+  left: var(--space-md);
+  top: var(--space-lg);
+  bottom: var(--space-md);
+  width: 10rpx;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, var(--color-brand-yellow), var(--color-vivid-orange));
+  box-shadow: var(--shadow-soft);
+}
+
+.u-header .u-title {
+  font-size: calc(var(--font-title-size) + 8rpx);
+  line-height: calc(var(--font-title-line) + 8rpx);
+  font-weight: 800;
+  letter-spacing: 3rpx;
+}
+
+.u-header .u-caption {
+  letter-spacing: 1rpx;
+}
+
+/* Result surfaces rise in when they appear; notes stay still and quiet. */
+.u-result {
+  animation: u-rise var(--motion-result) var(--ease-out) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u-page,
+  .u-header,
+  .u-result {
+    animation: none;
+  }
+}
+
+/* 工具页标题区专属图标：瓷砖左对齐坐在标题上方，与 accent 竖条错开。 */
+.u-header__icon {
+  align-self: flex-start;
+  margin-bottom: var(--space-xxs);
+}
+
+/*
+ * Tool-card layer: the shared look for a tappable tool row / tile card —
+ * gradient shallow surface, hairline edge, contact + ambient shadow,
+ * title one step above body, quiet caption description, and a favourite
+ * star with real material (milk disc at rest, warm orange disc + glow
+ * when on). Pages compose: .u-tool-card > ui-tool-icon + __title/__desc
+ * + __fav; pressed via hover-class=".u-tool-card--pressed" (stay 100ms).
+ * Milk-yellow stays reserved for the primary action, never the card.
+ */
+.u-tool-card {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: var(--touch-target);
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-width) solid var(--color-hairline);
+  border-radius: var(--radius-choice);
+  background: var(--gradient-surface-premium);
+  box-shadow: var(--shadow-card-premium);
+  transition:
+    transform var(--motion-page) var(--ease-out),
+    box-shadow var(--motion-page) var(--ease-out),
+    opacity var(--motion-page) var(--ease-out);
+}
+
+/* 按下微动效：轻缩 + 下沉，环境影收拢，像被指尖按住。 */
+.u-tool-card--pressed {
+  transform: translateY(2rpx) scale(0.985);
+  box-shadow: var(--shadow-card-pressed);
+  opacity: 0.99;
+}
+
+.u-tool-card__main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2rpx;
+}
+
+/* 标题：比正文大一档、800、微字距，单行省略不挤压星标。 */
+.u-tool-card__title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: calc(var(--font-body-size) + 2rpx);
+  line-height: var(--font-body-line);
+  font-weight: 800;
+  letter-spacing: 1rpx;
+  color: var(--color-ink-green);
+}
+
+/* 描述：说明字号、弱化墨绿，与标题拉开层级但不抢戏。 */
+.u-tool-card__desc {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: var(--font-caption-size);
+  line-height: var(--font-caption-line);
+  color: var(--color-text-muted);
+}
+
+/*
+ * 收藏星标：奶白圆垫（渐变 + 发丝边 + 接触/环境影 + 顶部高光），
+ * 未收藏是安静的墨绿空心星；收藏后橙垫白星 + 暖光晕 + 下壁内影，
+ * 像一枚小徽章。触控面保持 44 起。
+ */
+.u-tool-card__fav {
+  flex: none;
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: var(--border-width) solid var(--color-hairline);
+  border-radius: 50%;
+  background: var(--gradient-surface-premium);
+  box-shadow:
+    0 2rpx 6rpx rgba(25, 53, 50, 0.05),
+    0 10rpx 24rpx rgba(255, 144, 57, 0.12),
+    var(--shadow-inset-top);
+  font-size: calc(var(--font-body-size) + 6rpx);
+  line-height: 1;
+  color: var(--color-star-off);
+  transition:
+    transform var(--motion-tap) var(--ease-out),
+    background-color var(--motion-tap) var(--ease-out),
+    color var(--motion-tap) var(--ease-out),
+    box-shadow var(--motion-tap) var(--ease-out);
+}
+
+.u-tool-card__fav--on {
+  border-color: rgba(255, 144, 57, 0.45);
+  background: linear-gradient(155deg, var(--color-blush-pink), var(--color-star-on) 78%);
+  box-shadow:
+    0 4rpx 10rpx rgba(255, 144, 57, 0.28),
+    0 12rpx 28rpx rgba(255, 144, 57, 0.32),
+    inset 0 2rpx 0 rgba(255, 255, 255, 0.55),
+    inset 0 -4rpx 0 rgba(25, 53, 50, 0.12);
+  color: var(--color-milk-white);
+  text-shadow: 0 2rpx 4rpx rgba(25, 53, 50, 0.18);
+  filter: var(--filter-star-glow);
+}
+
+.u-tool-card__fav--pressed {
+  transform: scale(0.92);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u-tool-card,
+  .u-tool-card__fav {
+    transition: none;
+  }
+
+  .u-tool-card--pressed,
+  .u-tool-card__fav--pressed {
+    transform: none;
+  }
+}
+
+/*
+ * 窄屏（320）与宽屏（414+）统一收口：320 时标题面板与结果卡内距收一档，
+ * 文字不贴边、不挤压；430 起内容宽度封顶居中，与首页/分类/记录/我的
+ * 已有的宽屏规则一致，工具页不再整幅拉满。375 为设计基准，不受影响。
+ */
+@media (max-width: 320px) {
+  .u-header {
+    padding: var(--space-md) var(--space-sm) var(--space-sm)
+      calc(var(--space-sm) + var(--space-md));
+  }
+
+  .u-header::before {
+    left: var(--space-sm);
+    top: var(--space-md);
+    bottom: var(--space-sm);
+  }
+
+  .u-result {
+    padding: var(--space-lg) var(--space-md);
+  }
+
+  .u-surface {
+    padding: var(--space-md);
+  }
+}
+
+@media (min-width: 430px) {
+  .u-page {
+    max-width: var(--content-width);
+    margin: 0 auto;
+  }
+}

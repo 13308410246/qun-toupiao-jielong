@@ -1,0 +1,227 @@
+<!--
+  H01 首屏 / H02 搜索。
+  顺序固定：品牌 → 搜索 → 四个主动作 → 一个动态位置 → 最近 → 分类手风琴卡片 → 工具入口。
+  动态位置只放一张卡；关闭后本次不补位，工具入口仍然保留。
+  小黄鸭软萌风：奶黄头图 + 蓝帽鸭、胶囊搜索、马卡龙轮换色 chip、大圆角柔阴影卡片。
+-->
+<view class="u-page page">
+  <!-- 头图：专属生图（蓝帽鸭站云朵，左侧留白放品牌字）+ 问候。底部导航已有“我的”，页头不放重复入口。 -->
+  <view class="hero">
+    <image class="hero__image" src="/assets/home/hero-duck.webp" mode="aspectFill" aria-hidden="true"></image>
+    <view class="hero__shade" aria-hidden="true"></view>
+    <view class="hero__text">
+      <view class="brand-row">
+        <text class="brand">有点用鸭</text>
+        <view class="brand-dot" aria-hidden="true"></view>
+      </view>
+      <text class="hero__greeting">嗨，今天想让鸭鸭帮你做什么呀？</text>
+      <text class="hero__sub">分账、投票、记录……生活小事，交给鸭鸭</text>
+    </view>
+  </view>
+
+  <!-- H02 搜索：输入即过滤；进入详情返回后保留关键词，清空恢复默认列表。 -->
+  <view class="search">
+    <view class="search__icon" aria-hidden="true"></view>
+    <input
+      class="search__input"
+      value="{{search.query}}"
+      placeholder="{{searchPlaceholder}}"
+      placeholder-class="search__placeholder"
+      confirm-type="search"
+      bindinput="onSearchInput"
+      bindconfirm="onSearchConfirm"
+    />
+    <view
+      wx:if="{{search.active}}"
+      class="search__clear"
+      hover-class="search__clear--pressed"
+      aria-role="button"
+      aria-label="清空搜索"
+      bindtap="onClearSearch"
+    >×</view>
+  </view>
+
+  <view wx:if="{{phase === 'loading'}}" class="state">
+    <ui-loading label="正在读取内容" rows="{{2}}"></ui-loading>
+  </view>
+
+  <ui-error-bar
+    wx:if="{{errorText}}"
+    title="{{errorText}}"
+    hint="网络恢复后可重试"
+    action-label="重试"
+    retryable="{{true}}"
+    bind:action="onRetryConfig"
+  ></ui-error-bar>
+
+  <!-- 搜索结果替代分类列表；无结果时绿围巾思考鸭陪着给出可命中的提示词。 -->
+  <view wx:if="{{search.active}}" class="results">
+    <view
+      wx:for="{{search.rows}}"
+      wx:key="id"
+      class="result"
+      hover-class="result--pressed"
+      aria-role="button"
+      aria-label="{{item.name}}，{{item.category}}，{{item.purpose}}"
+      data-tool="{{item.id}}"
+      bindtap="onToolTap"
+    >
+      <view class="result__head">
+        <ui-tool-icon tool-id="{{item.id}}" size="{{40}}"></ui-tool-icon>
+        <text class="result__name">{{item.name}}</text>
+        <text class="result__category">{{item.category}}</text>
+      </view>
+      <text class="result__purpose">{{item.purpose}}</text>
+      <text wx:if="{{item.availabilityHint}}" class="result__hint">{{item.availabilityHint}}</text>
+    </view>
+    <view wx:if="{{search.showNoResult}}" class="empty" aria-role="status">
+      <ui-duck variant="scarf" size="{{110}}" mood="idle"></ui-duck>
+      <text class="empty__title">没找到，试试“分账”或“投票”</text>
+      <text class="empty__hint">也可以直接浏览下面的分类</text>
+    </view>
+    <text wx:elif="{{search.composing}}" class="u-caption">输入中…</text>
+  </view>
+
+  <block wx:else>
+    <!-- 四个主动作：坐标固定，卡片出现时不重排；马卡龙四色轮换。 -->
+    <view class="actions">
+      <view
+        wx:for="{{actions}}"
+        wx:key="id"
+        class="action action--{{index % 4}} stagger-{{index}}"
+        aria-role="button"
+        aria-label="{{item.name}}{{item.availabilityHint ? '，' + item.availabilityHint : ''}}"
+        hover-class="action--pressed"
+        data-action="{{item.id}}"
+        bindtouchstart="onActionTouchStart"
+        bindtap="onActionTap"
+      >
+        <ui-tool-icon tool-id="{{item.id}}" size="{{28}}"></ui-tool-icon>
+        <text class="action__label">{{item.name}}</text>
+        <text wx:if="{{item.availabilityHint}}" class="action__hint">{{item.availabilityHint}}</text>
+        <view class="action__chev" aria-hidden="true">›</view>
+      </view>
+    </view>
+
+    <!-- 动态位置：一张卡，或卡片失效后的一句说明，位置不跳。 -->
+    <view wx:if="{{resume.visible}}" class="resume">
+      <view class="resume__main" aria-role="button" bindtap="onCardTap">
+        <text class="resume__action">{{resume.actionLabel}}</text>
+        <text class="resume__status">{{resume.statusText}}</text>
+      </view>
+      <view
+        class="resume__close"
+        hover-class="resume__close--pressed"
+        aria-role="button"
+        aria-label="关闭这张卡"
+        bindtap="onCardDismiss"
+      >×</view>
+    </view>
+    <view wx:elif="{{resume.notice}}" class="resume resume--notice">
+      <text class="resume__status">{{resume.notice}}</text>
+    </view>
+
+    <view wx:if="{{hasRecent}}" class="recent">
+      <view class="section-head">
+        <view class="section-head__dot section-head__dot--orange" aria-hidden="true"></view>
+        <text class="section-title">最近使用</text>
+      </view>
+      <view class="recent__list">
+        <view
+          wx:for="{{recent}}"
+          wx:key="ref"
+          class="recent__item recent__item--{{index % 4}} stagger-{{index > 7 ? 7 : index}}"
+          hover-class="recent__item--pressed"
+          aria-role="button"
+          aria-label="{{item.label}}{{favoriteIds[item.toolId] ? '，已收藏' : ''}}"
+          data-tool="{{item.toolId}}"
+          bindtap="onRecentTap"
+        >
+          <ui-tool-icon tool-id="{{item.toolId}}" size="{{26}}"></ui-tool-icon>
+          <text class="recent__label">{{item.label}}</text>
+          <view wx:if="{{favoriteIds[item.toolId]}}" class="fav-star fav-star--inline" aria-hidden="true">★</view>
+        </view>
+      </view>
+      <text class="u-caption">只清除这台设备上的最近使用，活动仍保留</text>
+    </view>
+
+    <!-- 分类手风琴：默认全部收起只露卡片头，点开一类才铺它的工具，同时只开一类。 -->
+    <view class="section-head section-head--toolbox">
+      <view class="section-head__dot" aria-hidden="true"></view>
+      <text class="section-title">鸭鸭工具箱</text>
+      <text class="section-sub">点开一类慢慢挑</text>
+    </view>
+    <view class="category-cards">
+      <view
+        wx:for="{{categoryCards}}"
+        wx:key="code"
+        class="category-card category-card--tone-{{item.tone}}{{item.expanded ? ' category-card--expanded' : ''}}"
+      >
+        <view
+          class="category-card__head{{item.image ? ' category-card__head--has-image' : ''}}"
+          hover-class="category-card__head--pressed"
+          aria-role="button"
+          aria-expanded="{{item.expanded}}"
+          aria-label="{{item.displayName}}，{{item.toolCount}}个工具，{{item.expanded ? '收起' : '展开'}}"
+          data-category="{{item.name}}"
+          bindtap="onCategoryTap"
+        >
+          <image wx:if="{{item.image}}" class="category-card__image" src="{{item.image}}" mode="aspectFill" lazy-load="{{true}}" aria-hidden="true"></image>
+          <view wx:if="{{item.image}}" class="category-card__shade" aria-hidden="true"></view>
+          <view wx:else class="category-card__duck" aria-hidden="true">
+            <ui-duck variant="{{item.duckVariant}}" size="{{56}}" mood="idle"></ui-duck>
+          </view>
+          <view class="category-card__text">
+            <view class="category-card__title-row">
+              <text class="category-card__name">{{item.displayName}}</text>
+              <text class="category-card__count">{{item.toolCount}} 个工具</text>
+            </view>
+            <text class="category-card__desc">{{item.description}}</text>
+          </view>
+          <view class="category-card__arrow" aria-hidden="true">›</view>
+        </view>
+        <view wx:if="{{item.expanded}}" class="category-card__tools">
+          <view
+            wx:for="{{item.tools}}"
+            wx:for-item="tool"
+            wx:for-index="toolIndex"
+            wx:key="id"
+            class="chip tool-card chip--{{toolIndex % 4}} stagger-{{toolIndex > 7 ? 7 : toolIndex}}"
+            hover-class="chip--pressed"
+            aria-role="button"
+            aria-label="{{tool.name}}{{favoriteIds[tool.id] ? '，已收藏' : ''}}{{tool.availabilityHint ? '，' + tool.availabilityHint : ''}}"
+            data-tool="{{tool.id}}"
+            bindtap="onToolTap"
+          >
+            <view class="tool-card__icon">
+              <ui-tool-icon tool-id="{{tool.id}}" size="{{40}}"></ui-tool-icon>
+            </view>
+            <view class="tool-card__text">
+              <text class="chip__label">{{tool.name}}</text>
+              <text wx:if="{{tool.availabilityHint}}" class="chip__hint">{{tool.availabilityHint}}</text>
+            </view>
+            <view wx:if="{{favoriteIds[tool.id]}}" class="fav-star" aria-hidden="true">★</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 次要入口：工具页有收藏与全部工具（含“我的”类），首页分类已可直接展开。 -->
+    <view
+      class="more"
+      hover-class="more--pressed"
+      aria-role="button"
+      bindtap="onOpenHub"
+    >
+      <text class="more__label">查看全部工具</text>
+      <view class="more__arrow" aria-hidden="true">›</view>
+    </view>
+
+    <!-- 可见性策略隐藏了全部工具时才出现；首屏不会先闪一下空状态。 -->
+    <view wx:if="{{!hasCategories}}" class="empty" aria-role="status">
+      <ui-duck variant="scarf" size="{{110}}" mood="idle"></ui-duck>
+      <text class="empty__title">暂时没有可用的工具</text>
+      <text class="empty__hint">网络恢复后再试一次，或稍后回来看看</text>
+    </view>
+  </block>
+</view>

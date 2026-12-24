@@ -1,0 +1,158 @@
+/**
+ * Interactive-page premium layer （随机顺序 / 转盘 / 考试 / 活动 / AA / 吃什么 /
+ * 多人互动）: restraint over decoration. Same duck tokens as base.wxss —
+ * milk-white surfaces, milk-yellow primary, orange only as a small accent,
+ * macaron sky/mint/blush kept pale. "高级感" here is spacing, hairlines,
+ * layered soft shadows and calm motion, never extra colour.
+ *
+ * Import AFTER base.wxss; page rules still win on equal specificity, so
+ * refinements below use `.page …` to sit above the shared utilities.
+ * rgba() literals are alpha derivations of the token hues (ink green
+ * 25,53,50 / orange 255,144,57 / brand yellow 255,217,77), as on the home
+ * page; no new hue is introduced.
+ */
+
+/* ---------- Page rhythm: more air at the top, calm module spacing ---------- */
+.u-page.page {
+  gap: var(--space-lg);
+  padding-top: var(--space-lg);
+}
+
+/* ---------- Type hierarchy: display title, quiet caption ---------- */
+/* 标题面板内距由 base.wxss 统一给出（accent 竖条靠它错开文字），
+   这里只收紧标题与说明的间距，不再清掉面板 padding。 */
+.page .u-header {
+  gap: var(--space-xxs);
+}
+
+.page .u-title {
+  font-weight: 800;
+  letter-spacing: 2rpx;
+}
+
+.page .u-caption {
+  letter-spacing: 1rpx;
+}
+
+.page .u-amount {
+  letter-spacing: 1rpx;
+}
+
+/* ---------- Inputs: white capsule, hairline, two-layer soft shadow ---------- */
+.page .u-input {
+  border-color: rgba(25, 53, 50, 0.08);
+  background: linear-gradient(180deg, var(--color-milk-white), var(--color-cream-white));
+  box-shadow:
+    0 2rpx 8rpx rgba(25, 53, 50, 0.04),
+    0 12rpx 32rpx rgba(214, 164, 92, 0.12),
+    inset 0 2rpx 0 var(--color-milk-white);
+}
+
+/* ---------- Notice / badge / link: paler, thinner, quieter ---------- */
+.page .u-notice {
+  border: var(--border-width) solid rgba(143, 216, 184, 0.45);
+  background: linear-gradient(135deg, var(--color-milk-white), var(--color-mint-green));
+  box-shadow:
+    0 2rpx 8rpx rgba(25, 53, 50, 0.04),
+    0 10rpx 28rpx rgba(143, 216, 184, 0.22);
+}
+
+.page .u-badge {
+  box-shadow:
+    0 2rpx 6rpx rgba(25, 53, 50, 0.05),
+    inset 0 2rpx 0 rgba(255, 255, 255, 0.65);
+  letter-spacing: 1rpx;
+}
+
+.page .u-link {
+  text-decoration-thickness: 3rpx;
+  text-underline-offset: 8rpx;
+}
+
+/* ---------- Result surface: warm gradient, layered lift, reveal ---------- */
+.page .u-result {
+  border: var(--border-width) solid rgba(255, 217, 77, 0.5);
+  box-shadow:
+    0 4rpx 12rpx rgba(25, 53, 50, 0.05),
+    0 24rpx 56rpx rgba(255, 144, 57, 0.2),
+    inset 0 2rpx 0 rgba(255, 255, 255, 0.8);
+  animation: ix-reveal 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.page .u-surface {
+  border-color: var(--color-hairline);
+  background: var(--gradient-surface-premium);
+  box-shadow: var(--shadow-card-premium);
+}
+
+/* ---------- Reveal ceremony: rise + settle, no bounce theatrics ---------- */
+@keyframes ix-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(18rpx) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Result text pop: a touch more presence than a card reveal. */
+@keyframes ix-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(14rpx) scale(0.94);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(0) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Gentle entrance for question / prompt faces when a new one is dealt. */
+@keyframes ix-deal {
+  from {
+    opacity: 0;
+    transform: translateY(22rpx) rotate(-0.6deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+/* Progress / dimension fills grow instead of snapping. */
+@keyframes ix-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Utility hooks pages can adopt without new markup structure. */
+.ix-reveal {
+  animation: ix-reveal 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ix-pop {
+  animation: ix-pop 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ix-deal {
+  animation: ix-deal 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page .u-result,
+  .ix-reveal,
+  .ix-pop,
+  .ix-deal {
+    animation: none;
+  }
+}

@@ -1,0 +1,66 @@
+<view
+  class="duck duck--{{safeMood}} duck--v-{{safeVariant}}"
+  style="{{boxStyle}}"
+  aria-hidden="true"
+>
+  <view wx:if="{{safeVariant === 'headphone'}}" class="duck__band"></view>
+  <view class="duck__foot duck__foot--left"></view>
+  <view class="duck__foot duck__foot--right"></view>
+
+  <view class="duck__head">
+    <view class="duck__shine"></view>
+    <view class="duck__brow duck__brow--left"></view>
+    <view class="duck__brow duck__brow--right"></view>
+    <view class="duck__eye duck__eye--left">
+      <view class="duck__glint"></view>
+      <view class="duck__glint duck__glint--small"></view>
+    </view>
+    <view class="duck__eye duck__eye--right">
+      <view class="duck__glint"></view>
+      <view class="duck__glint duck__glint--small"></view>
+    </view>
+    <view class="duck__cheek duck__cheek--left"></view>
+    <view class="duck__cheek duck__cheek--right"></view>
+    <view class="duck__beak">
+      <view class="duck__mouth"></view>
+      <view class="duck__beak-lower"></view>
+      <view class="duck__beak-upper"></view>
+    </view>
+  </view>
+
+  <view class="duck__wing duck__wing--left"></view>
+  <view class="duck__wing duck__wing--right"></view>
+
+  <block wx:if="{{safeVariant === 'cap'}}">
+    <view class="duck__cap-brim"></view>
+    <view class="duck__cap">
+      <view class="duck__cap-strap"></view>
+    </view>
+    <view class="duck__cap-button"></view>
+  </block>
+
+  <block wx:if="{{safeVariant === 'glasses'}}">
+    <view class="duck__temple duck__temple--left"></view>
+    <view class="duck__temple duck__temple--right"></view>
+    <view class="duck__lens duck__lens--left"></view>
+    <view class="duck__lens duck__lens--right"></view>
+    <view class="duck__bridge"></view>
+  </block>
+
+  <block wx:if="{{safeVariant === 'headphone'}}">
+    <view class="duck__cup duck__cup--left"><view class="duck__pad"></view></view>
+    <view class="duck__cup duck__cup--right"><view class="duck__pad"></view></view>
+  </block>
+
+  <block wx:if="{{safeVariant === 'scarf'}}">
+    <view class="duck__scarf-tail"><view class="duck__clover"></view></view>
+    <view class="duck__scarf"></view>
+  </block>
+
+  <view class="duck__hair duck__hair--left"></view>
+  <view class="duck__hair duck__hair--center"></view>
+  <view class="duck__hair duck__hair--right"></view>
+
+  <view wx:if="{{safeVariant !== 'plain'}}" class="duck__spark duck__spark--a"></view>
+  <view wx:if="{{safeVariant !== 'plain'}}" class="duck__spark duck__spark--b"></view>
+</view>

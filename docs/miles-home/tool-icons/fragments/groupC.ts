@@ -1,0 +1,16 @@
+export const GROUP_C_ICONS = {
+  C01: { glyph: '👤', tone: 'blush', label: '人像头像' },
+  C02: { glyph: '👾', tone: 'butter', label: '像素怪兽' },
+  C03: { glyph: '📦', tone: 'mint', label: '打包压缩' },
+  C04: { glyph: '🎞️', tone: 'lilac', label: '胶片长图' },
+  C06: { glyph: '🪪', tone: 'peach', label: '证件卡片' },
+  C07: { glyph: '🎨', tone: 'sky', label: '上色修复' },
+  C08: { glyph: '😂', tone: 'butter', label: '大笑表情包' },
+  C09: { glyph: '🖼️', tone: 'blush', label: '相框贴纸' },
+  C10: { glyph: '🧧', tone: 'peach', label: '新年红包祝福' },
+  C11: { glyph: '🖨️', tone: 'sky', label: '打印机证件排版' },
+  C12: { glyph: '🪟', tone: 'mint', label: '窗格九宫格' },
+  C13: { glyph: '🔳', tone: 'sky', label: '二维码方块' },
+  C14: { glyph: '🔄', tone: 'butter', label: '循环箭头批量旋转裁剪' },
+  C15: { glyph: '💌', tone: 'blush', label: '情书婚礼邀请函' },
+} as const;
