@@ -1,0 +1,36 @@
+<view class="create-head">
+  <view class="tile tile-6 create-head-icon">😀</view>
+  <view>
+    <view class="create-head-title">文字表情包</view>
+    <view class="create-head-sub">打字选样式，本地生成图片发到群里</view>
+  </view>
+</view>
+
+<view class="card">
+  <view class="label">表情文字</view>
+  <textarea class="input emoji-input" placeholder="例如：收到！马上到" placeholder-class="input-placeholder" maxlength="60" value="{{text}}" bindinput="onText"/>
+  <view class="label">模板样式</view>
+  <view class="tpl-wrap">
+    <view wx:for="{{templates}}" wx:key="name"
+          class="tpl-cell {{tplIndex===index ? 'on' : ''}}"
+          style="background:{{item.bg}};color:{{item.color}};"
+          data-i="{{index}}" bindtap="onTpl">{{item.name}}</view>
+  </view>
+  <view class="label">字号</view>
+  <view class="radio-row">
+    <view wx:for="{{fontSizes}}" wx:key="*this" class="radio-chip {{fontIndex===index ? 'on' : ''}}" data-i="{{index}}" bindtap="onFont">{{index===0 ? '小' : (index===1 ? '中' : '大')}}</view>
+  </view>
+  <button class="btn-primary gen-btn" loading="{{generating}}" bindtap="generate">生成表情包</button>
+</view>
+
+<view class="card preview-card">
+  <canvas type="2d" id="emojiCanvas" class="emoji-canvas"></canvas>
+  <view class="muted center preview-tip" wx:if="{{!generated}}">生成后在这里预览</view>
+  <view class="preview-actions" wx:if="{{generated}}">
+    <button class="btn-primary save-btn" bindtap="save">保存到相册</button>
+    <button class="btn-plain share-btn" open-type="share">分享给群友</button>
+  </view>
+  <view class="tip-box">图片在你的手机本地生成，不上传服务器；生成前文字会先做内容安全检测，检测不存储你的文字。</view>
+</view>
+
+<ad-banner></ad-banner>

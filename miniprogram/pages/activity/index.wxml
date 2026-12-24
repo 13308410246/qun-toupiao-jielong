@@ -1,0 +1,318 @@
+<view wx:if="{{act}}">
+  <!-- 标题区 -->
+  <view class="card head-card">
+    <view class="head-tags">
+      <text class="tag tag-blue" wx:if="{{act.type==='vote'}}">群投票</text>
+      <text class="tag tag-orange" wx:if="{{act.type==='signup'}}">报名接龙</text>
+      <text class="tag tag-purple" wx:if="{{act.type==='draw'}}">随机抽奖</text>
+      <text class="tag tag-teal" wx:if="{{act.type==='form'}}">收集表</text>
+      <text class="tag tag-rose" wx:if="{{act.type==='checkin'}}">群打卡</text>
+      <text class="tag tag-indigo" wx:if="{{act.type==='grouping'}}">随机分组</text>
+      <text class="tag tag-emerald" wx:if="{{act.type==='ledger'}}">AA记账</text>
+      <text class="tag tag-sky" wx:if="{{act.type==='freetime'}}">空闲对照</text>
+      <text class="tag tag-lime" wx:if="{{act.type==='checklist'}}">共享清单</text>
+    </view>
+    <view class="title">{{act.title}}</view>
+    <view class="desc" wx:if="{{act.description}}">{{act.description}}</view>
+    <view class="info-bar">
+      <text class="tag {{act.status==='active' ? '' : 'tag-gray'}}">{{act.status==='active' ? '进行中' : '已结束'}}</text>
+      <text class="info-text">{{act.participant_count}} 人已参与</text>
+    </view>
+  </view>
+
+  <!-- 投票选项 -->
+  <view class="card" wx:if="{{act.type==='vote'}}">
+    <view class="section-head"><view class="section-title">请选择</view></view>
+    <view wx:for="{{act.options}}" wx:key="id" class="option {{selected[item.id] ? 'on' : ''}}"
+          data-id="{{item.id}}" bindtap="toggleOption">
+      <view class="option-main">
+        <view class="option-check">{{selected[item.id] ? '✓' : ''}}</view>
+        <text class="option-text">{{item.text}}</text>
+      </view>
+      <text class="tag tag-blue" wx:if="{{item.vote_count!==null}}">{{item.vote_count}} 票</text>
+    </view>
+  </view>
+
+  <!-- 接龙 / 抽奖名单与报名表单 -->
+  <view class="card" wx:if="{{act.type==='signup' || act.type==='draw'}}">
+    <view class="section-head"><view class="section-title">参与名单</view></view>
+    <view wx:if="{{act.participants.length}}">
+      <view wx:for="{{act.participants}}" wx:key="seq" class="item">
+        <view class="item-main">
+          <view class="seq {{act.type==='draw' ? 'seq-purple' : 'seq-orange'}}">{{item.seq}}</view>
+          <text class="item-name">{{item.name}}</text>
+        </view>
+        <text class="muted">{{item.remark}}</text>
+      </view>
+    </view>
+    <view class="empty" wx:else>
+      <view class="duck"><view class="duck-tuft"></view><view class="duck-head"></view><view class="duck-eye duck-eye-l"></view><view class="duck-eye duck-eye-r"></view><view class="duck-blush duck-blush-l"></view><view class="duck-blush duck-blush-r"></view><view class="duck-beak"></view><view class="duck-wing duck-wing-l"></view><view class="duck-wing duck-wing-r"></view></view>
+      <view class="empty-text">暂无参与者</view>
+    </view>
+    <view class="join-form" wx:if="{{act.status==='active' && !act.my_participation && !(act.type==='draw' && act.config.mode==='list')}}">
+      <input class="input join-input" placeholder="你的姓名" placeholder-class="input-placeholder" maxlength="20" bindinput="onName"/>
+      <input class="input join-input" wx:if="{{act.type==='signup' && act.config.fields.count}}" type="number" placeholder="人数" placeholder-class="input-placeholder" bindinput="onCount"/>
+      <input class="input join-input" wx:if="{{act.type==='signup' && act.config.fields.remark}}" placeholder="备注（可选）" placeholder-class="input-placeholder" maxlength="50" bindinput="onRemark"/>
+    </view>
+  </view>
+
+  <!-- 收集表：填写 -->
+  <view class="card" wx:if="{{act.type==='form' && !act.my_participation && act.status==='active'}}">
+    <view class="section-head"><view class="section-title">填写收集表</view></view>
+    <view wx:for="{{act.config.fields}}" wx:key="index" class="field-block">
+      <view class="field-label">{{item.label}}<text class="req-star" wx:if="{{item.required}}">*</text></view>
+      <input wx:if="{{item.type==='text'}}" class="input" placeholder="请填写{{item.label}}" placeholder-class="input-placeholder" maxlength="100" value="{{formAnswers[index]}}" data-i="{{index}}" bindinput="onAnswer"/>
+      <input wx:if="{{item.type==='number'}}" class="input" type="digit" placeholder="请填写{{item.label}}" placeholder-class="input-placeholder" maxlength="20" value="{{formAnswers[index]}}" data-i="{{index}}" bindinput="onAnswer"/>
+      <view wx:if="{{item.type==='choice'}}" class="chip-wrap">
+        <view wx:for="{{item.options}}" wx:key="*this" wx:for-item="opt" wx:for-index="oi"
+              class="sel-chip {{formAnswers[index]===opt ? 'on' : ''}}"
+              data-i="{{index}}" data-v="{{opt}}" bindtap="onChoice">{{opt}}</view>
+      </view>
+    </view>
+    <button class="btn-primary submit-btn" bindtap="submitForm">提交</button>
+  </view>
+  <view class="card" wx:if="{{act.type==='form' && act.my_participation}}">
+    <view class="joined-tip no-margin"><text class="joined-check">✓</text>你已提交</view>
+  </view>
+  <view class="card" wx:if="{{act.type==='form' && !act.my_participation && act.status!=='active' && !act.is_creator}}">
+    <view class="empty"><view class="duck"><view class="duck-tuft"></view><view class="duck-head"></view><view class="duck-eye duck-eye-l"></view><view class="duck-eye duck-eye-r"></view><view class="duck-blush duck-blush-l"></view><view class="duck-blush duck-blush-r"></view><view class="duck-beak"></view><view class="duck-wing duck-wing-l"></view><view class="duck-wing duck-wing-r"></view></view><view class="empty-text">收集已截止</view></view>
+  </view>
+
+  <!-- 收集表：发起人汇总 -->
+  <view class="card" wx:if="{{act.type==='form' && act.is_creator}}">
+    <view class="section-head">
+      <view class="section-title">收集汇总</view>
+      <text class="muted">{{act.form_submissions ? act.form_submissions.length : 0}} 份</text>
+    </view>
+    <view wx:if="{{act.form_submissions && act.form_submissions.length}}">
+      <view wx:for="{{act.form_submissions}}" wx:key="seq" class="submission">
+        <view class="seq seq-teal">{{item.seq}}</view>
+        <view class="submission-body">
+          <view wx:for="{{act.config.fields}}" wx:key="index" wx:for-item="f" wx:for-index="fi" class="submission-line">
+            <text class="submission-label">{{f.label}}：</text><text>{{item.answers[fi]}}</text>
+          </view>
+          <view class="muted submission-time">{{item.created_at}}</view>
+        </view>
+      </view>
+    </view>
+    <view class="empty" wx:else>
+      <view class="duck"><view class="duck-tuft"></view><view class="duck-head"></view><view class="duck-eye duck-eye-l"></view><view class="duck-eye duck-eye-r"></view><view class="duck-blush duck-blush-l"></view><view class="duck-blush duck-blush-r"></view><view class="duck-beak"></view><view class="duck-wing duck-wing-l"></view><view class="duck-wing duck-wing-r"></view></view>
+      <view class="empty-text">暂无提交，分享到群收集吧</view>
+    </view>
+    <button class="btn-plain export-btn" bindtap="exportList">导出收集表</button>
+  </view>
+
+  <!-- 群打卡 -->
+  <view wx:if="{{act.type==='checkin' && act.checkin}}">
+    <view class="card">
+      <view class="section-head"><view class="section-title">今日打卡</view></view>
+      <view class="joined-tip no-margin" wx:if="{{act.checkin.my_today}}">
+        <text class="joined-check">✓</text>今日已打卡 · 连续 {{act.checkin.my_streak}} 天 · 累计 {{act.checkin.my_total}} 天
+      </view>
+      <view wx:elif="{{act.status==='active'}}">
+        <input class="input join-input" placeholder="你的姓名" placeholder-class="input-placeholder" maxlength="20" value="{{checkinName}}" bindinput="onCheckinName"/>
+        <button class="btn-primary" bindtap="doCheckin">今日打卡</button>
+      </view>
+      <view class="muted center" wx:else>打卡周期已结束</view>
+    </view>
+    <view class="card">
+      <view class="section-head"><view class="section-title">今日名单</view></view>
+      <view wx:if="{{act.checkin.today_list.length}}">
+        <view wx:for="{{act.checkin.today_list}}" wx:key="index" class="item">
+          <view class="item-main">
+            <view class="seq seq-rose">{{index+1}}</view>
+            <text class="item-name">{{item.name}}</text>
+          </view>
+          <text class="muted">{{item.created_at}}</text>
+        </view>
+      </view>
+      <view class="empty" wx:else>
+        <view class="duck"><view class="duck-tuft"></view><view class="duck-head"></view><view class="duck-eye duck-eye-l"></view><view class="duck-eye duck-eye-r"></view><view class="duck-blush duck-blush-l"></view><view class="duck-blush duck-blush-r"></view><view class="duck-beak"></view><view class="duck-wing duck-wing-l"></view><view class="duck-wing duck-wing-r"></view></view>
+        <view class="empty-text">今天还没有人打卡，来抢第一个</view>
+      </view>
+    </view>
+    <view class="card">
+      <view class="section-head"><view class="section-title">排行榜</view></view>
+      <view wx:if="{{act.checkin.ranking.length}}">
+        <view wx:for="{{act.checkin.ranking}}" wx:key="index" class="item">
+          <view class="item-main">
+            <view class="seq {{index<3 ? 'seq-rose' : ''}}">{{index+1}}</view>
+            <text class="item-name">{{item.name}}</text>
+          </view>
+          <text class="muted">累计 {{item.total_days}} 天 · 连续 {{item.streak}} 天</text>
+        </view>
+      </view>
+      <view class="empty" wx:else>
+        <view class="duck"><view class="duck-tuft"></view><view class="duck-head"></view><view class="duck-eye duck-eye-l"></view><view class="duck-eye duck-eye-r"></view><view class="duck-blush duck-blush-l"></view><view class="duck-blush duck-blush-r"></view><view class="duck-beak"></view><view class="duck-wing duck-wing-l"></view><view class="duck-wing duck-wing-r"></view></view>
+        <view class="empty-text">暂无打卡记录</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 随机分组 -->
+  <view class="card" wx:if="{{act.type==='grouping' && act.grouping}}">
+    <view class="section-head"><view class="section-title">分组结果</view></view>
+    <view wx:for="{{act.grouping.groups}}" wx:key="index" class="group-block">
+      <view class="group-head">
+        <text class="group-name">{{item.name}}</text>
+        <text class="tag tag-indigo">{{item.members.length}} 人</text>
+      </view>
+      <view class="chip-wrap">
+        <text wx:for="{{item.members}}" wx:key="*this" class="member-chip">{{item}}</text>
+      </view>
+    </view>
+    <view class="tip-box">随机种子 {{act.grouping.seed}}，名单快照已留痕，分组结果可复核。</view>
+  </view>
+
+  <!-- AA记账：结算 -->
+  <view wx:if="{{act.type==='ledger' && act.ledger}}">
+    <view class="card">
+      <view class="section-head"><view class="section-title">结算概览</view></view>
+      <view class="total-row">
+        <text class="muted">总支出</text>
+        <text class="total-amount">¥{{act.ledger.total_text}}</text>
+      </view>
+      <view wx:for="{{act.ledger.balances}}" wx:key="name" class="item">
+        <view class="item-main"><text class="item-name">{{item.name}}</text></view>
+        <text class="{{item.balance>0 ? 'amt-pos' : (item.balance<0 ? 'amt-neg' : 'muted')}}">
+          {{item.balance>0 ? '应收 ' : (item.balance<0 ? '应付 ' : '已结清 ')}}{{item.balance_text}}
+        </text>
+      </view>
+      <view wx:if="{{act.ledger.transfers.length}}">
+        <view class="label transfer-label">转账方案</view>
+        <view wx:for="{{act.ledger.transfers}}" wx:key="index" class="transfer-row">
+          <text>{{item.from}}<text class="transfer-arrow">→</text>{{item.to}}</text>
+          <text class="amt-neg">¥{{item.amount_text}}</text>
+        </view>
+      </view>
+      <view class="tip-box">本工具只记账计算，不涉及收款支付；结算金额算好后请线下自行完成。</view>
+    </view>
+
+    <view class="card" wx:if="{{act.status==='active'}}">
+      <view class="section-head"><view class="section-title">记一笔</view></view>
+      <view class="label">付款人</view>
+      <input class="input" placeholder="谁付的钱" placeholder-class="input-placeholder" maxlength="20" value="{{payer}}" bindinput="onPayer"/>
+      <view class="chip-wrap payer-chips" wx:if="{{members.length}}">
+        <view wx:for="{{members}}" wx:key="*this" class="sel-chip {{payer===item ? 'on' : ''}}" data-name="{{item}}" bindtap="setPayer">{{item}}</view>
+      </view>
+      <view class="label">金额（元）</view>
+      <input class="input" type="digit" placeholder="例如：128.50" placeholder-class="input-placeholder" maxlength="12" value="{{amount}}" bindinput="onAmount"/>
+      <view class="label">分摊成员</view>
+      <view class="chip-wrap" wx:if="{{members.length}}">
+        <view wx:for="{{members}}" wx:key="*this" class="sel-chip {{selectedMembers[item] ? 'on' : ''}}" data-name="{{item}}" bindtap="toggleMember">{{item}}</view>
+      </view>
+      <view class="member-add-row">
+        <input class="input member-add-input" placeholder="添加成员姓名" placeholder-class="input-placeholder" maxlength="20" value="{{newMember}}" bindinput="onNewMember"/>
+        <button class="btn-plain member-add-btn" bindtap="addMember">添加</button>
+      </view>
+      <view class="label">备注（可选）</view>
+      <input class="input" placeholder="例如：晚餐" placeholder-class="input-placeholder" maxlength="50" value="{{ledgerRemark}}" bindinput="onLedgerRemark"/>
+      <button class="btn-primary submit-btn" bindtap="submitEntry">记一笔</button>
+    </view>
+
+    <view class="card">
+      <view class="section-head"><view class="section-title">记账条目</view></view>
+      <view wx:if="{{act.ledger.entries.length}}">
+        <view wx:for="{{act.ledger.entries}}" wx:key="id" class="entry">
+          <view class="row">
+            <text class="entry-main">{{item.payer}} 付 <text class="entry-amount">¥{{item.amount_text}}</text></text>
+            <text class="del-text" wx:if="{{item.can_delete}}" data-id="{{item.id}}" bindtap="delEntry">删除</text>
+          </view>
+          <view class="muted entry-meta">分摊：{{item.participants_text}}{{item.remark ? ' · ' + item.remark : ''}}</view>
+          <view class="muted entry-meta">{{item.created_at}}</view>
+        </view>
+      </view>
+      <view class="empty" wx:else>
+        <view class="empty-icon">¥</view>
+        <view class="empty-text">暂无条目，记第一笔吧</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空闲对照 -->
+  <view wx:if="{{act.type==='freetime' && act.freetime}}">
+    <view class="card" wx:if="{{act.status==='active'}}">
+      <view class="section-head"><view class="section-title">勾选你的空闲时段</view></view>
+      <input class="input join-input" placeholder="你的姓名" placeholder-class="input-placeholder" maxlength="20" value="{{freetimeName}}" bindinput="onFreetimeName"/>
+      <view wx:for="{{act.freetime.date_rows}}" wx:key="date" class="slot-row">
+        <text class="slot-date">{{item.label}}</text>
+        <view class="slot-cells">
+          <view wx:for="{{item.cells}}" wx:key="key" wx:for-item="cell"
+                class="slot-cell {{mySlots[cell.key] ? 'on' : ''}}"
+                data-key="{{cell.key}}" bindtap="toggleSlot">{{cell.slot}}</view>
+        </view>
+      </view>
+      <button class="btn-primary submit-btn" bindtap="submitFreetime">{{act.freetime.submitted ? '更新我的时段' : '提交空闲时段'}}</button>
+      <view class="tip-box">手动勾选即可，不读取日历、不获取位置；提交后可随时修改。</view>
+    </view>
+    <view class="card">
+      <view class="section-head"><view class="section-title">最佳时间</view></view>
+      <view wx:if="{{act.freetime.best.length}}">
+        <view wx:for="{{act.freetime.best}}" wx:key="index" class="item">
+          <view class="item-main">
+            <view class="seq {{index===0 ? 'seq-sky' : ''}}">{{index+1}}</view>
+            <view>
+              <view class="item-name">{{item.label}}</view>
+              <view class="muted best-names">{{item.names_text}}</view>
+            </view>
+          </view>
+          <text class="tag tag-sky">{{item.count}} 人有空</text>
+        </view>
+      </view>
+      <view class="empty" wx:else>
+        <view class="duck"><view class="duck-tuft"></view><view class="duck-head"></view><view class="duck-eye duck-eye-l"></view><view class="duck-eye duck-eye-r"></view><view class="duck-blush duck-blush-l"></view><view class="duck-blush duck-blush-r"></view><view class="duck-beak"></view><view class="duck-wing duck-wing-l"></view><view class="duck-wing duck-wing-r"></view></view>
+        <view class="empty-text">暂无提交，分享到群让大家勾时段</view>
+      </view>
+    </view>
+    <view class="card" wx:if="{{act.freetime.submissions.length}}">
+      <view class="section-head"><view class="section-title">已提交</view></view>
+      <view wx:for="{{act.freetime.submissions}}" wx:key="index" class="item">
+        <view class="item-main"><text class="item-name">{{item.name}}{{item.is_mine ? '（我）' : ''}}</text></view>
+        <text class="muted">空闲 {{item.slot_count}} 个时段</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 共享清单 -->
+  <view wx:if="{{act.type==='checklist' && act.checklist}}">
+    <view class="card">
+      <view class="section-head">
+        <view class="section-title">{{act.config.kind==='todo' ? '待办清单' : '购物清单'}}</view>
+        <text class="muted">{{act.checklist.done_count}}/{{act.checklist.total}} 已完成</text>
+      </view>
+      <view class="bar"><view class="fill fill-green" style="width:{{act.checklist.percent}}%;"></view></view>
+      <view wx:if="{{act.checklist.items.length}}">
+        <view wx:for="{{act.checklist.items}}" wx:key="id" class="check-item">
+          <view class="check-box {{item.done ? 'on' : ''}}" data-id="{{item.id}}" data-done="{{item.done}}" bindtap="toggleChecklistItem">{{item.done ? '✓' : ''}}</view>
+          <view class="check-main">
+            <text class="check-text {{item.done ? 'done' : ''}}">{{item.text}}</text>
+            <view class="muted check-meta" wx:if="{{item.done && item.done_by_name}}">{{item.done_by_name}} 已完成</view>
+          </view>
+          <text class="del-text" wx:if="{{item.can_delete}}" data-id="{{item.id}}" bindtap="delChecklistItem">删除</text>
+        </view>
+      </view>
+      <view class="empty" wx:else>
+        <view class="duck"><view class="duck-tuft"></view><view class="duck-head"></view><view class="duck-eye duck-eye-l"></view><view class="duck-eye duck-eye-r"></view><view class="duck-blush duck-blush-l"></view><view class="duck-blush duck-blush-r"></view><view class="duck-beak"></view><view class="duck-wing duck-wing-l"></view><view class="duck-wing duck-wing-r"></view></view>
+        <view class="empty-text">清单是空的，添加第一条吧</view>
+      </view>
+    </view>
+    <view class="card" wx:if="{{act.status==='active'}}">
+      <view class="section-head"><view class="section-title">添加条目</view></view>
+      <input class="input join-input" placeholder="你的姓名（勾选时显示，可选）" placeholder-class="input-placeholder" maxlength="20" value="{{checklistName}}" bindinput="onChecklistName"/>
+      <view class="member-add-row">
+        <input class="input member-add-input" placeholder="例如：牛奶两盒" placeholder-class="input-placeholder" maxlength="50" value="{{checklistText}}" bindinput="onChecklistText"/>
+        <button class="btn-plain member-add-btn" bindtap="addChecklistItem">添加</button>
+      </view>
+      <view class="tip-box">群友共同添加、共同勾选；只能删除自己添加的条目，发起人可删除任意条目。</view>
+    </view>
+  </view>
+
+  <!-- 操作区 -->
+  <view class="card action-card">
+    <button class="btn-primary" wx:if="{{act.status==='active' && !act.my_participation && (act.type==='vote' || act.type==='signup' || act.type==='draw')}}" bindtap="participate">提交参与</button>
+    <view class="joined-tip" wx:if="{{act.my_participation && (act.type==='vote' || act.type==='signup' || act.type==='draw')}}"><text class="joined-check">✓</text>你已参与</view>
+    <button class="btn-plain action-btn" bindtap="goResult">查看结果</button>
+    <button class="btn-plain action-btn" open-type="share">分享到群</button>
+    <view class="muted center report" bindtap="goReport">举报该内容</view>
+  </view>
+</view>

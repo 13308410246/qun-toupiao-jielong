@@ -1,0 +1,31 @@
+<view class="page-bottom-pad">
+  <view class="create-head">
+    <view class="tile tile-4 create-head-icon">✅</view>
+    <view>
+      <view class="create-head-title">共享清单</view>
+      <view class="create-head-sub">购物待办一起加、一起勾，进度实时同步</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="label">清单标题</view>
+    <input class="input" placeholder="例如：周末露营采购清单" placeholder-class="input-placeholder" maxlength="50" bindinput="onTitle"/>
+    <view class="label">说明（可选）</view>
+    <input class="input" placeholder="补充说明，例如：买好就勾上" placeholder-class="input-placeholder" maxlength="200" bindinput="onDesc"/>
+    <view class="label">清单类型</view>
+    <view class="radio-row">
+      <view class="radio-chip {{kind==='shopping' ? 'on' : ''}}" data-kind="shopping" bindtap="onKind">购物清单</view>
+      <view class="radio-chip {{kind==='todo' ? 'on' : ''}}" data-kind="todo" bindtap="onKind">待办清单</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="label">初始条目（可选，每行一条）</view>
+    <textarea class="input" placeholder="例如：&#10;帐篷&#10;烧烤食材&#10;饮料" placeholder-class="input-placeholder" maxlength="2000" bindinput="onItems"/>
+    <view class="tip-box">创建后分享到群，群友可以共同添加条目、勾选完成；只能删除自己添加的条目，发起人可删除任意条目。</view>
+  </view>
+</view>
+
+<view class="footer-bar">
+  <button class="btn-primary" bindtap="submit">创建共享清单</button>
+</view>

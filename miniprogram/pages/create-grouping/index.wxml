@@ -1,0 +1,32 @@
+<view class="page-bottom-pad">
+  <view class="create-head">
+    <view class="tile tile-6 create-head-icon">👥</view>
+    <view>
+      <view class="create-head-title">随机分组</view>
+      <view class="create-head-sub">名单打乱随机分队，结果可复核</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="label">分组标题</view>
+    <input class="input" placeholder="例如：周六羽毛球分组" placeholder-class="input-placeholder" maxlength="50" bindinput="onTitle"/>
+    <view class="label">参与名单</view>
+    <textarea class="input" placeholder="每行一人，也可用逗号或空格分隔" placeholder-class="input-placeholder" maxlength="2000" bindinput="onNames"/>
+    <view class="muted count-tip" wx:if="{{nameCount}}">已识别 {{nameCount}} 人（自动去重）</view>
+  </view>
+
+  <view class="card">
+    <view class="label">分成几组</view>
+    <view class="stepper-row">
+      <view class="step-btn" data-step="-1" bindtap="stepGroup">－</view>
+      <input class="input step-input" type="number" value="{{groupCount}}" bindinput="onGroupCount"/>
+      <view class="step-btn" data-step="1" bindtap="stepGroup">＋</view>
+      <text class="muted per-group" wx:if="{{perGroupText}}">{{perGroupText}}</text>
+    </view>
+    <view class="tip-box">创建后立即生成分组，名单快照与随机种子留痕，分享到群大家都能看到同一结果。</view>
+  </view>
+</view>
+
+<view class="footer-bar">
+  <button class="btn-primary" bindtap="submit">开始分组</button>
+</view>

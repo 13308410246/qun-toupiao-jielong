@@ -1,0 +1,43 @@
+<view class="page-bottom-pad">
+  <view class="create-head">
+    <view class="tile tile-3 create-head-icon">🎁</view>
+    <view>
+      <view class="create-head-title">随机抽奖</view>
+      <view class="create-head-sub">后端随机开奖，结果可复核</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="label">抽奖标题</view>
+    <input class="input" placeholder="例如：年会抽奖" placeholder-class="input-placeholder" maxlength="50" bindinput="onTitle"/>
+    <view class="label">参与方式</view>
+    <radio-group bindchange="onMode" class="radio-row">
+      <label class="radio-chip {{mode==='signup' ? 'on' : ''}}"><radio value="signup" color="#8FD8B8" checked="{{mode==='signup'}}"/>群友报名后开奖</label>
+      <label class="radio-chip {{mode==='list' ? 'on' : ''}}"><radio value="list" color="#8FD8B8" checked="{{mode==='list'}}"/>粘贴名单直接抽</label>
+    </radio-group>
+    <view wx:if="{{mode==='list'}}">
+      <view class="label">参与名单（每行一个）</view>
+      <textarea class="input" placeholder="张三&#10;李四&#10;王五" placeholder-class="input-placeholder" bindinput="onNames"></textarea>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="label">奖项</view>
+    <view wx:for="{{prizes}}" wx:key="index" class="prize-row">
+      <view class="seq seq-purple">★</view>
+      <input class="input pname" placeholder="奖项名称" placeholder-class="input-placeholder" maxlength="30" value="{{item.name}}" data-i="{{index}}" bindinput="onPrizeName"/>
+      <input class="input pcount" type="number" value="{{item.count}}" data-i="{{index}}" bindinput="onPrizeCount"/>
+      <text class="pcount-unit">名</text>
+    </view>
+    <button class="btn-dashed add-btn" bindtap="addPrize">＋ 添加奖项</button>
+    <view class="label">截止时间</view>
+    <picker range="{{deadlines}}" range-key="label" value="{{deadlineIdx}}" bindchange="onDeadline">
+      <view class="input picker-row"><text>{{deadlines[deadlineIdx].label}}</text><text class="picker-arrow">›</text></view>
+    </picker>
+    <view class="tip-box">抽奖为群内娱乐工具，奖品由发起人自行安排，平台不发放奖金奖品。</view>
+  </view>
+</view>
+
+<view class="footer-bar">
+  <button class="btn-primary" bindtap="submit">创建抽奖</button>
+</view>

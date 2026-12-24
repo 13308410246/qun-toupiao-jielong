@@ -1,0 +1,14 @@
+/* 随机分组 */
+.count-tip { margin-top: 16rpx; }
+.stepper-row { display: flex; align-items: center; }
+.step-btn {
+  flex: none;
+  width: 88rpx; height: 88rpx;
+  border-radius: var(--r-input);
+  background: var(--lavender); color: var(--ink);
+  font-size: 40rpx; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.step-btn:active { opacity: 0.65; }
+.step-input { flex: none; width: 160rpx; margin: 0 20rpx; text-align: center; font-size: 34rpx; font-weight: 700; }
+.per-group { margin-left: 24rpx; }

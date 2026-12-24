@@ -1,0 +1,7 @@
+/* 创建投票 */
+.option-row { display: flex; align-items: center; margin-bottom: 20rpx; }
+.opt { flex: 1; }
+.del-btn { flex: none; color: var(--error); font-size: 26rpx; padding: 16rpx 4rpx 16rpx 24rpx; }
+.del-btn:active { opacity: 0.6; }
+.add-btn { margin-top: 4rpx; }
+.switch-group { margin-top: 20rpx; }

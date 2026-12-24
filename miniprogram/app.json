@@ -1,0 +1,64 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/create-vote/index",
+    "pages/create-signup/index",
+    "pages/create-draw/index",
+    "pages/create-form/index",
+    "pages/create-checkin/index",
+    "pages/create-grouping/index",
+    "pages/create-ledger/index",
+    "pages/wheel/index",
+    "pages/create-freetime/index",
+    "pages/create-checklist/index",
+    "pages/truth-dare/index",
+    "pages/text-emoji/index",
+    "pages/activity/index",
+    "pages/result/index",
+    "pages/mine/index",
+    "pages/report/index",
+    "pages/agreement/index",
+    "pages/tools/index",
+    "pages/records/index"
+  ],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "群投票接龙",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "backgroundColor": "#FFF9EE"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "tabBar": {
+    "color": "#5A6B66",
+    "selectedColor": "#0A1F1D",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tab/home.png",
+        "selectedIconPath": "images/tab/home-on.png"
+      },
+      {
+        "pagePath": "pages/tools/index",
+        "text": "工具",
+        "iconPath": "images/tab/tools.png",
+        "selectedIconPath": "images/tab/tools-on.png"
+      },
+      {
+        "pagePath": "pages/records/index",
+        "text": "记录",
+        "iconPath": "images/tab/records.png",
+        "selectedIconPath": "images/tab/records-on.png"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "我的",
+        "iconPath": "images/tab/mine.png",
+        "selectedIconPath": "images/tab/mine-on.png"
+      }
+    ]
+  }
+}

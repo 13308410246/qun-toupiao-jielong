@@ -1,0 +1,18 @@
+<view class="page-bottom-pad">
+  <view class="card">
+    <view class="label">举报原因</view>
+    <radio-group bindchange="onReason">
+      <label wx:for="{{reasons}}" wx:key="*this" class="reason {{reason===item ? 'on' : ''}}">
+        <radio value="{{item}}" color="#8FD8B8" checked="{{reason===item}}"/>
+        <text class="reason-text">{{item}}</text>
+      </label>
+    </radio-group>
+    <view class="label">补充说明（可选）</view>
+    <textarea class="input" placeholder="请描述具体情况" placeholder-class="input-placeholder" maxlength="200" bindinput="onDetail"></textarea>
+    <view class="tip-box">举报后我们会核查处理，违规内容将被下架。</view>
+  </view>
+</view>
+
+<view class="footer-bar">
+  <button class="btn-primary" bindtap="submit">提交举报</button>
+</view>

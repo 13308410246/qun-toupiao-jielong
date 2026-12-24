@@ -1,0 +1,34 @@
+<view class="create-head">
+  <view class="tile tile-2 create-head-icon">🎡</view>
+  <view>
+    <view class="create-head-title">决定转盘</view>
+    <view class="create-head-sub">选不出来？转一下就定</view>
+  </view>
+</view>
+
+<view class="card wheel-card">
+  <view class="wheel-wrap">
+    <view class="wheel-pointer"></view>
+    <view class="wheel" style="background:{{wheelBg}};transform:rotate({{rotation}}deg);">
+      <view wx:for="{{segments}}" wx:key="index" class="wheel-label-wrap" style="transform:rotate({{item.angle}}deg);">
+        <text class="wheel-label" style="font-size:{{item.fontSize}}rpx;">{{item.text}}</text>
+      </view>
+    </view>
+    <view class="wheel-center {{spinning ? 'spinning' : ''}}" bindtap="spin">{{spinning ? '转动中' : '转一下'}}</view>
+  </view>
+  <view class="wheel-result" wx:if="{{result}}">就它了：<text class="wheel-result-text">{{result}}</text></view>
+  <view class="muted center seed-tip" wx:if="{{seed}}">随机种子 {{seed}} 已留痕，结果可复核</view>
+</view>
+
+<view class="card">
+  <view class="label">转盘选项</view>
+  <view wx:for="{{options}}" wx:key="index" class="option-row">
+    <view class="seq seq-pink">{{index+1}}</view>
+    <input class="input opt" placeholder="选项{{index+1}}" placeholder-class="input-placeholder" maxlength="20" value="{{item}}" data-i="{{index}}" bindinput="onOption"/>
+    <text class="del-text" data-i="{{index}}" bindtap="delOption">删除</text>
+  </view>
+  <button class="btn-dashed" bindtap="addOption">＋ 添加选项（最多 20 个）</button>
+  <button class="btn-plain share-btn" open-type="share">分享给群友一起转</button>
+</view>
+
+<ad-banner></ad-banner>

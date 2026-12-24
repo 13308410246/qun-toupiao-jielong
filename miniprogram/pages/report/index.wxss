@@ -1,0 +1,14 @@
+/* 举报 */
+.reason {
+  display: flex; align-items: center;
+  background: var(--cream);
+  border: 2rpx solid transparent;
+  border-radius: var(--r-input);
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  font-size: 28rpx;
+  color: var(--ink-72);
+}
+.reason:last-child { margin-bottom: 0; }
+.reason.on { background: var(--mint); border-color: var(--ink); color: var(--ink); font-weight: 600; }
+.reason radio { transform: scale(0.85); margin-right: 14rpx; }

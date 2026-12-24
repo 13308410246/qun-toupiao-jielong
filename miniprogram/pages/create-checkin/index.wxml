@@ -1,0 +1,28 @@
+<view class="page-bottom-pad">
+  <view class="create-head">
+    <view class="tile tile-5 create-head-icon">📅</view>
+    <view>
+      <view class="create-head-title">群打卡</view>
+      <view class="create-head-sub">早起、背单词、运动，每日打卡互相督促</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="label">打卡标题</view>
+    <input class="input" placeholder="例如：21 天早起打卡" placeholder-class="input-placeholder" maxlength="50" bindinput="onTitle"/>
+    <view class="label">说明（可选）</view>
+    <input class="input" placeholder="补充说明，例如：每天 7 点前打卡" placeholder-class="input-placeholder" maxlength="200" bindinput="onDesc"/>
+  </view>
+
+  <view class="card">
+    <view class="label">打卡周期</view>
+    <view class="chip-wrap">
+      <view wx:for="{{dayOptions}}" wx:key="*this" class="sel-chip {{days===item ? 'on' : ''}}" data-days="{{item}}" bindtap="onDays">{{item}} 天</view>
+    </view>
+    <view class="tip-box">创建后分享到群，群友每天点一次打卡；连续天数与排行榜自动统计，每人每天只能打卡一次。</view>
+  </view>
+</view>
+
+<view class="footer-bar">
+  <button class="btn-primary" bindtap="submit">创建打卡</button>
+</view>

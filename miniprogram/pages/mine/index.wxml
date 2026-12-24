@@ -1,0 +1,10 @@
+<!-- 我的：设置与协议 -->
+<view class="card menu-card" bindtap="goAgreement">
+  <text>隐私政策与用户协议</text>
+  <text class="menu-arrow">›</text>
+</view>
+<view class="card about-card">
+  <view class="section-title">关于群投票接龙</view>
+  <view class="muted about-text">给微信群用的轻量协作工具：投票、报名接龙、抽奖、收集表、打卡、分组、记账等，发起后分享到群即可参与。只收集实现功能必需的数据，活动明细到期自动清理。</view>
+</view>
+<view class="quiet-note">个人主体 · 工具类小程序</view>

@@ -1,0 +1,36 @@
+<view class="page-bottom-pad">
+  <view class="create-head">
+    <view class="tile tile-3 create-head-icon">🕐</view>
+    <view>
+      <view class="create-head-title">空闲对照</view>
+      <view class="create-head-sub">群友各自勾空闲时段，自动找出大家都有空的时间</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="label">标题</view>
+    <input class="input" placeholder="例如：周末聚餐约哪天" placeholder-class="input-placeholder" maxlength="50" bindinput="onTitle"/>
+    <view class="label">说明（可选）</view>
+    <input class="input" placeholder="补充说明，例如：预计两小时" placeholder-class="input-placeholder" maxlength="200" bindinput="onDesc"/>
+  </view>
+
+  <view class="card">
+    <view class="label">开始日期</view>
+    <picker mode="date" value="{{startDate}}" bindchange="onStartDate">
+      <view class="input picker-row"><text>{{startDate}}</text><text class="picker-arrow">›</text></view>
+    </picker>
+    <view class="label">对照天数</view>
+    <view class="chip-wrap">
+      <view wx:for="{{dayOptions}}" wx:key="*this" class="sel-chip {{days===item ? 'on' : ''}}" data-days="{{item}}" bindtap="onDays">{{item}} 天</view>
+    </view>
+    <view class="label">可选时段</view>
+    <view class="chip-wrap">
+      <view wx:for="{{slotOptions}}" wx:key="*this" class="sel-chip {{selectedSlots[item] ? 'on' : ''}}" data-slot="{{item}}" bindtap="toggleSlot">{{item}}</view>
+    </view>
+    <view class="tip-box">创建后分享到群，群友手动勾选自己的空闲时段即可；不读取日历、不获取位置。</view>
+  </view>
+</view>
+
+<view class="footer-bar">
+  <button class="btn-primary" bindtap="submit">创建空闲对照</button>
+</view>

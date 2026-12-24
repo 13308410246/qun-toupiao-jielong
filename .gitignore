@@ -1,0 +1,5 @@
+.env
+data/
+*.log
+project.private.config.json
+node_modules/

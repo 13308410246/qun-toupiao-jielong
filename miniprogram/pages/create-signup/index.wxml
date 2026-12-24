@@ -1,0 +1,32 @@
+<view class="page-bottom-pad">
+  <view class="create-head">
+    <view class="tile tile-2 create-head-icon">📝</view>
+    <view>
+      <view class="create-head-title">报名接龙</view>
+      <view class="create-head-sub">活动报名、物品统计、名单导出</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="label">接龙标题</view>
+    <input class="input" placeholder="例如：周六羽毛球报名" placeholder-class="input-placeholder" maxlength="50" bindinput="onTitle"/>
+    <view class="label">说明（可选）</view>
+    <input class="input" placeholder="时间、地点等说明" placeholder-class="input-placeholder" maxlength="200" bindinput="onDesc"/>
+    <view class="label">名额上限（留空为默认上限）</view>
+    <input class="input" type="number" placeholder="例如：20" placeholder-class="input-placeholder" bindinput="onCapacity"/>
+  </view>
+
+  <view class="card">
+    <view class="label">报名填写项</view>
+    <view class="switch-row"><text>填写人数</text><switch color="#8FD8B8" bindchange="onCount"/></view>
+    <view class="switch-row"><text>填写备注</text><switch color="#8FD8B8" checked bindchange="onRemark"/></view>
+    <view class="label">截止时间</view>
+    <picker range="{{deadlines}}" range-key="label" value="{{deadlineIdx}}" bindchange="onDeadline">
+      <view class="input picker-row"><text>{{deadlines[deadlineIdx].label}}</text><text class="picker-arrow">›</text></view>
+    </picker>
+  </view>
+</view>
+
+<view class="footer-bar">
+  <button class="btn-primary" bindtap="submit">创建接龙</button>
+</view>

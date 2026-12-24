@@ -1,0 +1,46 @@
+/* 记录 / 我的：分段切换与活动卡片 */
+.tabs {
+  display: flex;
+  background: var(--cream);
+  border: 2rpx solid var(--hairline);
+  border-radius: var(--r-pill);
+  padding: 8rpx;
+  margin: var(--sp-3) var(--page-margin);
+  box-shadow: var(--shadow-soft);
+}
+.tab {
+  flex: 1; text-align: center;
+  padding: 18rpx 0;
+  border-radius: var(--r-pill);
+  font-size: 28rpx; color: var(--ink-72);
+  transition: transform var(--dur-tap) var(--ease);
+}
+.tab.on {
+  background: var(--brand-grad);
+  color: var(--ink); font-weight: 700;
+  box-shadow: var(--shadow-soft);
+}
+.act-card { margin-top: 0; margin-bottom: var(--sp-3); }
+.act-card:active { opacity: 0.85; }
+.act-title { flex: 1; font-size: 32rpx; font-weight: 700; color: var(--ink); margin-right: var(--sp-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.act-meta { display: flex; align-items: center; margin-top: 18rpx; }
+.act-meta .tag { margin-right: var(--sp-2); }
+.actions {
+  display: flex; justify-content: flex-end;
+  margin-top: var(--sp-3); padding-top: var(--sp-3);
+  border-top: 2rpx solid var(--hairline-weak);
+}
+.action-pill {
+  font-size: 26rpx; color: var(--ink-72);
+  background: var(--card-grad);
+  border: 2rpx solid var(--hairline-subtle);
+  border-radius: var(--r-pill);
+  padding: 12rpx 32rpx; margin-left: var(--sp-3);
+  min-height: 64rpx; display: flex; align-items: center;
+}
+.action-pill:active { opacity: 0.65; }
+.action-danger { color: var(--error); background: var(--error-bg); border-color: var(--hairline-blush); }
+.menu-card { display: flex; align-items: center; justify-content: space-between; font-size: 30rpx; font-weight: 600; color: var(--ink); }
+.menu-card:active { opacity: 0.75; }
+.menu-arrow { color: var(--orange); font-size: 40rpx; font-weight: 700; }
+.about-text { margin-top: var(--sp-2); line-height: 1.7; font-size: 28rpx; }

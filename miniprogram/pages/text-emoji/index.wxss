@@ -1,0 +1,28 @@
+/* 文字表情包 */
+.emoji-input { min-height: 140rpx; }
+.tpl-wrap { display: flex; flex-wrap: wrap; justify-content: space-between; }
+.tpl-cell {
+  width: 23%;
+  margin-bottom: 16rpx;
+  padding: 28rpx 0;
+  text-align: center;
+  font-size: 26rpx;
+  font-weight: 600;
+  border-radius: var(--r-input);
+  border: 3rpx solid transparent;
+  box-sizing: border-box;
+}
+.tpl-cell:active { opacity: 0.8; }
+.tpl-cell.on { border-color: var(--orange); box-shadow: var(--shadow-soft); }
+.gen-btn { margin-top: 36rpx; }
+.preview-card { text-align: center; }
+.emoji-canvas {
+  width: 560rpx;
+  height: 560rpx;
+  margin: 0 auto;
+  border-radius: var(--r-card);
+  background: var(--cream);
+}
+.preview-tip { margin-top: 20rpx; }
+.preview-actions { margin-top: 28rpx; }
+.save-btn { margin-bottom: 20rpx; }

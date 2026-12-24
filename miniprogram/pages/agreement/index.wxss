@@ -1,0 +1,17 @@
+/* 隐私与协议 */
+.doc-card { padding: 40rpx 36rpx; }
+.h {
+  display: flex; align-items: center;
+  font-size: 34rpx;
+  font-weight: 700;
+  margin: 44rpx 0 20rpx;
+}
+.h:first-child { margin-top: 0; }
+.h::before {
+  content: '';
+  width: 8rpx; height: 32rpx;
+  border-radius: 4rpx;
+  background: var(--brand);
+  margin-right: 16rpx;
+}
+.p { line-height: 1.8; margin: 14rpx 0; color: var(--ink-72); font-size: 27rpx; }

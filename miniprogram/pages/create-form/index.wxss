@@ -1,0 +1,7 @@
+/* 创建收集表 */
+.field-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20rpx; }
+.field-no { font-size: 30rpx; font-weight: 700; color: var(--ink); }
+.option-row { display: flex; align-items: center; margin-bottom: 20rpx; }
+.opt { flex: 1; }
+.required-row { margin-top: 12rpx; }
+.add-field-wrap { margin: 0 24rpx; }

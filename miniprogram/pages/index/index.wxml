@@ -1,0 +1,59 @@
+<!-- 首页：紧凑 hero + 快捷卡 + 十二工具双列卡 -->
+<view class="hero pop-in">
+  <view class="hero-main">
+    <view class="hero-brand">群投票接龙</view>
+    <view class="hero-greet">嗨，今天想和群友一起做点什么？</view>
+  </view>
+  <view class="duck"><view class="duck-tuft"></view><view class="duck-head"></view><view class="duck-eye duck-eye-l"></view><view class="duck-eye duck-eye-r"></view><view class="duck-blush duck-blush-l"></view><view class="duck-blush duck-blush-r"></view><view class="duck-beak"></view><view class="duck-wing duck-wing-l"></view><view class="duck-wing duck-wing-r"></view></view>
+</view>
+
+<view class="quick-row">
+  <view class="quick-card quick-1" bindtap="go" data-url="/pages/create-vote/index"><view class="quick-emoji">📊</view><view class="quick-name">群投票</view></view>
+  <view class="quick-card quick-2" bindtap="go" data-url="/pages/create-signup/index"><view class="quick-emoji">📝</view><view class="quick-name">报名接龙</view></view>
+  <view class="quick-card quick-3" bindtap="go" data-url="/pages/create-draw/index"><view class="quick-emoji">🎁</view><view class="quick-name">随机抽奖</view></view>
+  <view class="quick-card quick-4" bindtap="go" data-url="/pages/truth-dare/index"><view class="quick-emoji">💬</view><view class="quick-name">真心话</view></view>
+</view>
+
+<view class="tool-grid">
+  <view class="tool-cell" bindtap="go" data-url="/pages/create-vote/index"><view class="card tool-card"><view class="tile tile-1">📊</view><view class="tool-name">群投票</view><view class="muted tool-desc">聚餐吃什么、时间定哪天</view></view></view>
+  <view class="tool-cell" bindtap="go" data-url="/pages/create-signup/index"><view class="card tool-card"><view class="tile tile-2">📝</view><view class="tool-name">报名接龙</view><view class="muted tool-desc">活动报名、名单统计</view></view></view>
+  <view class="tool-cell" bindtap="go" data-url="/pages/create-draw/index"><view class="card tool-card"><view class="tile tile-3">🎁</view><view class="tool-name">随机抽奖</view><view class="muted tool-desc">后端随机开奖、结果可复核</view></view></view>
+  <view class="tool-cell" bindtap="go" data-url="/pages/create-form/index"><view class="card tool-card"><view class="tile tile-4">📋</view><view class="tool-name">收集表</view><view class="muted tool-desc">收集尺码信息、汇总导出</view></view></view>
+  <view class="tool-cell" bindtap="go" data-url="/pages/create-checkin/index"><view class="card tool-card"><view class="tile tile-5">📅</view><view class="tool-name">群打卡</view><view class="muted tool-desc">每日打卡、连续天数</view></view></view>
+  <view class="tool-cell" bindtap="go" data-url="/pages/create-grouping/index"><view class="card tool-card"><view class="tile tile-6">👥</view><view class="tool-name">随机分组</view><view class="muted tool-desc">名单打乱、公平分队</view></view></view>
+  <view class="tool-cell" bindtap="go" data-url="/pages/create-ledger/index"><view class="card tool-card"><view class="tile tile-1">🧾</view><view class="tool-name">AA记账</view><view class="muted tool-desc">记账分摊、自动结算</view></view></view>
+  <view class="tool-cell" bindtap="go" data-url="/pages/wheel/index"><view class="card tool-card"><view class="tile tile-2">🎡</view><view class="tool-name">决定转盘</view><view class="muted tool-desc">选不出来、转一下</view></view></view>
+  <view class="tool-cell" bindtap="go" data-url="/pages/create-freetime/index"><view class="card tool-card"><view class="tile tile-3">🕐</view><view class="tool-name">空闲对照</view><view class="muted tool-desc">勾空闲时段、找最佳时间</view></view></view>
+  <view class="tool-cell" bindtap="go" data-url="/pages/create-checklist/index"><view class="card tool-card"><view class="tile tile-4">✅</view><view class="tool-name">共享清单</view><view class="muted tool-desc">购物待办、共同勾选</view></view></view>
+  <view class="tool-cell" bindtap="go" data-url="/pages/truth-dare/index"><view class="card tool-card"><view class="tile tile-5">💬</view><view class="tool-name">真心话大冒险</view><view class="muted tool-desc">群聚会抽一题</view></view></view>
+  <view class="tool-cell" bindtap="go" data-url="/pages/text-emoji/index"><view class="card tool-card"><view class="tile tile-6">😀</view><view class="tool-name">文字表情包</view><view class="muted tool-desc">打字做图、发到群里</view></view></view>
+</view>
+
+<view class="card home-card" wx:if="{{created.length}}">
+  <view class="section-head">
+    <view class="section-title">我发起的</view>
+    <text class="section-more" bindtap="go" data-url="/pages/records/index">全部 ›</text>
+  </view>
+  <view wx:for="{{created}}" wx:key="id" class="item" bindtap="open" data-token="{{item.share_token}}">
+    <view class="item-main"><text class="item-name">{{item.title}}</text></view>
+    <text class="tag">{{item.participant_count}}人参与</text>
+  </view>
+</view>
+
+<view class="card home-card" wx:if="{{joined.length}}">
+  <view class="section-head">
+    <view class="section-title">我参与的</view>
+    <text class="section-more" bindtap="go" data-url="/pages/records/index">全部 ›</text>
+  </view>
+  <view wx:for="{{joined}}" wx:key="id" class="item" bindtap="open" data-token="{{item.share_token}}">
+    <view class="item-main"><text class="item-name">{{item.title}}</text></view>
+    <text class="tag tag-blue">{{item.participant_count}}人参与</text>
+  </view>
+</view>
+
+<view class="card home-card empty" wx:if="{{!created.length && !joined.length}}">
+  <view class="duck"><view class="duck-tuft"></view><view class="duck-head"></view><view class="duck-eye duck-eye-l"></view><view class="duck-eye duck-eye-r"></view><view class="duck-blush duck-blush-l"></view><view class="duck-blush duck-blush-r"></view><view class="duck-beak"></view><view class="duck-wing duck-wing-l"></view><view class="duck-wing duck-wing-r"></view></view>
+  <view class="empty-text">还没有记录，点上面的工具发起一个吧</view>
+</view>
+
+<ad-banner></ad-banner>

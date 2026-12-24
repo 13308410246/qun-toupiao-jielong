@@ -1,0 +1,17 @@
+/* 真心话大冒险 */
+.question-card {
+  margin-top: 36rpx;
+  background: linear-gradient(150deg, var(--cream), var(--blush-soft));
+  border: 2rpx solid var(--hairline-blush);
+  border-radius: var(--r-card);
+  padding: 40rpx 32rpx;
+  text-align: center;
+}
+.question-text {
+  margin-top: 24rpx;
+  font-size: 38rpx;
+  font-weight: 700;
+  line-height: 1.6;
+}
+.draw-btn { margin-top: 36rpx; }
+.share-btn { margin-top: 20rpx; }

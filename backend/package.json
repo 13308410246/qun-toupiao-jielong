@@ -1,0 +1,1 @@
+{"description":"群工具小程序后端（零依赖开发版）","engines":{"node":">=18"},"main":"src/server.js","name":"group-tools-backend","private":true,"scripts":{"start":"node src/server.js","test":"node test/test.js && node test/test-batch2.js && node test/integration-batch2.js"},"version":"1.0.0"}

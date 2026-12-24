@@ -1,0 +1,6 @@
+/* 创建抽奖 */
+.prize-row { display: flex; align-items: center; margin-bottom: 20rpx; }
+.pname { flex: 1; margin-right: 16rpx; }
+.pcount { width: 130rpx; text-align: center; }
+.pcount-unit { flex: none; color: var(--ink-52); font-size: 26rpx; margin-left: 14rpx; }
+.add-btn { margin-top: 4rpx; }

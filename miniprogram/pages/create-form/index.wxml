@@ -1,0 +1,59 @@
+<view class="page-bottom-pad">
+  <view class="create-head">
+    <view class="tile tile-4 create-head-icon">📋</view>
+    <view>
+      <view class="create-head-title">收集表</view>
+      <view class="create-head-sub">收集尺码、餐食、信息，汇总一目了然</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="label">收集表标题</view>
+    <input class="input" placeholder="例如：团建 T 恤尺码收集" placeholder-class="input-placeholder" maxlength="50" bindinput="onTitle"/>
+    <view class="label">说明（可选）</view>
+    <input class="input" placeholder="补充说明" placeholder-class="input-placeholder" maxlength="200" bindinput="onDesc"/>
+  </view>
+
+  <view class="card" wx:for="{{fields}}" wx:key="index" wx:for-item="field" wx:for-index="fi">
+    <view class="field-head">
+      <text class="field-no">字段 {{fi+1}}</text>
+      <text class="del-text" data-i="{{fi}}" bindtap="delField">删除字段</text>
+    </view>
+    <input class="input" placeholder="字段名，例如：尺码" placeholder-class="input-placeholder" maxlength="20" value="{{field.label}}" data-i="{{fi}}" bindinput="onFieldLabel"/>
+    <view class="label">填写方式</view>
+    <view class="radio-row">
+      <view class="radio-chip {{field.type==='text' ? 'on' : ''}}" data-i="{{fi}}" data-type="text" bindtap="onFieldType">文本</view>
+      <view class="radio-chip {{field.type==='number' ? 'on' : ''}}" data-i="{{fi}}" data-type="number" bindtap="onFieldType">数字</view>
+      <view class="radio-chip {{field.type==='choice' ? 'on' : ''}}" data-i="{{fi}}" data-type="choice" bindtap="onFieldType">单选</view>
+    </view>
+    <view wx:if="{{field.type==='choice'}}">
+      <view class="label">选项</view>
+      <view wx:for="{{field.options}}" wx:key="index" class="option-row">
+        <view class="seq seq-teal">{{index+1}}</view>
+        <input class="input opt" placeholder="选项{{index+1}}" placeholder-class="input-placeholder" maxlength="30" value="{{item}}" data-i="{{fi}}" data-j="{{index}}" bindinput="onOpt"/>
+        <text class="del-text" data-i="{{fi}}" data-j="{{index}}" bindtap="delOpt">删除</text>
+      </view>
+      <button class="btn-dashed" bindtap="addOpt" data-i="{{fi}}">＋ 添加选项</button>
+    </view>
+    <view class="switch-row required-row">
+      <text>必填</text>
+      <switch color="#8FD8B8" checked="{{field.required}}" data-i="{{fi}}" bindchange="onFieldRequired"/>
+    </view>
+  </view>
+
+  <view class="add-field-wrap">
+    <button class="btn-dashed" bindtap="addField">＋ 添加字段（最多 8 个）</button>
+  </view>
+
+  <view class="card">
+    <view class="label">截止时间</view>
+    <picker range="{{deadlines}}" range-key="label" value="{{deadlineIdx}}" bindchange="onDeadline">
+      <view class="input picker-row"><text>{{deadlines[deadlineIdx].label}}</text><text class="picker-arrow">›</text></view>
+    </picker>
+    <view class="tip-box">创建后分享到群，群友填写提交；汇总仅发起人可见，可导出表格。</view>
+  </view>
+</view>
+
+<view class="footer-bar">
+  <button class="btn-primary" bindtap="submit">创建收集表</button>
+</view>

@@ -1,0 +1,23 @@
+<view class="page-bottom-pad">
+  <view class="create-head">
+    <view class="tile tile-1 create-head-icon">🧾</view>
+    <view>
+      <view class="create-head-title">AA记账</view>
+      <view class="create-head-sub">聚餐旅行记一笔，自动算清谁补谁</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="label">账本标题</view>
+    <input class="input" placeholder="例如：大理旅行账本" placeholder-class="input-placeholder" maxlength="50" bindinput="onTitle"/>
+    <view class="label">说明（可选）</view>
+    <input class="input" placeholder="补充说明" placeholder-class="input-placeholder" maxlength="200" bindinput="onDesc"/>
+    <view class="label">预设成员（可选）</view>
+    <textarea class="input members-input" placeholder="逗号或换行分隔，例如：小明，小红，阿强" placeholder-class="input-placeholder" maxlength="500" bindinput="onMembers"/>
+    <view class="tip-box">本工具只记账计算，不涉及收款支付；结算金额算好后请线下自行完成。创建后分享到群，大家都能记一笔、看结算。</view>
+  </view>
+</view>
+
+<view class="footer-bar">
+  <button class="btn-primary" bindtap="submit">创建账本</button>
+</view>

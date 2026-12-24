@@ -1,0 +1,121 @@
+/* 活动详情 */
+.head-card { padding: 36rpx 32rpx; }
+.head-tags { margin-bottom: 18rpx; }
+.desc { color: var(--ink-72); font-size: 26rpx; margin-top: 12rpx; line-height: 1.6; }
+
+.option {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 26rpx 24rpx;
+  border: 2rpx solid var(--hairline);
+  border-radius: var(--r-option);
+  margin-top: 20rpx;
+  background: var(--surface);
+}
+.option:active { opacity: 0.8; }
+.option.on { border-color: var(--ink); background: var(--mint); }
+.option-main { flex: 1; display: flex; align-items: center; min-width: 0; }
+.option-check {
+  flex: none;
+  width: 44rpx; height: 44rpx;
+  border-radius: 50%;
+  border: 2rpx solid var(--hairline-subtle);
+  color: var(--surface);
+  font-size: 26rpx; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  margin-right: 20rpx;
+  background: var(--surface);
+}
+.option.on .option-check { background: var(--brand); border-color: var(--ink); }
+.option-text { font-size: 30rpx; }
+.option.on .option-text { font-weight: 600; color: var(--ink); }
+
+.join-form { margin-top: 28rpx; }
+.join-input { margin-bottom: 20rpx; }
+.join-input:last-child { margin-bottom: 0; }
+
+.action-card button { margin-bottom: 20rpx; }
+.action-card button:last-of-type { margin-bottom: 0; }
+.joined-tip {
+  text-align: center;
+  color: var(--ink);
+  font-size: 28rpx;
+  font-weight: 600;
+  background: var(--mint);
+  border-radius: 999rpx;
+  line-height: 88rpx;
+  margin-bottom: 20rpx;
+}
+.joined-check { margin-right: 10rpx; }
+.report { margin-top: 28rpx; padding: 8rpx 0; }
+.report:active { opacity: 0.6; }
+
+/* ---------- 收集表 ---------- */
+.field-block { margin-top: 28rpx; }
+.field-label { font-size: 29rpx; font-weight: 600; margin-bottom: 16rpx; }
+.submit-btn { margin-top: 36rpx; }
+.export-btn { margin-top: 28rpx; }
+.submission { display: flex; padding: 24rpx 0; border-bottom: 1rpx solid var(--hairline-weak); }
+.submission:last-of-type { border-bottom: none; }
+.submission-body { flex: 1; min-width: 0; }
+.submission-line { font-size: 28rpx; line-height: 1.7; word-break: break-all; }
+.submission-label { color: var(--ink-52); }
+.submission-time { margin-top: 6rpx; }
+
+/* ---------- AA记账 ---------- */
+.total-row { display: flex; align-items: baseline; justify-content: space-between; padding: 16rpx 0 8rpx; }
+.total-amount { font-size: 44rpx; font-weight: 700; color: var(--ink); }
+.transfer-label { margin-top: 32rpx; }
+.payer-chips { margin-top: 16rpx; }
+.member-add-row { display: flex; align-items: center; margin-top: 20rpx; }
+.member-add-input { flex: 1; }
+.member-add-btn { flex: none; width: 168rpx; margin-left: 20rpx; line-height: 88rpx; }
+.entry { padding: 24rpx 0; border-bottom: 1rpx solid var(--hairline-weak); }
+.entry:last-child { border-bottom: none; padding-bottom: 4rpx; }
+.entry-main { font-size: 29rpx; }
+.entry-amount { font-weight: 700; color: var(--ink); }
+.entry-meta { margin-top: 8rpx; word-break: break-all; }
+
+.joined-tip.no-margin { margin-bottom: 0; }
+
+/* ---------- 空闲对照 ---------- */
+.slot-row { display: flex; align-items: center; padding: 14rpx 0; border-bottom: 1rpx solid var(--hairline-weak); }
+.slot-row:last-of-type { border-bottom: none; }
+.slot-date { flex: none; width: 170rpx; font-size: 27rpx; font-weight: 600; }
+.slot-cells { flex: 1; display: flex; flex-wrap: wrap; }
+.slot-cell {
+  background: var(--cream);
+  border: 2rpx solid transparent;
+  border-radius: 14rpx;
+  padding: 14rpx 26rpx;
+  font-size: 27rpx;
+  color: var(--ink-72);
+  margin: 6rpx;
+}
+.slot-cell:active { opacity: 0.75; }
+.slot-cell.on { background: var(--sky); border-color: var(--hairline-sky); color: var(--ink); font-weight: 600; }
+.best-names { margin-top: 4rpx; }
+
+/* ---------- 共享清单 ---------- */
+.check-item {
+  display: flex; align-items: center;
+  padding: 22rpx 0;
+  border-bottom: 1rpx solid var(--hairline-weak);
+}
+.check-item:last-child { border-bottom: none; padding-bottom: 4rpx; }
+.check-box {
+  flex: none;
+  width: 48rpx; height: 48rpx;
+  border-radius: 14rpx;
+  border: 2rpx solid var(--hairline-subtle);
+  background: var(--surface);
+  color: var(--surface);
+  font-size: 28rpx; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  margin-right: 20rpx;
+}
+.check-box:active { opacity: 0.75; }
+.check-box.on { background: var(--mint-strong); border-color: var(--ink); }
+.check-main { flex: 1; min-width: 0; }
+.check-text { font-size: 29rpx; word-break: break-all; }
+.check-text.done { color: var(--ink-52); text-decoration: line-through; }
+.check-meta { margin-top: 4rpx; }
