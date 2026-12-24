@@ -16,7 +16,7 @@
 
   <view class="card">
     <view class="label">开始日期</view>
-    <picker mode="date" value="{{startDate}}" bindchange="onStartDate">
+    <picker mode="date" value="{{startDate}}" start="{{minDate}}" end="{{maxDate}}" bindchange="onStartDate">
       <view class="input picker-row"><text>{{startDate}}</text><text class="picker-arrow">›</text></view>
     </picker>
     <view class="label">对照天数</view>
@@ -32,5 +32,5 @@
 </view>
 
 <view class="footer-bar">
-  <button class="btn-primary" bindtap="submit">创建空闲对照</button>
+  <button class="btn-primary" disabled="{{submitting}}" bindtap="submit">{{submitting ? '创建中…' : '创建空闲对照'}}</button>
 </view>

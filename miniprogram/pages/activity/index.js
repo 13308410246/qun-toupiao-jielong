@@ -204,19 +204,21 @@ Page({
     this.setData({ members, selectedMembers: sel, newMember: '' });
   },
   submitEntry() {
+    if (this.data.submitting) return;
     const payer = this.data.payer.trim();
     const amount = Number(this.data.amount);
     const participants = this.data.members.filter((m) => this.data.selectedMembers[m]);
     if (!payer) return wx.showToast({title:'请填写付款人',icon:'none'});
     if (!amount || amount <= 0) return wx.showToast({title:'请填写正确金额',icon:'none'});
     if (!participants.length) return wx.showToast({title:'请选择分摊成员',icon:'none'});
+    this.setData({ submitting: true });
     api.request('POST', '/activities/' + this.data.act.id + '/ledger/entries', {
       payer, amount, participants, remark: this.data.ledgerRemark.trim()
     }).then(() => {
       wx.showToast({title:'已记一笔'});
       this.setData({ amount: '', ledgerRemark: '' });
       this.load();
-    }).catch(api.toastError);
+    }).catch(api.toastError).finally(() => this.setData({ submitting: false }));
   },
   delEntry(e) {
     const entryId = e.currentTarget.dataset.id;
@@ -234,22 +236,29 @@ Page({
     this.setData({ mySlots: sel });
   },
   submitFreetime() {
+    if (this.data.submitting) return;
     const name = this.data.freetimeName.trim();
     if (!name) return wx.showToast({title:'请填写姓名',icon:'none'});
     const slots = Object.keys(this.data.mySlots).filter((k) => this.data.mySlots[k]);
+    this.setData({ submitting: true });
     api.request('POST', '/activities/' + this.data.act.id + '/freetime', { name, slots })
-      .then(() => { wx.showToast({title:'已提交空闲时段'}); this.load(); }).catch(api.toastError);
+      .then(() => { wx.showToast({title:'已提交空闲时段'}); this.load(); }).catch(api.toastError)
+      .finally(() => this.setData({ submitting: false }));
   },
   /* ---------- 共享清单 ---------- */
   onChecklistText(e){this.setData({checklistText:e.detail.value});},
   onChecklistName(e){this.setData({checklistName:e.detail.value});},
   addChecklistItem() {
+    if (this.data.submitting) return;
     const text = this.data.checklistText.trim();
     if (!text) return wx.showToast({title:'请填写条目',icon:'none'});
+    this.setData({ submitting: true });
     api.request('POST', '/activities/' + this.data.act.id + '/checklist/items', { text })
-      .then(() => { this.setData({ checklistText: '' }); this.load(); }).catch(api.toastError);
+      .then(() => { this.setData({ checklistText: '' }); this.load(); }).catch(api.toastError)
+      .finally(() => this.setData({ submitting: false }));
   },
   toggleChecklistItem(e) {
+    if (this.data.submitting) return;
     const id = e.currentTarget.dataset.id;
     const done = e.currentTarget.dataset.done;
     api.request('POST', '/activities/' + this.data.act.id + '/checklist/items/' + id + '/toggle',

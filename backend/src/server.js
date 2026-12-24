@@ -431,11 +431,11 @@ route('POST', '/v1/activities', async (req, res, params, body) => {
     let members = [];
     if (cfg.members !== undefined && cfg.members !== null) {
       if (!Array.isArray(cfg.members) || cfg.members.length > 50) throw err.param('预设成员最多 50 人');
-      members = cfg.members.map((m) => {
+      members = [...new Set(cfg.members.map((m) => {
         if (!str(m, 20)) throw err.param('成员名必填且不超过 20 字');
         texts.push(m.trim());
         return m.trim();
-      });
+      }))];
     }
     cfg = { members };
   }
@@ -753,10 +753,11 @@ route('POST', '/v1/activities/:id/ledger/entries', async (req, res, params, body
   if (!Array.isArray(body.participants) || body.participants.length < 1 || body.participants.length > 50) {
     throw err.param('分摊人数需 1-50 人');
   }
-  const participants = body.participants.map((n) => {
+  // 同名分摊成员去重，避免同一人被重复计费
+  const participants = [...new Set(body.participants.map((n) => {
     if (!str(n, 20)) throw err.param('分摊成员名必填且不超过 20 字');
     return n.trim();
-  });
+  }))];
   let remark = '';
   if (body.remark !== undefined && body.remark !== null && body.remark !== '') {
     if (!str(body.remark, 50)) throw err.param('备注不超过 50 字');

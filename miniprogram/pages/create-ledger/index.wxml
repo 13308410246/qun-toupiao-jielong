@@ -19,5 +19,5 @@
 </view>
 
 <view class="footer-bar">
-  <button class="btn-primary" bindtap="submit">创建账本</button>
+  <button class="btn-primary" disabled="{{submitting}}" bindtap="submit">{{submitting ? '创建中…' : '创建账本'}}</button>
 </view>

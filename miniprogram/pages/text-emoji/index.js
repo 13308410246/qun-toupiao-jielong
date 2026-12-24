@@ -63,12 +63,18 @@ Page({
         else line += ch;
       }
       if (line) lines.push(line);
-      const lineHeight = fontSize * 1.35;
+      // 文字多时自动缩小字号，避免超出画布被裁切
+      let fitSize = fontSize;
+      while (fitSize > 28 && lines.length * fitSize * 1.35 > size - 80) {
+        fitSize -= 4;
+        ctx.font = 'bold ' + fitSize + 'px sans-serif';
+      }
+      const lineHeight = fitSize * 1.35;
       const startY = size / 2 - (lines.length - 1) * lineHeight / 2;
       lines.forEach((l, i) => {
         const y = startY + i * lineHeight;
         if (tpl.stroke) {
-          ctx.lineWidth = Math.max(4, fontSize / 10);
+          ctx.lineWidth = Math.max(4, fitSize / 10);
           ctx.strokeStyle = tpl.stroke;
           ctx.strokeText(l, size / 2, y);
         }
