@@ -27,7 +27,7 @@
     <view class="chip-wrap">
       <view wx:for="{{slotOptions}}" wx:key="*this" class="sel-chip {{selectedSlots[item] ? 'on' : ''}}" data-slot="{{item}}" bindtap="toggleSlot">{{item}}</view>
     </view>
-    <view class="tip-box">创建后分享到群，群友手动勾选自己的空闲时段即可；不读取日历、不获取位置。</view>
+    <view class="note-line">创建后分享到群，群友手动勾选自己的空闲时段即可；不读取日历、不获取位置。</view>
   </view>
 </view>
 

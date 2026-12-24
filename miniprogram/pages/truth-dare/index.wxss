@@ -9,7 +9,7 @@
 }
 .question-text {
   margin-top: 24rpx;
-  font-size: 38rpx;
+  font-size: 44rpx;
   font-weight: 700;
   line-height: 1.6;
 }

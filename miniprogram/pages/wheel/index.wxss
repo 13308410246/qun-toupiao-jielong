@@ -55,7 +55,7 @@
 .wheel-center:active { opacity: 0.85; }
 .wheel-center.spinning { color: var(--ink-52); }
 .wheel-result { text-align: center; font-size: 32rpx; margin-top: 40rpx; }
-.wheel-result-text { color: var(--orange); font-size: 40rpx; font-weight: 700; }
+.wheel-result-text { color: var(--orange); }
 .seed-tip { margin-top: 14rpx; }
 
 .option-row { display: flex; align-items: center; margin-bottom: 20rpx; }

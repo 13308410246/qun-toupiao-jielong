@@ -6,7 +6,7 @@
   </view>
 </view>
 
-<view class="card wheel-card">
+<view class="card result-card wheel-card">
   <view class="wheel-wrap">
     <view class="wheel-pointer"></view>
     <view class="wheel" style="background:{{wheelBg}};transform:rotate({{rotation}}deg);">
@@ -16,7 +16,7 @@
     </view>
     <view class="wheel-center {{spinning ? 'spinning' : ''}}" bindtap="spin">{{spinning ? '转动中' : '转一下'}}</view>
   </view>
-  <view class="wheel-result" wx:if="{{result}}">就它了：<text class="wheel-result-text">{{result}}</text></view>
+  <view class="wheel-result" wx:if="{{result}}"><view class="muted">就它了</view><view class="result-num wheel-result-text">{{result}}</view></view>
   <view class="muted center seed-tip" wx:if="{{seed}}">随机种子 {{seed}} 已留痕，结果可复核</view>
 </view>
 

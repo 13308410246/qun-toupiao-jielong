@@ -34,7 +34,7 @@
     <picker range="{{deadlines}}" range-key="label" value="{{deadlineIdx}}" bindchange="onDeadline">
       <view class="input picker-row"><text>{{deadlines[deadlineIdx].label}}</text><text class="picker-arrow">›</text></view>
     </picker>
-    <view class="tip-box">抽奖为群内娱乐工具，奖品由发起人自行安排，平台不发放奖金奖品。</view>
+    <view class="note-line">抽奖为群内娱乐工具，奖品由发起人自行安排，平台不发放奖金奖品。</view>
   </view>
 </view>
 

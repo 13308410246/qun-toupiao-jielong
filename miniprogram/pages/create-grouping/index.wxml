@@ -23,7 +23,7 @@
       <view class="step-btn" data-step="1" bindtap="stepGroup">＋</view>
       <text class="muted per-group" wx:if="{{perGroupText}}">{{perGroupText}}</text>
     </view>
-    <view class="tip-box">创建后立即生成分组，名单快照与随机种子留痕，分享到群大家都能看到同一结果。</view>
+    <view class="note-line">创建后立即生成分组，名单快照与随机种子留痕，分享到群大家都能看到同一结果。</view>
   </view>
 </view>
 

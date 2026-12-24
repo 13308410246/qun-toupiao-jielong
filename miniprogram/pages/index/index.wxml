@@ -1,4 +1,4 @@
-<!-- 首页：紧凑 hero + 快捷卡 + 十二工具双列卡 -->
+<!-- 首页：紧凑 hero + 四主操作（固定位）+ 一个动态位 + 十二工具双列卡 -->
 <view class="hero pop-in">
   <view class="hero-main">
     <view class="hero-brand">群投票接龙</view>
@@ -14,6 +14,25 @@
   <view class="quick-card quick-4" bindtap="go" data-url="/pages/truth-dare/index"><view class="quick-emoji">💬</view><view class="quick-name">真心话</view></view>
 </view>
 
+<!-- 动态位：最多一张进行中活动继续卡，关掉本会话不回填；错误条内嵌不清空 -->
+<view class="error-bar" wx:if="{{loadError}}" style="margin-left:20rpx;margin-right:20rpx;">
+  <text class="error-bar-text">进行中活动没加载出来</text>
+  <text class="error-retry" bindtap="retryContinue">重试</text>
+</view>
+<view class="continue-card" wx:if="{{continueItem}}" bindtap="open" data-token="{{continueItem.share_token}}">
+  <view class="continue-main">
+    <view class="continue-kicker">进行中 · 接着看</view>
+    <view class="continue-title">{{continueItem.title}}</view>
+    <view class="continue-meta">
+      <text class="tag">{{continueItem.type_label}}</text>
+      <text>{{continueItem.participant_count}} 人参与</text>
+      <text wx:if="{{continueItem.deadline_text}}"> · {{continueItem.deadline_text}}</text>
+    </view>
+  </view>
+  <text class="continue-arrow">›</text>
+  <view class="continue-close" catchtap="closeContinue">✕</view>
+</view>
+
 <view class="tool-grid">
   <view class="tool-cell" bindtap="go" data-url="/pages/create-vote/index"><view class="card tool-card"><view class="tile tile-1">📊</view><view class="tool-name">群投票</view><view class="muted tool-desc">聚餐吃什么、时间定哪天</view></view></view>
   <view class="tool-cell" bindtap="go" data-url="/pages/create-signup/index"><view class="card tool-card"><view class="tile tile-2">📝</view><view class="tool-name">报名接龙</view><view class="muted tool-desc">活动报名、名单统计</view></view></view>
@@ -27,33 +46,6 @@
   <view class="tool-cell" bindtap="go" data-url="/pages/create-checklist/index"><view class="card tool-card"><view class="tile tile-4">✅</view><view class="tool-name">共享清单</view><view class="muted tool-desc">购物待办、共同勾选</view></view></view>
   <view class="tool-cell" bindtap="go" data-url="/pages/truth-dare/index"><view class="card tool-card"><view class="tile tile-5">💬</view><view class="tool-name">真心话大冒险</view><view class="muted tool-desc">群聚会抽一题</view></view></view>
   <view class="tool-cell" bindtap="go" data-url="/pages/text-emoji/index"><view class="card tool-card"><view class="tile tile-6">😀</view><view class="tool-name">文字表情包</view><view class="muted tool-desc">打字做图、发到群里</view></view></view>
-</view>
-
-<view class="card home-card" wx:if="{{created.length}}">
-  <view class="section-head">
-    <view class="section-title">我发起的</view>
-    <text class="section-more" bindtap="go" data-url="/pages/records/index">全部 ›</text>
-  </view>
-  <view wx:for="{{created}}" wx:key="id" class="item" bindtap="open" data-token="{{item.share_token}}">
-    <view class="item-main"><text class="item-name">{{item.title}}</text></view>
-    <text class="tag">{{item.participant_count}}人参与</text>
-  </view>
-</view>
-
-<view class="card home-card" wx:if="{{joined.length}}">
-  <view class="section-head">
-    <view class="section-title">我参与的</view>
-    <text class="section-more" bindtap="go" data-url="/pages/records/index">全部 ›</text>
-  </view>
-  <view wx:for="{{joined}}" wx:key="id" class="item" bindtap="open" data-token="{{item.share_token}}">
-    <view class="item-main"><text class="item-name">{{item.title}}</text></view>
-    <text class="tag tag-blue">{{item.participant_count}}人参与</text>
-  </view>
-</view>
-
-<view class="card home-card empty" wx:if="{{!created.length && !joined.length}}">
-  <view class="duck"><view class="duck-tuft"></view><view class="duck-head"></view><view class="duck-eye duck-eye-l"></view><view class="duck-eye duck-eye-r"></view><view class="duck-blush duck-blush-l"></view><view class="duck-blush duck-blush-r"></view><view class="duck-beak"></view><view class="duck-wing duck-wing-l"></view><view class="duck-wing duck-wing-r"></view></view>
-  <view class="empty-text">还没有记录，点上面的工具发起一个吧</view>
 </view>
 
 <ad-banner></ad-banner>

@@ -25,4 +25,4 @@
 }
 .preview-tip { margin-top: 20rpx; }
 .preview-actions { margin-top: 28rpx; }
-.save-btn { margin-bottom: 20rpx; }
+.save-btn { margin-top: 20rpx; }

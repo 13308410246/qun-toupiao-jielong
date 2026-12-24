@@ -14,7 +14,7 @@
     <input class="input" placeholder="补充说明" placeholder-class="input-placeholder" maxlength="200" bindinput="onDesc"/>
     <view class="label">预设成员（可选）</view>
     <textarea class="input members-input" placeholder="逗号或换行分隔，例如：小明，小红，阿强" placeholder-class="input-placeholder" maxlength="500" bindinput="onMembers"/>
-    <view class="tip-box">本工具只记账计算，不涉及收款支付；结算金额算好后请线下自行完成。创建后分享到群，大家都能记一笔、看结算。</view>
+    <view class="note-line">本工具只记账计算，不涉及收款支付；结算金额算好后请线下自行完成。创建后分享到群，大家都能记一笔、看结算。</view>
   </view>
 </view>
 

@@ -1,35 +1,51 @@
-<!-- 分段切换 -->
+<!-- 记录：筛选 tab + 发丝行扫读；骨架加载、错误条重试、空状态给下一步 -->
 <view class="tabs">
   <text class="tab {{role==='creator'?'on':''}}" data-role="creator" bindtap="switchRole">我发起的</text>
   <text class="tab {{role==='participant'?'on':''}}" data-role="participant" bindtap="switchRole">我参与的</text>
 </view>
 
-<view class="card act-card" wx:for="{{items}}" wx:key="id">
-  <view bindtap="open" data-token="{{item.share_token}}">
-    <view class="row">
-      <text class="act-title">{{item.title}}</text>
-      <text class="tag {{item.status==='active' ? '' : 'tag-gray'}}">{{item.status==='active'?'进行中':'已结束'}}</text>
+<view class="error-bar" wx:if="{{loadError}}">
+  <text class="error-bar-text">记录没加载出来，已有内容先保留</text>
+  <text class="error-retry" bindtap="retry">重试</text>
+</view>
+
+<!-- 加载前先骨架，不闪空状态 -->
+<view class="card skeleton-card" wx:if="{{!loaded}}">
+  <view class="sk-line sk-w60"></view>
+  <view class="sk-line sk-w40"></view>
+  <view class="sk-line sk-w80"></view>
+  <view class="sk-line sk-w40"></view>
+</view>
+
+<view class="card record-card" wx:if="{{loaded && items.length}}">
+  <view class="record-row" wx:for="{{items}}" wx:key="id">
+    <view class="record-main" bindtap="open" data-token="{{item.share_token}}">
+      <view class="row">
+        <text class="act-title">{{item.title}}</text>
+        <text class="tag {{item.status==='active' ? '' : 'tag-gray'}}">{{item.status==='active'?'进行中':'已结束'}}</text>
+      </view>
+      <view class="act-meta">
+        <text class="tag tag-blue" wx:if="{{item.type==='vote'}}">群投票</text>
+        <text class="tag tag-orange" wx:if="{{item.type==='signup'}}">报名接龙</text>
+        <text class="tag tag-purple" wx:if="{{item.type==='draw'}}">随机抽奖</text>
+        <text class="tag tag-teal" wx:if="{{item.type==='form'}}">收集表</text>
+        <text class="tag tag-rose" wx:if="{{item.type==='checkin'}}">群打卡</text>
+        <text class="tag tag-indigo" wx:if="{{item.type==='grouping'}}">随机分组</text>
+        <text class="tag tag-emerald" wx:if="{{item.type==='ledger'}}">AA记账</text>
+        <text class="tag tag-sky" wx:if="{{item.type==='freetime'}}">空闲对照</text>
+        <text class="tag tag-lime" wx:if="{{item.type==='checklist'}}">共享清单</text>
+        <text class="muted">{{item.participant_count}} 人参与</text>
+      </view>
     </view>
-    <view class="act-meta">
-      <text class="tag tag-blue" wx:if="{{item.type==='vote'}}">群投票</text>
-      <text class="tag tag-orange" wx:if="{{item.type==='signup'}}">报名接龙</text>
-      <text class="tag tag-purple" wx:if="{{item.type==='draw'}}">随机抽奖</text>
-      <text class="tag tag-teal" wx:if="{{item.type==='form'}}">收集表</text>
-      <text class="tag tag-rose" wx:if="{{item.type==='checkin'}}">群打卡</text>
-      <text class="tag tag-indigo" wx:if="{{item.type==='grouping'}}">随机分组</text>
-      <text class="tag tag-emerald" wx:if="{{item.type==='ledger'}}">AA记账</text>
-      <text class="tag tag-sky" wx:if="{{item.type==='freetime'}}">空闲对照</text>
-      <text class="tag tag-lime" wx:if="{{item.type==='checklist'}}">共享清单</text>
-      <text class="muted">{{item.participant_count}} 人参与</text>
+    <view class="record-actions" wx:if="{{role==='creator'}}">
+      <text class="record-action" data-id="{{item.id}}" bindtap="closeAct" wx:if="{{item.status==='active'}}">关闭</text>
+      <text class="record-action record-action-danger" data-id="{{item.id}}" bindtap="delAct">删除</text>
     </view>
-  </view>
-  <view class="actions" wx:if="{{role==='creator'}}">
-    <text class="action-pill" data-id="{{item.id}}" bindtap="closeAct" wx:if="{{item.status==='active'}}">关闭</text>
-    <text class="action-pill action-danger" data-id="{{item.id}}" bindtap="delAct">删除</text>
   </view>
 </view>
 
-<view class="card empty" wx:if="{{!items.length}}">
+<view class="card empty" wx:if="{{loaded && !items.length && !loadError}}">
   <view class="duck"><view class="duck-tuft"></view><view class="duck-head"></view><view class="duck-eye duck-eye-l"></view><view class="duck-eye duck-eye-r"></view><view class="duck-blush duck-blush-l"></view><view class="duck-blush duck-blush-r"></view><view class="duck-beak"></view><view class="duck-wing duck-wing-l"></view><view class="duck-wing duck-wing-r"></view></view>
-  <view class="empty-text">暂无记录，去工具页发起一个吧</view>
+  <view class="empty-text">{{role==='creator' ? '还没有发起过' : '还没有参与过'}}</view>
+  <view class="empty-next" bindtap="goHome">{{role==='creator' ? '去首页发起一个投票或接龙吧 ›' : '群友分享的活动点开参与后会出现在这里'}}</view>
 </view>

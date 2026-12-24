@@ -22,7 +22,7 @@
   <view class="card">
     <view class="label">初始条目（可选，每行一条）</view>
     <textarea class="input" placeholder="例如：&#10;帐篷&#10;烧烤食材&#10;饮料" placeholder-class="input-placeholder" maxlength="2000" bindinput="onItems"/>
-    <view class="tip-box">创建后分享到群，群友可以共同添加条目、勾选完成；只能删除自己添加的条目，发起人可删除任意条目。</view>
+    <view class="note-line">创建后分享到群，群友可以共同添加条目、勾选完成；只能删除自己添加的条目，发起人可删除任意条目。</view>
   </view>
 </view>
 

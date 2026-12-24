@@ -50,7 +50,7 @@
     <picker range="{{deadlines}}" range-key="label" value="{{deadlineIdx}}" bindchange="onDeadline">
       <view class="input picker-row"><text>{{deadlines[deadlineIdx].label}}</text><text class="picker-arrow">›</text></view>
     </picker>
-    <view class="tip-box">创建后分享到群，群友填写提交；汇总仅发起人可见，可导出表格。</view>
+    <view class="note-line">创建后分享到群，群友填写提交；汇总仅发起人可见，可导出表格。</view>
   </view>
 </view>
 

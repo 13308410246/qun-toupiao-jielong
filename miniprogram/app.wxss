@@ -537,3 +537,102 @@ textarea.input { width: 100%; min-height: 200rpx; }
 .tool-name { font-size: 32rpx; font-weight: 700; color: var(--ink); margin-bottom: 6rpx; }
 .tool-desc { line-height: 1.5; }
 .home-card { margin-left: 20rpx; margin-right: 20rpx; }
+
+/* ---------- 布局骨架（有点用鸭布局结构，12 工具版） ---------- */
+/* 页眉标题 48rpx/700，与规范一致 */
+.create-head-title { font-size: var(--fs-title); line-height: 1.25; }
+.create-head-sub { font-size: var(--fs-note); }
+/* 结果关键数字：64rpx 量级等宽感 */
+.result-num { font-size: var(--fs-result); line-height: var(--lh-result); font-weight: 800; color: var(--ink); letter-spacing: 1rpx; }
+/* 注释行：底部安静说明，不与结果抢 */
+.note-line { color: var(--ink-52); font-size: 24rpx; line-height: 1.6; margin-top: var(--sp-3); text-align: center; }
+
+/* 骨架行（加载态，非转圈）：尺寸按所替代内容 */
+.skeleton-card { padding: var(--card-pad); }
+.sk-line {
+  height: 32rpx; border-radius: var(--r-pill);
+  background: linear-gradient(90deg, var(--ink-10) 25%, rgba(255, 240, 184, 0.9) 50%, var(--ink-10) 75%);
+  background-size: 200% 100%;
+  animation: sk-shimmer 1.4s linear infinite;
+  margin-bottom: var(--sp-3);
+}
+.sk-line:last-child { margin-bottom: 0; }
+.sk-w40 { width: 40%; } .sk-w60 { width: 60%; } .sk-w80 { width: 80%; } .sk-w100 { width: 100%; }
+@keyframes sk-shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+/* 错误条：淡腮红内嵌顶部 + 重试，不弹窗、不清空已有内容 */
+.error-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--error-bg);
+  border: 2rpx solid var(--hairline-blush);
+  border-radius: var(--r-input);
+  padding: var(--sp-3) 28rpx;
+  margin: var(--sp-3) var(--page-margin) 0;
+  color: var(--error); font-size: 26rpx; line-height: 1.5;
+}
+.error-bar-text { flex: 1; min-width: 0; }
+.error-retry {
+  flex: none; margin-left: var(--sp-3);
+  color: var(--error); font-weight: 700; font-size: 28rpx;
+  border-bottom: 2rpx solid var(--error); padding: 8rpx 0;
+  min-height: var(--h-touch); display: flex; align-items: center;
+}
+.error-retry:active { opacity: 0.6; }
+
+/* 空状态下一步建议 */
+.empty-next { color: var(--ink-52); font-size: 26rpx; margin-top: var(--sp-2); line-height: 1.6; }
+
+/* 首页动态位：进行中活动继续卡（四主操作之下，最多一张） */
+.continue-card {
+  margin: var(--sp-3) 20rpx 0;
+  background: var(--card-grad-yellow);
+  border: 2rpx solid var(--hairline-brand);
+  border-radius: var(--r-cat);
+  padding: 28rpx 32rpx;
+  box-shadow: var(--shadow-soft);
+  display: flex; align-items: center;
+}
+.continue-card:active { transform: scale(0.99); box-shadow: var(--shadow-card-pressed); }
+.continue-main { flex: 1; min-width: 0; }
+.continue-kicker { font-size: 24rpx; font-weight: 700; color: var(--orange); letter-spacing: 2rpx; }
+.continue-title { font-size: 32rpx; font-weight: 700; color: var(--ink); margin-top: 6rpx; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.continue-meta { color: var(--ink-72); font-size: 26rpx; margin-top: 8rpx; display: flex; align-items: center; flex-wrap: wrap; }
+.continue-meta .tag { margin-right: var(--sp-2); }
+.continue-arrow { flex: none; color: var(--orange); font-size: 40rpx; font-weight: 700; margin-left: var(--sp-3); }
+.continue-close {
+  flex: none; margin-left: var(--sp-2);
+  width: 64rpx; height: 64rpx; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--ink-52); font-size: 32rpx;
+}
+.continue-close:active { opacity: 0.6; }
+
+/* 工具 tab 场景分组：区块头 + 发丝行 */
+.scene-block { margin-top: var(--sp-4); }
+.scene-head { display: flex; align-items: baseline; margin: 0 20rpx var(--sp-2); }
+.scene-title { font-size: 34rpx; font-weight: 700; letter-spacing: 1rpx; color: var(--ink); display: flex; align-items: center; }
+.scene-title::before { content: ''; width: 12rpx; height: 32rpx; border-radius: 6rpx; background: var(--brand); margin-right: var(--sp-2); }
+.scene-sub { color: var(--ink-52); font-size: 26rpx; margin-left: var(--sp-3); }
+.scene-card { margin: 0 20rpx; padding: 8rpx var(--card-pad); }
+.scan-row {
+  display: flex; align-items: center;
+  padding: var(--sp-3) 0;
+  border-bottom: 2rpx solid var(--hairline-weak);
+  min-height: var(--h-touch);
+}
+.scan-row:last-child { border-bottom: none; }
+.scan-row:active { opacity: 0.65; }
+.scan-main { flex: 1; min-width: 0; margin-left: var(--sp-3); }
+.scan-name { font-size: 32rpx; font-weight: 700; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.scan-desc { color: var(--ink-72); font-size: 26rpx; margin-top: 4rpx; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.scan-arrow { flex: none; color: var(--orange); font-size: 36rpx; font-weight: 700; margin-left: var(--sp-3); }
+
+/* 记录页发丝行：一张表面内扫读，操作文字级 */
+.record-card { margin-top: var(--sp-3); padding: 8rpx var(--card-pad); }
+.record-row { padding: var(--sp-3) 0; border-bottom: 2rpx solid var(--hairline-weak); }
+.record-row:last-child { border-bottom: none; }
+.record-main:active { opacity: 0.65; }
+.record-actions { display: flex; justify-content: flex-end; align-items: center; margin-top: var(--sp-2); }
+.record-action { color: var(--ink-72); font-size: 26rpx; padding: 12rpx 0 12rpx 32rpx; min-height: 64rpx; display: flex; align-items: center; }
+.record-action:active { opacity: 0.6; }
+.record-action-danger { color: var(--error); }

@@ -23,14 +23,14 @@
   <button class="btn-primary gen-btn" loading="{{generating}}" bindtap="generate">生成表情包</button>
 </view>
 
-<view class="card preview-card">
+<view class="card result-card preview-card">
   <canvas type="2d" id="emojiCanvas" class="emoji-canvas"></canvas>
-  <view class="muted center preview-tip" wx:if="{{!generated}}">生成后在这里预览</view>
+  <view class="muted center preview-tip" wx:if="{{!generated}}">生成后在这里预览，再分享到群</view>
   <view class="preview-actions" wx:if="{{generated}}">
-    <button class="btn-primary save-btn" bindtap="save">保存到相册</button>
     <button class="btn-plain share-btn" open-type="share">分享给群友</button>
+    <button class="btn-primary save-btn" bindtap="save">保存到相册</button>
   </view>
-  <view class="tip-box">图片在你的手机本地生成，不上传服务器；生成前文字会先做内容安全检测，检测不存储你的文字。</view>
+  <view class="note-line">图片在你的手机本地生成，不上传服务器；生成前文字会先做内容安全检测，检测不存储你的文字。</view>
 </view>
 
 <ad-banner></ad-banner>

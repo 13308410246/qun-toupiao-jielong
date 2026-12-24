@@ -19,12 +19,12 @@
   </view>
   <view class="empty" wx:else>
     <view class="duck"><view class="duck-tuft"></view><view class="duck-head"></view><view class="duck-eye duck-eye-l"></view><view class="duck-eye duck-eye-r"></view><view class="duck-blush duck-blush-l"></view><view class="duck-blush duck-blush-r"></view><view class="duck-beak"></view><view class="duck-wing duck-wing-l"></view><view class="duck-wing duck-wing-r"></view></view>
-    <view class="empty-text">点下面按钮抽一题</view>
+    <view class="empty-text">还没抽题</view><view class="empty-next">点下面按钮抽一题，抽到再分享到群</view>
   </view>
 
   <button class="btn-primary draw-btn" loading="{{drawing}}" bindtap="draw">{{current ? '换一题' : '抽一题'}}</button>
   <button class="btn-plain share-btn" open-type="share">分享题目到群</button>
-  <view class="tip-box">题目来自内置题库，不开放投稿；分享卡片会带上当前题目，群友点开就能接着玩。</view>
+  <view class="note-line">题目来自内置题库，不开放投稿；分享卡片会带上当前题目，群友点开就能接着玩。</view>
 </view>
 
 <ad-banner></ad-banner>

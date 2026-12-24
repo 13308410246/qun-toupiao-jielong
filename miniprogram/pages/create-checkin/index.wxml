@@ -19,7 +19,7 @@
     <view class="chip-wrap">
       <view wx:for="{{dayOptions}}" wx:key="*this" class="sel-chip {{days===item ? 'on' : ''}}" data-days="{{item}}" bindtap="onDays">{{item}} 天</view>
     </view>
-    <view class="tip-box">创建后分享到群，群友每天点一次打卡；连续天数与排行榜自动统计，每人每天只能打卡一次。</view>
+    <view class="note-line">创建后分享到群，群友每天点一次打卡；连续天数与排行榜自动统计，每人每天只能打卡一次。</view>
   </view>
 </view>
 
