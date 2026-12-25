@@ -1,6 +1,7 @@
 {
   "pages": [
     "pages/index/index",
+    "pages/category/index",
     "pages/create-vote/index",
     "pages/create-signup/index",
     "pages/create-draw/index",

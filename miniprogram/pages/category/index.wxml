@@ -1,0 +1,28 @@
+<view class="u-page page" wx:if="{{category}}">
+  <view class="cat-hero cat-hero--tone-{{category.tone}}">
+    <image class="cat-hero__image" src="{{category.image}}" mode="aspectFill" aria-hidden="true"></image>
+    <view class="cat-hero__shade" aria-hidden="true"></view>
+    <view class="cat-hero__text">
+      <view class="cat-hero__title-row">
+        <text class="cat-hero__name">{{category.name}}</text>
+        <text class="cat-hero__count">{{toolCount ? toolCount + ' 个工具' : '即将上线'}}</text>
+      </view>
+      <text class="cat-hero__desc">{{category.desc}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{tools.length}}" class="tool-grid">
+    <view wx:for="{{tools}}" wx:key="id" class="tool-card tool-card--{{index % 4}}" hover-class="tool-card--pressed" data-tool="{{item.id}}" bindtap="onToolTap">
+      <ui-tool-icon glyph="{{item.glyph}}" tone="{{item.tone}}" size="{{44}}"></ui-tool-icon>
+      <text class="tool-card__name">{{item.name}}</text>
+      <text class="tool-card__purpose">{{item.purpose}}</text>
+      <view class="tool-card__arrow" aria-hidden="true">›</view>
+    </view>
+  </view>
+  <view wx:else class="empty">
+    <image class="empty__duck" src="/assets/home/hero-duck.webp" mode="aspectFill"></image>
+    <text class="empty__title">即将上线</text>
+    <text class="empty__hint">鸭鸭正在准备这一类的工具，先看看其他分类吧</text>
+  </view>
+  <ad-banner></ad-banner>
+</view>

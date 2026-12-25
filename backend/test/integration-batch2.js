@@ -84,7 +84,7 @@ async function main() {
   }
   // 首页入口与 app.json 页面一致
   const appJson = JSON.parse(fs.readFileSync(path.join(FE, 'app.json'), 'utf8'));
-  const indexJs = fs.readFileSync(path.join(FE, 'pages', 'index', 'index.js'), 'utf8');
+  const indexJs = fs.readFileSync(path.join(FE, 'utils', 'tools-registry.js'), 'utf8');
   const entryUrls = [...new Set([...indexJs.matchAll(/url: '\/pages\/([^/]+)\/index'/g)]
     .map((m) => 'pages/' + m[1] + '/index'))]
     .filter((u) => !['pages/mine/index', 'pages/records/index', 'pages/tools/index'].includes(u));
@@ -96,10 +96,14 @@ async function main() {
     && appJson.tabBar.list.every((t) => appJson.pages.includes(t.pagePath)
       && fs.existsSync(path.join(FE, t.iconPath)) && fs.existsSync(path.join(FE, t.selectedIconPath))),
     tabPaths);
-  assert('app.json 页面四件套齐全', appJson.pages.length >= 38 && appJson.pages.every((p) =>
+  assert('app.json 页面四件套齐全', appJson.pages.length >= 39 && appJson.pages.every((p) =>
     ['js', 'wxml', 'wxss', 'json'].every((ext) => fs.existsSync(path.join(FE, p + '.' + ext)))),
     appJson.pages);
 
+  const homeJs = fs.readFileSync(path.join(FE, 'pages', 'index', 'index.js'), 'utf8');
+  const homeWxml = fs.readFileSync(path.join(FE, 'pages', 'index', 'index.wxml'), 'utf8');
+  assert('主页分类卡点击进分类页且不展开', homeJs.includes('/pages/category/index?key=')
+    && !homeWxml.includes('category-card__tools') && appJson.pages.includes('pages/category/index'), null);
   console.log('== 动态联调：前端实际参数走完整链路 ==');
   const server = spawn(process.execPath, [path.join(__dirname, '..', 'src', 'server.js')], {
     env: { ...process.env, PORT: String(PORT), DB_PATH: DB, ADMIN_TOKEN: 'test-admin-token', ALLOW_MOCK_LOGIN: '1', JWT_SECRET: 'test-secret' },

@@ -2016,3 +2016,6 @@ page {
   .category-card__name { font-size: 31rpx; }
   .category-card__desc { font-size: 24rpx; }
 }
+
+/* 分类卡整卡可点进分类页（不再主页展开）。 */
+.category-card--pressed { opacity: 0.88; transform: scale(0.99); }

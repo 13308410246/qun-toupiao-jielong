@@ -1,4 +1,4 @@
-<!-- 复刻 Miles 有点用鸭主页：品牌 hero → 胶囊搜索 → 四主动作 → 动态位 → 最近使用 → 分类手风琴 → 查看全部工具 -->
+<!-- 复刻 Miles 有点用鸭主页：品牌 hero → 胶囊搜索 → 四主动作 → 动态位 → 最近使用 → 分类卡（点击进分类页） → 查看全部工具 -->
 <view class="u-page page">
   <view class="hero">
     <image class="hero__image" src="/assets/home/hero-duck.webp" mode="aspectFill" aria-hidden="true"></image>
@@ -72,11 +72,11 @@
     <view class="section-head section-head--toolbox">
       <view class="section-head__dot" aria-hidden="true"></view>
       <text class="section-title">鸭鸭工具箱</text>
-      <text class="section-sub">点开一类慢慢挑</text>
+      <text class="section-sub">点一类慢慢挑</text>
     </view>
     <view class="category-cards">
-      <view wx:for="{{categoryCards}}" wx:key="name" class="category-card category-card--tone-{{item.tone}}{{item.expanded ? ' category-card--expanded' : ''}}">
-        <view class="category-card__head category-card__head--has-image" hover-class="category-card__head--pressed" data-category="{{item.name}}" bindtap="onCategoryTap">
+      <view wx:for="{{categoryCards}}" wx:key="key" class="category-card category-card--tone-{{item.tone}}" hover-class="category-card--pressed" data-key="{{item.key}}" bindtap="onCategoryTap">
+        <view class="category-card__head category-card__head--has-image">
           <image class="category-card__image" src="{{item.image}}" mode="aspectFill" lazy-load="{{true}}" aria-hidden="true"></image>
           <view class="category-card__shade" aria-hidden="true"></view>
           <view class="category-card__text">
@@ -87,20 +87,6 @@
             <text class="category-card__desc">{{item.desc}}</text>
           </view>
           <view class="category-card__arrow" aria-hidden="true">›</view>
-        </view>
-        <view wx:if="{{item.expanded}}" class="category-card__tools">
-          <view wx:for="{{item.tools}}" wx:for-item="tool" wx:for-index="toolIndex" wx:key="id" class="chip tool-card chip--{{toolIndex % 4}}" hover-class="chip--pressed" data-tool="{{tool.id}}" bindtap="onToolTap">
-            <view class="tool-card__icon">
-              <ui-tool-icon glyph="{{tool.glyph}}" tone="{{tool.tone}}" size="{{40}}"></ui-tool-icon>
-            </view>
-            <view class="tool-card__text">
-              <text class="chip__label">{{tool.name}}</text>
-            </view>
-          </view>
-          <view wx:if="{{!item.tools.length}}" class="category-empty">
-            <text class="category-empty__title">即将上线</text>
-            <text class="category-empty__hint">鸭鸭正在准备这一类的工具，先看看其他分类吧</text>
-          </view>
         </view>
       </view>
     </view>
