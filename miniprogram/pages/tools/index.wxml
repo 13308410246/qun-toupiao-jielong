@@ -77,6 +77,7 @@
 <view class="scene-block">
   <view class="scene-head"><view class="scene-title">爱你鸭</view><text class="scene-sub">两个人的小事</text></view>
   <view class="card scene-card">
+    <view class="scan-row" bindtap="go" data-url="/pages/date-ideas/index"><view class="tile tile-sm tile-5">💡</view><view class="scan-main"><view class="scan-name">约会灵感</view><view class="scan-desc">今天去哪玩抽一个</view></view><text class="scan-arrow">›</text></view>
     <view class="scan-row" bindtap="go" data-url="/pages/love-anniversary/index"><view class="tile tile-sm tile-4">💕</view><view class="scan-main"><view class="scan-name">恋爱纪念日</view><view class="scan-desc">在一起天数、百天周年倒计时</view></view><text class="scan-arrow">›</text></view>
     <view class="scan-row" bindtap="go" data-url="/pages/couple-quiz/index"><view class="tile tile-sm tile-6">💘</view><view class="scan-main"><view class="scan-name">情侣默契小测</view><view class="scan-desc">双人轮流答题测默契</view></view><text class="scan-arrow">›</text></view>
   </view>

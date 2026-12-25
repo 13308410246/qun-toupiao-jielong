@@ -40,7 +40,8 @@
     "pages/image-stitch/index",
     "pages/image-grid/index",
     "pages/love-anniversary/index",
-    "pages/couple-quiz/index"
+    "pages/couple-quiz/index",
+    "pages/date-ideas/index"
   ],
   "window": {
     "navigationBarTextStyle": "black",

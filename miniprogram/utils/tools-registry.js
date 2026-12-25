@@ -23,6 +23,7 @@ const TOOLS = [
   { id: 'kinship', name: '亲戚称呼', category: '生活鸭', purpose: '走亲戚不叫错人', glyph: '👪', tone: 'blush', url: '/pages/kinship/index', kw: '亲戚 称呼 辈分 过年' },
   { id: 'mortgage', name: '房贷月供', category: '办事鸭', purpose: '等额本息本金算清', glyph: '🏠', tone: 'butter', url: '/pages/mortgage/index', kw: '房贷 月供 贷款 利率' },
   { id: 'salary', name: '工资个税', category: '办事鸭', purpose: '到手工资一键算', glyph: '💰', tone: 'lilac', url: '/pages/salary-tax/index', kw: '工资 个税 到手 五险一金' },
+  { id: 'date', name: '约会灵感', category: '爱你鸭', purpose: '今天去哪玩抽一个', glyph: '💡', tone: 'blush', url: '/pages/date-ideas/index', kw: '约会 灵感 去哪玩 情侣' },
   { id: 'emoji', name: '文字表情包', category: '创作鸭', purpose: '打字做图、发到群里', glyph: '😂', tone: 'butter', url: '/pages/text-emoji/index', kw: '表情包 做图 文字' },
   { id: 'sticker', name: '贴纸边框', category: '创作鸭', purpose: '给照片加个好看的框', glyph: '🖼️', tone: 'blush', url: '/pages/sticker-frame/index', kw: '边框 贴纸 照片 相框 图片' },
   { id: 'newyear', name: '新年祝福图', category: '创作鸭', purpose: '一键做祝福图发群里', glyph: '🧧', tone: 'peach', url: '/pages/newyear-card/index', kw: '新年 祝福 贺卡 过年 红包' },
