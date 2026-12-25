@@ -1,0 +1,18 @@
+<view class="create-head"><view class="tile tile-4 create-head-icon">💡</view><view><view class="create-head-title">约会灵感</view><view class="create-head-sub">今天去哪玩？抽一个就出发</view></view></view>
+
+<view class="card">
+  <view class="label">预算（两人）</view>
+  <view class="radio-row"><view wx:for="{{budgets}}" wx:key="key" class="radio-chip {{budget===item.key?'on':''}}" data-k="{{item.key}}" bindtap="onBudget">{{item.label}}</view></view>
+  <view class="label">场景</view>
+  <view class="radio-row scene-row"><view wx:for="{{scenes}}" wx:key="key" class="radio-chip {{scene===item.key?'on':''}}" data-k="{{item.key}}" bindtap="onScene">{{item.label}}</view></view>
+  <view class="muted">符合条件的灵感共 {{poolCount}} 个</view>
+</view>
+
+<view class="card result-card center">
+  <view class="muted">{{idea ? '就它了' : '点下面抽一个'}}</view>
+  <view class="result-num idea-title">{{idea ? idea.title : '？'}}</view>
+  <view class="idea-desc" wx:if="{{idea}}">{{idea.desc}}</view>
+  <view class="muted" wx:if="{{idea}}">预估花费 {{idea.cost === 0 ? '免费' : '约 ' + idea.cost + ' 元'}}</view>
+  <button class="btn-primary draw-btn" bindtap="draw" disabled="{{rolling}}">{{rolling ? '抽取中…' : (idea ? '换一个' : '抽一个灵感')}}</button>
+</view>
+<ad-banner></ad-banner>

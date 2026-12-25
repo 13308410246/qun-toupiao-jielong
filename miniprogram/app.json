@@ -38,7 +38,8 @@
     "pages/rotate-crop/index",
     "pages/image-compress/index",
     "pages/image-stitch/index",
-    "pages/image-grid/index"
+    "pages/image-grid/index",
+    "pages/date-ideas/index"
   ],
   "window": {
     "navigationBarTextStyle": "black",
