@@ -38,7 +38,9 @@
     "pages/rotate-crop/index",
     "pages/image-compress/index",
     "pages/image-stitch/index",
-    "pages/image-grid/index"
+    "pages/image-grid/index",
+    "pages/love-anniversary/index",
+    "pages/couple-quiz/index"
   ],
   "window": {
     "navigationBarTextStyle": "black",

@@ -1,0 +1,32 @@
+<view class="create-head"><view class="create-head-icon"><ui-tool-icon glyph="💘" tone="peach" size="{{44}}"></ui-tool-icon></view><view><view class="create-head-title">情侣默契小测</view><view class="create-head-sub">两个人轮流答，看有多合拍</view></view></view>
+
+<view class="card" wx:if="{{stage === 'intro'}}">
+  <view class="quiz-intro">共 {{total}} 题。先一个人答完，把手机交给对方再答一遍，最后看默契度。答案只在本机，不上传。</view>
+  <button class="btn-primary" bindtap="start">开始小测</button>
+</view>
+
+<view class="card" wx:if="{{stage === 'p1' || stage === 'p2'}}">
+  <view class="quiz-who">{{stage === 'p1' ? '第一位' : '第二位'}} · 第 {{idx + 1}} / {{total}} 题</view>
+  <view class="quiz-q">{{q.q}}</view>
+  <view wx:for="{{q.options}}" wx:key="*this" class="quiz-opt" data-i="{{index}}" bindtap="choose">{{item}}</view>
+</view>
+
+<view class="card" wx:if="{{stage === 'handoff'}}">
+  <view class="quiz-intro">第一位答完了。把手机交给对方，别偷看答案哦。</view>
+  <button class="btn-primary" bindtap="nextPlayer">我准备好了</button>
+</view>
+
+<view class="card result-card" wx:if="{{stage === 'result'}}">
+  <view class="love-label">默契度</view>
+  <view class="big-num">{{result.percent}}<text class="big-unit"> %</text></view>
+  <view class="love-since">{{total}} 题里 {{result.same}} 题选得一样 · {{verdict}}</view>
+  <button class="btn-primary again-btn" bindtap="start">再测一次</button>
+</view>
+
+<view class="card" wx:if="{{stage === 'result'}}">
+  <view class="label">逐题对照</view>
+  <view wx:for="{{detail}}" wx:key="q" class="detail-row">
+    <view class="detail-q">{{item.same ? '💛' : '🤍'}} {{item.q}}</view>
+    <view class="muted">第一位：{{item.a1}} · 第二位：{{item.a2}}</view>
+  </view>
+</view>

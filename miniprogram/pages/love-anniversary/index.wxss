@@ -1,0 +1,9 @@
+.big-num{font-size:96rpx;font-weight:800;color:var(--ink);text-align:center;line-height:1.2}
+.big-unit{font-size:36rpx;font-weight:700}
+.love-label{text-align:center;color:var(--ink-72);font-size:30rpx}
+.love-since{text-align:center;color:var(--ink-52);font-size:28rpx;margin-top:8rpx}
+.note{margin:24rpx 32rpx;color:var(--ink-72);font-size:26rpx;line-height:1.6}
+.clear-btn{margin-top:20rpx}
+.mark-row{display:flex;align-items:center;gap:20rpx;padding:24rpx 0;border-bottom:2rpx solid var(--hairline-weak)}
+.mark-name{font-size:32rpx;font-weight:700}
+.mark-days{margin-left:auto;font-size:32rpx;font-weight:800;color:var(--orange)}

@@ -1,0 +1,12 @@
+.big-num{font-size:96rpx;font-weight:800;color:var(--ink);text-align:center;line-height:1.2}
+.big-unit{font-size:36rpx;font-weight:700}
+.love-label{text-align:center;color:var(--ink-72);font-size:30rpx}
+.love-since{text-align:center;color:var(--ink-52);font-size:28rpx;margin-top:8rpx;line-height:1.6}
+.quiz-intro{font-size:30rpx;line-height:1.7;color:var(--ink-72);margin-bottom:32rpx}
+.quiz-who{color:var(--orange);font-weight:700;font-size:28rpx}
+.quiz-q{font-size:40rpx;font-weight:800;margin:20rpx 0 32rpx;line-height:1.4}
+.quiz-opt{padding:28rpx 32rpx;margin-bottom:20rpx;border-radius:var(--r-option);background:#fff;border:2rpx solid var(--hairline);font-size:32rpx}
+.quiz-opt:active{background:var(--brand-grad);font-weight:700}
+.again-btn{margin-top:32rpx}
+.detail-row{padding:20rpx 0;border-bottom:2rpx solid var(--hairline-weak)}
+.detail-q{font-size:30rpx;font-weight:700;margin-bottom:6rpx}

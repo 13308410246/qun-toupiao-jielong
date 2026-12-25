@@ -1,0 +1,23 @@
+<view class="create-head"><view class="create-head-icon"><ui-tool-icon glyph="💕" tone="blush" size="{{44}}"></ui-tool-icon></view><view><view class="create-head-title">恋爱纪念日</view><view class="create-head-sub">在一起第几天，百天周年提前知道</view></view></view>
+
+<view class="card result-card" wx:if="{{saved}}">
+  <view class="love-label">我们在一起</view>
+  <view class="big-num">{{days}}<text class="big-unit"> 天</text></view>
+  <view class="love-since">从 {{saved}} 开始</view>
+</view>
+
+<view class="card">
+  <view class="label">在一起的日期</view>
+  <picker mode="date" value="{{date}}" end="{{today}}" bindchange="onDate"><view class="input picker-row"><text>{{date}}</text><text class="picker-arrow">›</text></view></picker>
+  <button class="btn-primary" bindtap="save">{{saved ? '更新日期' : '保存日期'}}</button>
+  <button class="btn-plain clear-btn" wx:if="{{saved}}" bindtap="clear">清除记录</button>
+</view>
+
+<view class="card" wx:if="{{marks.length}}">
+  <view class="label">接下来的纪念日</view>
+  <view wx:for="{{marks}}" wx:key="label" class="mark-row">
+    <view><view class="mark-name">{{item.label}}</view><view class="muted">{{item.date}}</view></view>
+    <view class="mark-days">{{item.inDays === 0 ? '就是今天🎉' : '还有 ' + item.inDays + ' 天'}}</view>
+  </view>
+</view>
+<view class="note">日期只存在本机，不上传。开始当天算第 1 天。</view>

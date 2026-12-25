@@ -30,10 +30,12 @@ const TOOLS = [
   { id: 'compress', name: '图片压缩', category: '创作鸭', purpose: '本地压缩不上传', glyph: '🗜️', tone: 'sky', url: '/pages/image-compress/index', kw: '压缩 图片 变小' },
   { id: 'stitch', name: '长图拼接', category: '创作鸭', purpose: '多张拼成长图', glyph: '🧵', tone: 'mint', url: '/pages/image-stitch/index', kw: '长图 拼接 合并图片' },
   { id: 'grid', name: '九宫格切图', category: '创作鸭', purpose: '切九张发朋友圈', glyph: '🔳', tone: 'lilac', url: '/pages/image-grid/index', kw: '九宫格 切图 朋友圈' },
+  { id: 'love-anni', name: '恋爱纪念日', category: '爱你鸭', purpose: '在一起天数、百天周年倒计时', glyph: '💕', tone: 'blush', url: '/pages/love-anniversary/index', kw: '恋爱 纪念日 在一起 百天 周年 情侣' },
+  { id: 'couple-quiz', name: '情侣默契小测', category: '爱你鸭', purpose: '双人轮流答题测默契', glyph: '💘', tone: 'peach', url: '/pages/couple-quiz/index', kw: '情侣 默契 小测 答题 双人' },
 ];
 const CATEGORIES = [
   { key: 'play', name: '一起玩鸭', desc: '投票、接龙、吃什么、随机顺序', image: '/assets/home/category-play.webp', tone: 0 },
-  { key: 'love', name: '爱你鸭', desc: '两个人的小事，慢慢来', image: '/assets/home/category-love.webp', tone: 3 },
+  { key: 'love', name: '爱你鸭', desc: '纪念日、默契小测，两个人的小事', image: '/assets/home/category-love.webp', tone: 3 },
   { key: 'office', name: '办事鸭', desc: '房贷、工资个税、日常办事', image: '/assets/home/category-office.webp', tone: 1 },
   { key: 'create', name: '创作鸭', desc: '表情包、压缩、长图、九宫格、祝福图', image: '/assets/home/category-create.webp', tone: 2 },
   { key: 'record', name: '记录鸭', desc: '收集、打卡、清单、纪念日', image: '/assets/home/category-record.webp', tone: 1 },
