@@ -1,1 +1,11 @@
-/* 工具页样式见 app.wxss */
+/* 工具 tab 与主页/分类页统一：同圆角、同图标砖尺寸、同按压态 */
+.scene-block { margin-top: 36rpx; }
+.scene-head { margin: 0 32rpx 16rpx; }
+.scene-title { font-size: 32rpx; }
+.scene-sub { font-size: 24rpx; }
+.scene-card { margin: 0 32rpx; padding: 4rpx 32rpx; border-radius: 36rpx; box-shadow: 0 8rpx 24rpx rgba(214, 164, 92, 0.12); }
+.scan-row { padding: 20rpx 0; min-height: 88rpx; transition: opacity 100ms ease; }
+.scan-row .tile-sm { width: 76rpx; height: 76rpx; font-size: 38rpx; border-radius: 24rpx; }
+.scan-name { font-size: 30rpx; }
+.scan-desc { font-size: 24rpx; }
+.scan-arrow { font-size: 34rpx; }

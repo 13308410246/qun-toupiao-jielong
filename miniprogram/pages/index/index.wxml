@@ -75,7 +75,7 @@
       <text class="section-sub">点一类慢慢挑</text>
     </view>
     <view class="category-cards">
-      <view wx:for="{{categoryCards}}" wx:key="key" class="category-card category-card--tone-{{item.tone}}" hover-class="category-card--pressed" data-key="{{item.key}}" bindtap="onCategoryTap">
+      <view wx:for="{{categoryCards}}" wx:key="key" class="category-card category-card--tone-{{item.tone}} {{item.toolCount ? '' : 'category-card--empty'}}" hover-class="category-card--pressed" data-key="{{item.key}}" bindtap="onCategoryTap">
         <view class="category-card__head category-card__head--has-image">
           <image class="category-card__image" src="{{item.image}}" mode="aspectFill" lazy-load="{{true}}" aria-hidden="true"></image>
           <view class="category-card__shade" aria-hidden="true"></view>

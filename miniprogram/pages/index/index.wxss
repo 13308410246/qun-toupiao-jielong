@@ -2019,3 +2019,37 @@ page {
 
 /* 分类卡整卡可点进分类页（不再主页展开）。 */
 .category-card--pressed { opacity: 0.88; transform: scale(0.99); }
+
+/* ================= 密度优化层（2026-12-24 Joseph 继续优化） =================
+ * 借鉴优秀工具类主页节奏：奶油画布占大头、粉彩只做分类区分、单一饱和
+ * 强调色小剂量；12px(24rpx) 网格节奏、20px(40rpx) 卡圆角、紧凑说明字。
+ * 目标：一屏露出 hero+搜索+快捷+最近+至少 5 个分类头。 */
+.page { gap: 20rpx; padding-top: 16rpx; }
+.hero { min-height: 0; padding: 24rpx 28rpx 20rpx; border-radius: 40rpx; }
+.brand { font-size: 46rpx; line-height: 58rpx; }
+.hero__greeting { font-size: 26rpx; line-height: 36rpx; }
+.hero__sub { font-size: 23rpx; line-height: 32rpx; }
+.search { min-height: 76rpx; border-radius: 999rpx; }
+.search__icon { width: 48rpx; height: 48rpx; }
+.action { min-height: 124rpx; padding: 16rpx 8rpx 14rpx; gap: 8rpx; border-radius: 32rpx; }
+.action__label { font-size: 27rpx; line-height: 36rpx; }
+.action__chev { display: none; }
+.section-title { font-size: 30rpx; line-height: 40rpx; }
+.section-sub { font-size: 24rpx; }
+.recent { gap: 14rpx; }
+.recent__item { min-height: 72rpx; padding: 8rpx 24rpx 8rpx 12rpx; }
+.recent__label { font-size: 26rpx; }
+.category-cards { gap: 18rpx; }
+.category-card { border-radius: 36rpx; box-shadow: 0 8rpx 24rpx rgba(214, 164, 92, 0.14); }
+.category-card .category-card__head { min-height: 116rpx; padding: 14rpx 20rpx; }
+.category-card__head .category-card__image { width: 88rpx; height: 88rpx; border-radius: 28rpx; }
+.category-card__head .category-card__text { padding-left: 22rpx; padding-right: 56rpx; gap: 4rpx; }
+.category-card__name { font-size: 32rpx; line-height: 42rpx; }
+.category-card__count { font-size: 22rpx; line-height: 30rpx; padding: 2rpx 14rpx; }
+.category-card__desc { font-size: 24rpx; line-height: 34rpx; }
+.category-card__head .category-card__arrow { width: 44rpx; height: 44rpx; margin-top: -22rpx; right: 20rpx; font-size: 30rpx; }
+/* 空分类弱化：去饱和、降对比，计数徽标变描边 */
+.category-card--empty { opacity: 0.72; box-shadow: 0 4rpx 14rpx rgba(214, 164, 92, 0.08); }
+.category-card--empty .category-card__image { filter: saturate(0.45); }
+.category-card--empty .category-card__count { background: transparent; border: 2rpx dashed rgba(25,53,50,0.28); box-shadow: none; color: rgba(25,53,50,0.55); }
+.more { min-height: 80rpx; }
